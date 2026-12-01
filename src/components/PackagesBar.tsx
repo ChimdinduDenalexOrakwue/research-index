@@ -1,0 +1,128 @@
+import { useState, type ReactNode } from 'react';
+import { InfoTooltip } from './InfoTooltip.tsx';
+import { CheckIcon, ClipboardIcon } from './Marks.tsx';
+
+type PkgManager = 'uv' | 'pip';
+
+interface InstallOption {
+  id: PkgManager;
+  label: string;
+  raw: string;
+  render: () => ReactNode;
+}
+
+const INSTALL_OPTIONS: readonly InstallOption[] = [
+  {
+    id: 'uv',
+    label: 'uv',
+    raw: 'uv add thermoab thermorna thermoidp',
+    render: () => (
+      <>
+        uv add <span className="tok-str">thermoab</span> <span className="tok-str">thermorna</span>{' '}
+        <span className="tok-str">thermoidp</span>
+      </>
+    ),
+  },
+  {
+    id: 'pip',
+    label: 'pip',
+    raw: 'pip install thermoab thermorna thermoidp',
+    render: () => (
+      <>
+        pip install <span className="tok-str">thermoab</span>{' '}
+        <span className="tok-str">thermorna</span> <span className="tok-str">thermoidp</span>
+      </>
+    ),
+  },
+];
+
+const PACKAGES_POPOVER = {
+  header: 'OPEN-SOURCE PACKAGES · PYPI & RUST',
+  body: 'Published via OIDC on PyPI with prebuilt Rust ABI3 wheels for Linux, macOS, and Windows: thermoab, thermorna (+ thermorna-rs), and thermoidp (+ thermoidp-rs).',
+  metaLabel: 'Packages',
+  metaValue: '5 live Python & Rust distributions',
+};
+
+export function PackagesBar() {
+  const [pkgManager, setPkgManager] = useState<PkgManager>('uv');
+  const [copied, setCopied] = useState(false);
+
+  const active = INSTALL_OPTIONS.find((opt) => opt.id === pkgManager) ?? INSTALL_OPTIONS[0];
+
+  const handleCopy = () => {
+    navigator.clipboard?.writeText(active.raw).catch(() => {});
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 1500);
+  };
+
+  return (
+    <section id="code" className="packages-section" aria-labelledby="packages-heading">
+      <div className="container">
+        <div className="packages-grid">
+          <div className="packages-copy">
+            <h2 id="packages-heading" className="section-title">
+              Run locally
+            </h2>
+            <p className="packages-summary">
+              Install the published Python and Rust engines directly from PyPI, or inspect standalone
+              verification scripts in each repository.
+            </p>
+          </div>
+
+          <div className="terminal-box">
+            <div className="terminal-chrome">
+              <div className="terminal-chrome-left">
+                <span className="terminal-markers" aria-hidden="true">
+                  <span className="terminal-sq" />
+                  <span className="terminal-sq" />
+                  <span className="terminal-sq" />
+                </span>
+                <span className="terminal-title mono">terminal</span>
+                <InfoTooltip
+                  darkSurface
+                  spec={PACKAGES_POPOVER}
+                  ariaLabel="Published Python and Rust packages"
+                  align="left"
+                />
+              </div>
+
+              <div className="terminal-switcher" role="tablist" aria-label="Package installer">
+                {INSTALL_OPTIONS.map((opt) => {
+                  const isActive = pkgManager === opt.id;
+                  return (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      className={`terminal-switch-tab mono${isActive ? ' active' : ''}`}
+                      onClick={() => setPkgManager(opt.id)}
+                    >
+                      {opt.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="terminal-row" role="tabpanel" aria-label={`${active.label} install command`}>
+              <code className="terminal-cmd mono">
+                <span className="tok-kw">$ </span>
+                {active.render()}
+              </code>
+              <button
+                type="button"
+                className="term-copy-btn"
+                aria-label="Copy install command"
+                title={copied ? 'Copied' : 'Copy'}
+                onClick={handleCopy}
+              >
+                {copied ? <CheckIcon /> : <ClipboardIcon />}
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
