@@ -108,6 +108,7 @@ const requiredUrls = [
   'https://doi.org/10.5281/zenodo.24727879',
   'https://github.com/ChimdinduDenalexOrakwue/qldpc-codes',
   'https://thermorna.com',
+  'https://doi.org/10.5281/zenodo.24733470',
   'https://pypi.org/project/thermorna/',
   'https://github.com/ChimdinduDenalexOrakwue/thermorna',
   'https://thermoidp.com',
@@ -116,7 +117,9 @@ const requiredUrls = [
   'https://github.com/ChimdinduDenalexOrakwue/thermoidp',
   // Catalog live links
   'https://solid-electrolytes.pages.dev',
+  'https://doi.org/10.5281/zenodo.24733472',
   'https://github.com/ChimdinduDenalexOrakwue/solid-electrolytes',
+  'https://doi.org/10.5281/zenodo.24733474',
   'https://github.com/ChimdinduDenalexOrakwue/openadmet-physics',
   'https://github.com/ChimdinduDenalexOrakwue/alzh-unsolved-solutions/tree/main/bbb_kpuu_v2',
   'https://doi.org/10.5281/zenodo.24708716',
@@ -139,7 +142,7 @@ for (const url of requiredUrls) {
 
 // 7. Validate every project link href is a real https:// URL (no dead # or placeholder links)
 const allProjectHrefs = [...projectsTs.matchAll(/href:\s*'([^']+)'/g)].map((m) => m[1]);
-assert.ok(allProjectHrefs.length >= 24, `Expected >= 24 project links, found ${allProjectHrefs.length}`);
+assert.ok(allProjectHrefs.length >= 27, `Expected >= 27 project links, found ${allProjectHrefs.length}`);
 for (const href of allProjectHrefs) {
   assert.ok(href.startsWith('https://'), `Project link must be https://, found: ${href}`);
   assert.ok(

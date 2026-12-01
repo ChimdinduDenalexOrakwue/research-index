@@ -158,11 +158,12 @@ export const PROJECTS: readonly ProjectItem[] = [
     popover: {
       header: 'THERMORNA · RUST THERMODYNAMICS',
       body: 'Pure-Rust Turner-2004 McCaskill engine (r = 0.9998 vs ViennaRNA) cutting OpenVaccine OOD error by 44% (0.2415 MCRMSE) and leading zero-shot wet-lab PERSIST-seq half-life transfer (r = 0.7739, n = 193) with 1.38× 50°C hEPO shelf-life gain.',
-      metaLabel: 'PyPI · Rust',
-      metaValue: 'thermorna · thermorna-rs',
+      metaLabel: 'DOI · PyPI',
+      metaValue: '10.5281/zenodo.24733470 · thermorna',
     },
     links: [
       { label: 'Try live ↗', href: 'https://thermorna.com', kind: 'live' },
+      { label: 'Paper', href: 'https://doi.org/10.5281/zenodo.24733470', kind: 'paper' },
       { label: 'PyPI', href: 'https://pypi.org/project/thermorna/', kind: 'pypi' },
       { label: 'GitHub', href: 'https://github.com/ChimdinduDenalexOrakwue/thermorna', kind: 'github' },
     ],
@@ -207,11 +208,12 @@ export const PROJECTS: readonly ProjectItem[] = [
     popover: {
       header: 'SOLID-STATE ELECTROLYTES · OBELIX OOD',
       body: 'Rust 3D disorder-aware BVSE + exact Z³ periodic percolation fused with CHGNet & MACE-MP-0. Achieves R² = +0.243 on strict OBELiX Prototype-OOD (n = 285, p = 0.0002 vs CGCNN/Magpie/MLIPs) and screens 534 H₂S-free DFT crystals into a 305-candidate air-stable atlas.',
-      metaLabel: 'Atlas',
-      metaValue: 'solid-electrolytes.pages.dev',
+      metaLabel: 'DOI',
+      metaValue: '10.5281/zenodo.24733472',
     },
     links: [
       { label: 'Atlas ↗', href: 'https://solid-electrolytes.pages.dev', kind: 'live' },
+      { label: 'Paper', href: 'https://doi.org/10.5281/zenodo.24733472', kind: 'paper' },
       { label: 'GitHub', href: 'https://github.com/ChimdinduDenalexOrakwue/solid-electrolytes', kind: 'github' },
     ],
   },
@@ -228,10 +230,11 @@ export const PROJECTS: readonly ProjectItem[] = [
     popover: {
       header: 'OPENADMET · ZERO-LEAKAGE BENCHMARK',
       body: '5-pillar physics + GFN2-xTB quantum reactivity + AutoDock Vina cryo-EM/X-ray docking (7,505 docks) + zero-label foundation models. Verified 0/0/0 (canonical / connectivity / InChIKey-14) train-test overlap across all 17 suites (29 endpoints), beating Morgan LGBM on 28/29 and MapLight on 27/29.',
-      metaLabel: 'Repository',
-      metaValue: 'ChimdinduDenalexOrakwue/openadmet-physics',
+      metaLabel: 'DOI',
+      metaValue: '10.5281/zenodo.24733474',
     },
     links: [
+      { label: 'Paper', href: 'https://doi.org/10.5281/zenodo.24733474', kind: 'paper' },
       { label: 'GitHub', href: 'https://github.com/ChimdinduDenalexOrakwue/openadmet-physics', kind: 'github' },
     ],
   },
