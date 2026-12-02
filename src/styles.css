@@ -804,7 +804,7 @@ main {
 
 .catalog-col-header {
   display: grid;
-  grid-template-columns: 32px minmax(0, 1fr) 224px 216px;
+  grid-template-columns: 32px minmax(0, 1fr) 252px 216px;
   gap: 18px;
   align-items: center;
   padding: 10px 22px;
@@ -825,7 +825,7 @@ main {
 .catalog-row {
   position: relative;
   display: grid;
-  grid-template-columns: 32px minmax(0, 1fr) 224px 216px;
+  grid-template-columns: 32px minmax(0, 1fr) 252px 216px;
   gap: 18px;
   align-items: start;
   padding: 18px 22px;
@@ -951,7 +951,7 @@ main {
 
 .packages-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 520px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 680px);
   align-items: center;
   gap: 32px;
   padding-top: 32px;

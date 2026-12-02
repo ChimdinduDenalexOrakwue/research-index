@@ -15,22 +15,25 @@ const INSTALL_OPTIONS: readonly InstallOption[] = [
   {
     id: 'uv',
     label: 'uv',
-    raw: 'uv add thermoab thermorna thermoidp',
+    raw: 'uv add thermoab thermorna thermoidp solid-electrolytes openadmet-physics',
     render: () => (
       <>
         uv add <span className="tok-str">thermoab</span> <span className="tok-str">thermorna</span>{' '}
-        <span className="tok-str">thermoidp</span>
+        <span className="tok-str">thermoidp</span> <span className="tok-str">solid-electrolytes</span>{' '}
+        <span className="tok-str">openadmet-physics</span>
       </>
     ),
   },
   {
     id: 'pip',
     label: 'pip',
-    raw: 'pip install thermoab thermorna thermoidp',
+    raw: 'pip install thermoab thermorna thermoidp solid-electrolytes openadmet-physics',
     render: () => (
       <>
         pip install <span className="tok-str">thermoab</span>{' '}
-        <span className="tok-str">thermorna</span> <span className="tok-str">thermoidp</span>
+        <span className="tok-str">thermorna</span> <span className="tok-str">thermoidp</span>{' '}
+        <span className="tok-str">solid-electrolytes</span>{' '}
+        <span className="tok-str">openadmet-physics</span>
       </>
     ),
   },
@@ -38,9 +41,9 @@ const INSTALL_OPTIONS: readonly InstallOption[] = [
 
 const PACKAGES_POPOVER = {
   header: 'OPEN-SOURCE PACKAGES · PYPI & RUST',
-  body: 'Published via OIDC on PyPI with prebuilt Rust ABI3 wheels for Linux, macOS, and Windows: thermoab, thermorna (+ thermorna-rs), and thermoidp (+ thermoidp-rs).',
+  body: 'Published on PyPI with prebuilt native wheels for Linux, macOS, and Windows (no Rust compiler required): thermoab, thermorna (+ thermorna-rs), thermoidp (+ thermoidp-rs), solid-electrolytes, and openadmet-physics.',
   metaLabel: 'Packages',
-  metaValue: '5 live Python & Rust distributions',
+  metaValue: '7 live PyPI & Rust distributions',
 };
 
 export function PackagesBar() {
