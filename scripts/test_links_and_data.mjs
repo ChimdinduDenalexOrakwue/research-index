@@ -185,6 +185,8 @@ const forbiddenPatterns = [
   { name: 'Stale qLDPC frontier/error claim', re: /(9\/20 novel|8 record weight-6|10[×x]\s+fewer)/i },
   { name: 'Blanket 100% Reproducible badge', re: /value:\s*'100%'/ },
   { name: 'Inaccurate AC-SINS syringe wording', re: /\bsyringe\b/i },
+  { name: 'Stale 244 MILP wording (must split 229 HiGHS MILPs + 15 exact graph)', re: /244(?:\/244)?\s+MILP/i },
+  { name: 'Stale OpenADMET clean_trva 0.870', re: /clean_trva\s+0\.870/i },
   {
     name: 'Pinned v1 Zenodo DOI (must use Concept DOI)',
     re: /zenodo\.(24727879|24733474|24733472|24733470|24727881|24708775|24711885|24708716)\b/,

@@ -133,10 +133,10 @@ export const PROJECTS: readonly ProjectItem[] = [
     summary:
       'Publishes 20 compact quantum error-correcting codes with exact minimum distances proved independently by two solvers, reconciled against 826 public baselines.',
     metricPrimary: '20 exact-proved codes',
-    metricDetail: '4/20 vs papers · 7.4× block ratio',
+    metricDetail: '4/20 vs papers · 7.4× vs Gross (5%)',
     popover: {
       header: 'QLDPC · TWO-TIER RECONCILIATION',
-      body: '20 mutually Pareto-optimal CSS qLDPC codes (w ∈ {6, 7, 8}, n ≤ 280), exact-proved by SciPy HiGHS MILP and C++20 branch-and-bound. Reconciled against 826 public baselines (n ≤ 300, w ≤ 8, k ≥ 2, d ≥ 2): vs. 20 papers (584 entries from 22,546+ surveyed), 4/20 strictly undominated; vs. all 826 incl. qecchallenge.com, live 3-colored Tanner-graph isomorphism verifies 4/4 ties (1 non-isomorphic tie w = 7 [[150, 33, 6]] + 3 isomorphic ties). Code-capacity BP-OSD at 5%: [[240, 16, 14]] logs 10/10,000 vs. 74/10,000 block failures for IBM Gross (7.4× block / 9.9× per-logical).',
+      body: '20 mutually Pareto-optimal CSS qLDPC codes (w ∈ {6, 7, 8}, n ≤ 280), exact-proved by SciPy HiGHS MILP and C++20 branch-and-bound. Reconciled against 826 public baselines (n ≤ 300, 6 ≤ w ≤ 8, k ≥ 2, d ≥ 2): vs. 20 papers (584 entries from 22,546+ surveyed), 4/20 strictly undominated; vs. all 826 incl. qecchallenge.com, live 3-colored Tanner-graph isomorphism verifies 4/4 ties (1 non-isomorphic tie w = 7 [[150, 33, 6]] + 3 isomorphic ties). Code-capacity BP-OSD at 5% simulated noise: [[240, 16, 14]] logs 10/10,000 vs. 74/10,000 block failures for IBM Gross (7.4× block / 9.9× per-logical).',
       metaLabel: 'Concept DOI · License',
       metaValue: '10.5281/zenodo.24727878 (CC-BY 4.0) · MIT',
     },
@@ -224,7 +224,7 @@ export const PROJECTS: readonly ProjectItem[] = [
     metricPrimary: '305 screened candidates',
     popover: {
       header: 'SOLID-STATE ELECTROLYTES · UNSEEN STRUCTURES',
-      body: 'Pure-Rust 3D disorder-aware BVSE percolation fused with CHGNet & MACE-MP-0. Unseen OBELiX prototypes (n = 285): Physics-Only holds R² = +0.243 and Physics–MLIP Fusion holds R² = +0.221 (p = 0.0002 vs. negative ML/GNN/MLIP baselines; StructureMatcher analogue sensitivity R² = +0.203 / +0.195); conflict-free E_a OOD (n = 167, 0 SG/ICSD/σ conflicts): Fusion 0.179 eV MAE, ρ = +0.728, R² = +0.328. Chemsys-OOD Fusion beats physics alone at two-sided p = 0.030 (grouped p = 0.074). Screens 534 H₂S-free DFT crystals into 305 computationally screened non-sulfide candidates (estimated handling tiers: 124 ambient-air, 95 dry-room, 86 inert).',
+      body: 'Pure-Rust 3D disorder-aware BVSE percolation fused with CHGNet & MACE-MP-0. Unseen OBELiX prototypes (n = 285): Physics-Only holds R² = +0.243 and Physics–MLIP Fusion holds R² = +0.221 (p = 0.0002 vs. negative ML/GNN/MLIP baselines; StructureMatcher analogue sensitivity R² = +0.203 / +0.195); conflict-free E_a OOD (n = 167, 0 SG/ICSD/σ conflicts): Fusion 0.179 eV MAE, ρ = +0.728, R² = +0.328 (p ≤ 0.0016, grouped p ≤ 0.0100; standalone Physics-Only p ≤ 0.0084, grouped p ≤ 0.0272). Chemsys-OOD Fusion beats physics alone at two-sided p = 0.030 (grouped p = 0.074). Screens 534 H₂S-free DFT crystals into 305 computationally screened non-sulfide candidates (estimated handling tiers: 124 ambient-air, 95 dry-room, 86 inert).',
       metaLabel: 'Concept DOI · PyPI · License',
       metaValue: '10.5281/zenodo.24733471 (CC-BY 4.0) · solid-electrolytes · MIT',
     },
@@ -248,7 +248,7 @@ export const PROJECTS: readonly ProjectItem[] = [
     metricPrimary: '28/29 wins · 10/10 TDC',
     popover: {
       header: 'OPENADMET · DRUG SAFETY & METABOLISM',
-      body: '17 suites (29 endpoints, incl. retrospective evaluations on originally blinded OpenADMET test partitions) after excising 143 TDC overlaps incl. 67 Stage-3 rows (59 global InChIKey-14 keys; 0/67 heavy-atom mismatches). Primary transductive SVD vs. strictly fold-inductive sensitivity (29/29 NPZs on v0.1.0-tdc-5seed; fold-local Hill+SVD CYP MAE 0.6655 vs. 0.6661); unit-weight putative TDI negatives + measured-only ablation (0.3263 → 0.2266). Beats Morgan/CheMeleon/MapLight/MLP on 28/28/27/23 of 29 (13/13 Morgan curated TDC wins, 11/13 sig; Holm-116: 18/12/9/11). Unmodified 5-seed PyTDC (10/22 tasks, 10/10 vs. MapLight): hERG 0.863 ± 0.011 (0.0113) vs. clean_trva 0.870 ± 0.007 (p = 0.1875, observed positive shift).',
+      body: '17 suites (29 endpoints, incl. retrospective evaluations on originally blinded OpenADMET test partitions) after excising 143 TDC overlaps incl. 67 Stage-3 rows (59 global InChIKey-14 keys; 0/67 heavy-atom mismatches). Primary transductive SVD vs. strictly fold-local tabular sensitivity (29/29 NPZs on v0.1.0-tdc-5seed; dir-norm median +0.0004 [20/29], raw median −0.0003; fold-local Hill+SVD CYP MAE 0.6655 vs. 0.6661); unit-weight putative TDI negatives + measured-only ablation (0.3263 → 0.2266). Beats Morgan/CheMeleon/MapLight/MLP on 28/28/27/23 of 29 (13/13 Morgan curated TDC wins, 11/13 sig; Holm-116: 18/12/9/11). Unmodified 5-seed PyTDC (10/22 tasks, 10/10 vs. MapLight): hERG 0.863 ± 0.011 (0.0113) vs. clean_trva 0.871 ± 0.007 (p = 0.1875, observed positive shift).',
       metaLabel: 'Concept DOI · Release · License',
       metaValue: '10.5281/zenodo.24733473 (CC-BY 4.0) · v0.1.0-tdc-5seed · MIT',
     },
@@ -354,7 +354,7 @@ export const PROJECTS: readonly ProjectItem[] = [
     metricPrimary: '134 SDP duals · 10 optima',
     popover: {
       header: 'DNA STORAGE · VERIFIED DUAL BOUNDS',
-      body: 'Proves D₄(6,2) ≤ 30 via 133/133 replayable certificates (4 Case-A + all 129 Case-B dual factor matrices), D₄(7,2) ≤ 86 via canonical 10-block Schrijver θ′ dual with conservative Higham forward-error envelopes, and unrestricted LP bound D₄(9,2) ≤ 775; default verifier checks full 244/244 MILP support cuts (177/177 + 67/67). Sets constructive records for lengths 8–10 (162, 436, 1,148) plus 10 exact UHS optima, 26 rational Farkas duals, and exact Cycle+Walk LP baselines (2,7,3) = 44.33 & (4,5,3) = 346.',
+      body: 'Proves D₄(6,2) ≤ 30 via 133/133 replayable certificates (4 Case-A + all 129 Case-B dual factor matrices), D₄(7,2) ≤ 86 via canonical 10-block Schrijver θ′ dual with conservative Higham forward-error envelopes, and unrestricted LP bound D₄(9,2) ≤ 775; default verifier runs all 244 support-cut checks (229 HiGHS MILPs + 15 exact graph checks). Sets constructive records for lengths 8–10 (162, 436, 1,148) plus 10 exact UHS optima, 26 rational Farkas duals, and exact Cycle+Walk LP baselines (2,7,3) = 44.33 & (4,5,3) = 346.',
       metaLabel: 'Concept DOI · Release · License',
       metaValue: '10.5281/zenodo.24711884 (CC-BY 4.0) · v0.2.0-comb-certificates · MIT',
     },
