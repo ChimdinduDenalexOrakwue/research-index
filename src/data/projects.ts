@@ -104,18 +104,18 @@ export const PROJECTS: readonly ProjectItem[] = [
     domainLabel: 'Biology & Medicine',
     licenseLabel: 'MIT · CC-BY 4.0',
     summary:
-      'Predicts whether antibody medicines stay smooth in a syringe or clump together from sequence and 3D shape, using unfitted electrostatics and nested-CV language-model blending.',
+      'Predicts antibody colloidal self-interaction (measured via gold-nanoparticle plasmon spectral shift) from sequence and 3D shape, using unfitted electrostatics and nested-CV language-model blending.',
     metricPrimary: '+0.5518 composite ρ',
     metricDetail: 'beats 13 reporting baselines',
     popover: {
       header: 'THERMOAB · CLINICAL ANTIBODIES',
-      body: 'GDPa1 clinical antibody benchmark (AC-SINS self-association, n = 242): composite ThermoAb-ZS (3D) reaches Spearman ρ = +0.5518 (95% CI [+0.458, +0.636]), surpassing all 13 reporting official comparators (of 17 total; AbLang2 +0.5344; raw 3D dipole alone is +0.5095). Nested-CV Fv-only blending hits 5-assay mean ρ = 0.4561 (Full-IgG 0.4938); strict <90% Needleman–Wunsch transfer holds on GDPa1-disjoint (n = 105) and Jain 2024 (n = 37).',
-      metaLabel: 'DOI · License',
-      metaValue: '10.5281/zenodo.24727881 (CC-BY 4.0) · MIT',
+      body: 'GDPa1 clinical antibody benchmark (AC-SINS gold-nanoparticle plasmon spectral shift Δλ_max measuring colloidal self-interaction, n = 242): composite ThermoAb-ZS (3D) reaches Spearman ρ = +0.5518 (95% CI [+0.458, +0.636]), surpassing all 13 reporting official comparators (of 17 total; AbLang2 +0.5344; raw 3D dipole alone is +0.5095). Nested-CV Fv-only blending hits 5-assay mean ρ = 0.4561 (Full-IgG 0.4938); strict <90% Needleman–Wunsch transfer holds on GDPa1-disjoint (n = 105) and Jain 2024 (n = 37).',
+      metaLabel: 'Concept DOI · License',
+      metaValue: '10.5281/zenodo.24727880 (CC-BY 4.0) · MIT',
     },
     links: [
       { label: 'Try live ↗', href: 'https://thermoab.dev', kind: 'live' },
-      { label: 'Paper', href: 'https://doi.org/10.5281/zenodo.24727881', kind: 'paper' },
+      { label: 'Paper', href: 'https://doi.org/10.5281/zenodo.24727880', kind: 'paper' },
       { label: 'PyPI', href: 'https://pypi.org/project/thermoab/', kind: 'pypi' },
       { label: 'GitHub', href: 'https://github.com/ChimdinduDenalexOrakwue/thermoab', kind: 'github' },
     ],
@@ -136,8 +136,8 @@ export const PROJECTS: readonly ProjectItem[] = [
     metricDetail: '4/20 vs papers · 7.4× block ratio',
     popover: {
       header: 'QLDPC · TWO-TIER RECONCILIATION',
-      body: '20 mutually Pareto-optimal CSS qLDPC codes (w ∈ {6, 7, 8}, n ≤ 280), exact-proved by SciPy HiGHS MILP and C++20 branch-and-bound. vs. 20 papers (584 entries from 22,546+ surveyed): 4/20 strictly undominated. vs. all 826 public codes incl. qecchallenge.com: 1 non-isomorphic frontier tie (w = 7 [[150, 33, 6]]) + 3 isomorphic ties. Code-capacity BP-OSD at 5%: [[240, 16, 14]] logs 10/10,000 vs. 74/10,000 block failures for IBM Gross (7.4× block / 9.9× per-logical).',
-      metaLabel: 'DOI · License',
+      body: '20 mutually Pareto-optimal CSS qLDPC codes (w ∈ {6, 7, 8}, n ≤ 280), exact-proved by SciPy HiGHS MILP and C++20 branch-and-bound. Reconciled against 826 public baselines (n ≤ 300, w ≤ 8, k ≥ 2, d ≥ 2): vs. 20 papers (584 entries from 22,546+ surveyed), 4/20 strictly undominated; vs. all 826 incl. qecchallenge.com, live 3-colored Tanner-graph isomorphism verifies 4/4 ties (1 non-isomorphic tie w = 7 [[150, 33, 6]] + 3 isomorphic ties). Code-capacity BP-OSD at 5%: [[240, 16, 14]] logs 10/10,000 vs. 74/10,000 block failures for IBM Gross (7.4× block / 9.9× per-logical).',
+      metaLabel: 'Concept DOI · License',
       metaValue: '10.5281/zenodo.24727878 (CC-BY 4.0) · MIT',
     },
     links: [
@@ -163,12 +163,12 @@ export const PROJECTS: readonly ProjectItem[] = [
     popover: {
       header: 'THERMORNA · RUST THERMODYNAMICS',
       body: 'Pure-Rust Turner-2004 McCaskill engine (r = 0.9998 vs. ViennaRNA, ≤ 1.42×10⁻¹⁴ prob. error). Wet-lab benchmarks: cuts OpenVaccine-107 cluster-OOD error 44.0% (0.2415 MCRMSE across 238 test RNAs / 89 clusters; capacity-matched ablation isolates 37°C physics) and leads PERSIST-seq amplicon degradation rate zero-shot transfer (r = 0.7739, n = 193). Modeled 50°C estimates (in silico, wet-lab validation needed): 1.11–1.38× across 5 benign proteins (hEPO, eGFP, Firefly Luciferase, hFIX, 4,440-nt Human CFTR; 1.64× eGFP vs. ModernaRef).',
-      metaLabel: 'DOI · Release · License',
-      metaValue: '10.5281/zenodo.24733470 (CC-BY 4.0) · v0.1.0-checkpoints · MIT',
+      metaLabel: 'Concept DOI · Release · License',
+      metaValue: '10.5281/zenodo.24733469 (CC-BY 4.0) · v0.1.0-checkpoints · MIT',
     },
     links: [
       { label: 'Try live ↗', href: 'https://thermorna.com', kind: 'live' },
-      { label: 'Paper', href: 'https://doi.org/10.5281/zenodo.24733470', kind: 'paper' },
+      { label: 'Paper', href: 'https://doi.org/10.5281/zenodo.24733469', kind: 'paper' },
       { label: 'PyPI', href: 'https://pypi.org/project/thermorna/', kind: 'pypi' },
       { label: 'GitHub', href: 'https://github.com/ChimdinduDenalexOrakwue/thermorna', kind: 'github' },
       {
@@ -194,13 +194,13 @@ export const PROJECTS: readonly ProjectItem[] = [
     metricDetail: '#1 of 97 (3-assay) · 6/6 AI lifts',
     popover: {
       header: 'THERMOIDP · PROTEINGYM V1.3',
-      body: 'All 217 ProteinGym v1.3 assays (2.47M variants): #1 of 97 models strictly on the 3-assay amyloid nucleation subset (mean |ρ| = 0.5706 with CALVADOS-2; 0.5382 additive). Ungated +0.2z fusion boosts ESMC-600M by +0.0107 (5.5σ, 161/217 wins); pLDDT-gated fusion (< 75 AF2 confidence) gives positive point gains on 6/6 models (ESMC-600M +0.00085; 3/6 grouped 95% CIs > 0, 3/6 cross zero incl. #2 VenusREM, ProSST-2048, VespaG).',
-      metaLabel: 'DOI · Release · License',
-      metaValue: '10.5281/zenodo.24708775 (CC-BY 4.0) · v0.1.0-eval-artifacts · MIT',
+      body: 'All 217 ProteinGym v1.3 assays (2.47M variants): #1 of 97 models strictly on the 3-assay amyloid nucleation subset (mean |ρ| = 0.5706 with CALVADOS-2; 0.5382 additive). Ungated +0.2z fusion boosts ESMC-600M by +0.0107 (5.5σ, 161/217 wins); pLDDT-gated fusion (< 75 AF2 confidence) gives positive point gains on 6/6 models (ESMC-600M +0.00085; exact deterministic grouped CIs via compute_gated_fusion_cis.py across 6/6 records on v0.1.0-eval-artifacts: 3/6 CIs > 0, 3/6 cross zero incl. #2 VenusREM, ProSST-2048, VespaG).',
+      metaLabel: 'Concept DOI · Release · License',
+      metaValue: '10.5281/zenodo.24708774 (CC-BY 4.0) · v0.1.0-eval-artifacts · MIT',
     },
     links: [
       { label: 'Try live ↗', href: 'https://thermoidp.com', kind: 'live' },
-      { label: 'Paper', href: 'https://doi.org/10.5281/zenodo.24708775', kind: 'paper' },
+      { label: 'Paper', href: 'https://doi.org/10.5281/zenodo.24708774', kind: 'paper' },
       { label: 'PyPI', href: 'https://pypi.org/project/thermoidp/', kind: 'pypi' },
       { label: 'GitHub', href: 'https://github.com/ChimdinduDenalexOrakwue/thermoidp', kind: 'github' },
       {
@@ -224,13 +224,13 @@ export const PROJECTS: readonly ProjectItem[] = [
     metricPrimary: '305 screened candidates',
     popover: {
       header: 'SOLID-STATE ELECTROLYTES · UNSEEN STRUCTURES',
-      body: 'Pure-Rust 3D disorder-aware BVSE percolation fused with CHGNet & MACE-MP-0. Unseen OBELiX prototypes (n = 285): Physics-Only holds R² = +0.243 and Physics–MLIP Fusion holds R² = +0.221 (p = 0.0002 vs. negative ML/GNN/MLIP baselines); repaired E_a OOD (n = 202): Fusion 0.183 eV MAE, ρ = +0.647, R² = +0.265. Chemsys-OOD Fusion beats physics alone at two-sided p = 0.030 (grouped p = 0.074). Screens 534 H₂S-free DFT crystals into 305 computationally screened non-sulfide candidates (estimated handling tiers: 124 ambient-air, 95 dry-room, 86 inert).',
-      metaLabel: 'DOI · PyPI · License',
-      metaValue: '10.5281/zenodo.24733472 (CC-BY 4.0) · solid-electrolytes · MIT',
+      body: 'Pure-Rust 3D disorder-aware BVSE percolation fused with CHGNet & MACE-MP-0. Unseen OBELiX prototypes (n = 285): Physics-Only holds R² = +0.243 and Physics–MLIP Fusion holds R² = +0.221 (p = 0.0002 vs. negative ML/GNN/MLIP baselines; StructureMatcher analogue sensitivity R² = +0.203 / +0.195); conflict-free E_a OOD (n = 167, 0 SG/ICSD/σ conflicts): Fusion 0.179 eV MAE, ρ = +0.728, R² = +0.328. Chemsys-OOD Fusion beats physics alone at two-sided p = 0.030 (grouped p = 0.074). Screens 534 H₂S-free DFT crystals into 305 computationally screened non-sulfide candidates (estimated handling tiers: 124 ambient-air, 95 dry-room, 86 inert).',
+      metaLabel: 'Concept DOI · PyPI · License',
+      metaValue: '10.5281/zenodo.24733471 (CC-BY 4.0) · solid-electrolytes · MIT',
     },
     links: [
       { label: 'Atlas ↗', href: 'https://solid-electrolytes.pages.dev', kind: 'live' },
-      { label: 'Paper', href: 'https://doi.org/10.5281/zenodo.24733472', kind: 'paper' },
+      { label: 'Paper', href: 'https://doi.org/10.5281/zenodo.24733471', kind: 'paper' },
       { label: 'PyPI', href: 'https://pypi.org/project/solid-electrolytes/', kind: 'pypi' },
       { label: 'GitHub', href: 'https://github.com/ChimdinduDenalexOrakwue/solid-electrolytes', kind: 'github' },
     ],
@@ -248,12 +248,12 @@ export const PROJECTS: readonly ProjectItem[] = [
     metricPrimary: '28/29 wins · 10/10 TDC',
     popover: {
       header: 'OPENADMET · DRUG SAFETY & METABOLISM',
-      body: '17 suites (29 endpoints, incl. retrospective evaluations on originally blinded OpenADMET test partitions) after excising 143 TDC overlaps incl. 67 Stage-3 tautomer/charge rows (59 global InChIKey-14 keys; 0/67 heavy-atom connectivity mismatches). Fold-local Hill+SVD cuts CYP MAE to 0.6655 (pooled 0.6661). Beats Morgan/CheMeleon/MapLight/MLP on 28/28/27/23 of 29 (Holm-116: 18/12/9/11). Separate unmodified 5-seed PyTDC evaluation covers 10 selected tasks out of 22 (10/10 vs. MapLight).',
-      metaLabel: 'DOI · Release · License',
-      metaValue: '10.5281/zenodo.24733474 (CC-BY 4.0) · v0.1.0-tdc-5seed · MIT',
+      body: '17 suites (29 endpoints, incl. retrospective evaluations on originally blinded OpenADMET test partitions) after excising 143 TDC overlaps incl. 67 Stage-3 rows (59 global InChIKey-14 keys; 0/67 heavy-atom mismatches). Primary transductive SVD vs. strictly fold-inductive sensitivity (29/29 NPZs on v0.1.0-tdc-5seed; fold-local Hill+SVD CYP MAE 0.6655 vs. 0.6661); unit-weight putative TDI negatives + measured-only ablation (0.3263 → 0.2266). Beats Morgan/CheMeleon/MapLight/MLP on 28/28/27/23 of 29 (13/13 Morgan curated TDC wins, 11/13 sig; Holm-116: 18/12/9/11). Unmodified 5-seed PyTDC (10/22 tasks, 10/10 vs. MapLight): hERG 0.863 ± 0.011 (0.0113) vs. clean_trva 0.870 ± 0.007 (p = 0.1875, observed positive shift).',
+      metaLabel: 'Concept DOI · Release · License',
+      metaValue: '10.5281/zenodo.24733473 (CC-BY 4.0) · v0.1.0-tdc-5seed · MIT',
     },
     links: [
-      { label: 'Paper', href: 'https://doi.org/10.5281/zenodo.24733474', kind: 'paper' },
+      { label: 'Paper', href: 'https://doi.org/10.5281/zenodo.24733473', kind: 'paper' },
       { label: 'PyPI', href: 'https://pypi.org/project/openadmet-physics/', kind: 'pypi' },
       { label: 'GitHub', href: 'https://github.com/ChimdinduDenalexOrakwue/openadmet-physics', kind: 'github' },
       {
@@ -304,11 +304,11 @@ export const PROJECTS: readonly ProjectItem[] = [
     popover: {
       header: "HUNTINGTON'S KINETICS · LEAN 4",
       body: 'Identifiability and Fisher-information theory for pure birth-with-killing somatic CAG repeat expansion & neuronal loss, illustrated with a simulated 5-allele mechanistic cohort (example alleles & ages, no patient data). All 36 core theorems machine-verified in 5,360 lines of Lean 4 with no unproven placeholders (zero sorry) using only standard axioms.',
-      metaLabel: 'DOI · License',
-      metaValue: '10.5281/zenodo.24708716 (CC-BY 4.0) · MIT',
+      metaLabel: 'Concept DOI · License',
+      metaValue: '10.5281/zenodo.24708715 (CC-BY 4.0) · MIT',
     },
     links: [
-      { label: 'Paper', href: 'https://doi.org/10.5281/zenodo.24708716', kind: 'paper' },
+      { label: 'Paper', href: 'https://doi.org/10.5281/zenodo.24708715', kind: 'paper' },
       {
         label: 'GitHub',
         href: 'https://github.com/ChimdinduDenalexOrakwue/alzh-unsolved-solutions/tree/main/huntington-somatic-cag-kinetics',
@@ -354,12 +354,12 @@ export const PROJECTS: readonly ProjectItem[] = [
     metricPrimary: '134 SDP duals · 10 optima',
     popover: {
       header: 'DNA STORAGE · VERIFIED DUAL BOUNDS',
-      body: 'Proves D₄(6,2) ≤ 30 via 133/133 replayable certificates (4 Case-A + all 129 Case-B dual factor matrices), D₄(7,2) ≤ 86 via canonical 10-block Schrijver θ′ dual with conservative Higham forward-error envelopes, and unrestricted LP bound D₄(9,2) ≤ 775; sets constructive records for lengths 8–10 (162, 436, 1,148) plus 10 exact UHS optima and 26 rational Farkas duals.',
-      metaLabel: 'DOI · Release · License',
-      metaValue: '10.5281/zenodo.24711885 (CC-BY 4.0) · v0.2.0-comb-certificates · MIT',
+      body: 'Proves D₄(6,2) ≤ 30 via 133/133 replayable certificates (4 Case-A + all 129 Case-B dual factor matrices), D₄(7,2) ≤ 86 via canonical 10-block Schrijver θ′ dual with conservative Higham forward-error envelopes, and unrestricted LP bound D₄(9,2) ≤ 775; default verifier checks full 244/244 MILP support cuts (177/177 + 67/67). Sets constructive records for lengths 8–10 (162, 436, 1,148) plus 10 exact UHS optima, 26 rational Farkas duals, and exact Cycle+Walk LP baselines (2,7,3) = 44.33 & (4,5,3) = 346.',
+      metaLabel: 'Concept DOI · Release · License',
+      metaValue: '10.5281/zenodo.24711884 (CC-BY 4.0) · v0.2.0-comb-certificates · MIT',
     },
     links: [
-      { label: 'Paper', href: 'https://doi.org/10.5281/zenodo.24711885', kind: 'paper' },
+      { label: 'Paper', href: 'https://doi.org/10.5281/zenodo.24711884', kind: 'paper' },
       {
         label: 'GitHub',
         href: 'https://github.com/ChimdinduDenalexOrakwue/alzh-unsolved-solutions',

@@ -97,40 +97,40 @@ assert.ok(
   'BBB K_p,uu must carry honest Partial status badge',
 );
 
-// 6. Required live URLs check (projects + footer)
+// 6. Required live URLs check (projects + footer) — ALL 8 Zenodo paper links MUST be Concept DOIs
 const requiredUrls = [
-  // Flagship live tools + papers + PyPI + GitHub
+  // Flagship live tools + papers (Concept DOIs) + PyPI + GitHub
   'https://thermoab.dev',
-  'https://doi.org/10.5281/zenodo.24727881',
+  'https://doi.org/10.5281/zenodo.24727880',
   'https://pypi.org/project/thermoab/',
   'https://github.com/ChimdinduDenalexOrakwue/thermoab',
   'https://qldpc-codes.pages.dev',
   'https://doi.org/10.5281/zenodo.24727878',
   'https://github.com/ChimdinduDenalexOrakwue/qldpc-codes',
   'https://thermorna.com',
-  'https://doi.org/10.5281/zenodo.24733470',
+  'https://doi.org/10.5281/zenodo.24733469',
   'https://pypi.org/project/thermorna/',
   'https://github.com/ChimdinduDenalexOrakwue/thermorna',
   'https://github.com/ChimdinduDenalexOrakwue/thermorna/releases/tag/v0.1.0-checkpoints',
   'https://thermoidp.com',
-  'https://doi.org/10.5281/zenodo.24708775',
+  'https://doi.org/10.5281/zenodo.24708774',
   'https://pypi.org/project/thermoidp/',
   'https://github.com/ChimdinduDenalexOrakwue/thermoidp',
   'https://github.com/ChimdinduDenalexOrakwue/thermoidp/releases/tag/v0.1.0-eval-artifacts',
-  // Catalog live links
+  // Catalog live links (Concept DOIs)
   'https://solid-electrolytes.pages.dev',
-  'https://doi.org/10.5281/zenodo.24733472',
+  'https://doi.org/10.5281/zenodo.24733471',
   'https://pypi.org/project/solid-electrolytes/',
   'https://github.com/ChimdinduDenalexOrakwue/solid-electrolytes',
-  'https://doi.org/10.5281/zenodo.24733474',
+  'https://doi.org/10.5281/zenodo.24733473',
   'https://pypi.org/project/openadmet-physics/',
   'https://github.com/ChimdinduDenalexOrakwue/openadmet-physics',
   'https://github.com/ChimdinduDenalexOrakwue/openadmet-physics/releases/tag/v0.1.0-tdc-5seed',
   'https://github.com/ChimdinduDenalexOrakwue/alzh-unsolved-solutions/tree/main/bbb_kpuu_v2',
-  'https://doi.org/10.5281/zenodo.24708716',
+  'https://doi.org/10.5281/zenodo.24708715',
   'https://github.com/ChimdinduDenalexOrakwue/alzh-unsolved-solutions/tree/main/huntington-somatic-cag-kinetics',
   'https://github.com/ChimdinduDenalexOrakwue/exact-decode-kernels',
-  'https://doi.org/10.5281/zenodo.24711885',
+  'https://doi.org/10.5281/zenodo.24711884',
   'https://github.com/ChimdinduDenalexOrakwue/alzh-unsolved-solutions',
   'https://github.com/ChimdinduDenalexOrakwue/alzh-unsolved-solutions/releases/tag/v0.2.0-comb-certificates',
   'https://github.com/ChimdinduDenalexOrakwue/open-math-agents',
@@ -184,6 +184,11 @@ const forbiddenPatterns = [
   { name: 'Stale ThermoAb 17-baseline claim', re: /all 17 trained/i },
   { name: 'Stale qLDPC frontier/error claim', re: /(9\/20 novel|8 record weight-6|10[×x]\s+fewer)/i },
   { name: 'Blanket 100% Reproducible badge', re: /value:\s*'100%'/ },
+  { name: 'Inaccurate AC-SINS syringe wording', re: /\bsyringe\b/i },
+  {
+    name: 'Pinned v1 Zenodo DOI (must use Concept DOI)',
+    re: /zenodo\.(24727879|24733474|24733472|24733470|24727881|24708775|24711885|24708716)\b/,
+  },
 ];
 
 const licenseMatches = [...projectsBlock.matchAll(/licenseLabel:\s*'([^']+)'/g)].map((m) => m[1]);
