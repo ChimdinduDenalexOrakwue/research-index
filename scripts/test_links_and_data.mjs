@@ -111,10 +111,12 @@ const requiredUrls = [
   'https://doi.org/10.5281/zenodo.24733470',
   'https://pypi.org/project/thermorna/',
   'https://github.com/ChimdinduDenalexOrakwue/thermorna',
+  'https://github.com/ChimdinduDenalexOrakwue/thermorna/releases/tag/v0.1.0-checkpoints',
   'https://thermoidp.com',
   'https://doi.org/10.5281/zenodo.24708775',
   'https://pypi.org/project/thermoidp/',
   'https://github.com/ChimdinduDenalexOrakwue/thermoidp',
+  'https://github.com/ChimdinduDenalexOrakwue/thermoidp/releases/tag/v0.1.0-eval-artifacts',
   // Catalog live links
   'https://solid-electrolytes.pages.dev',
   'https://doi.org/10.5281/zenodo.24733472',
@@ -123,12 +125,14 @@ const requiredUrls = [
   'https://doi.org/10.5281/zenodo.24733474',
   'https://pypi.org/project/openadmet-physics/',
   'https://github.com/ChimdinduDenalexOrakwue/openadmet-physics',
+  'https://github.com/ChimdinduDenalexOrakwue/openadmet-physics/releases/tag/v0.1.0-tdc-5seed',
   'https://github.com/ChimdinduDenalexOrakwue/alzh-unsolved-solutions/tree/main/bbb_kpuu_v2',
   'https://doi.org/10.5281/zenodo.24708716',
   'https://github.com/ChimdinduDenalexOrakwue/alzh-unsolved-solutions/tree/main/huntington-somatic-cag-kinetics',
   'https://github.com/ChimdinduDenalexOrakwue/exact-decode-kernels',
   'https://doi.org/10.5281/zenodo.24711885',
   'https://github.com/ChimdinduDenalexOrakwue/alzh-unsolved-solutions',
+  'https://github.com/ChimdinduDenalexOrakwue/alzh-unsolved-solutions/releases/tag/v0.2.0-comb-certificates',
   'https://github.com/ChimdinduDenalexOrakwue/open-math-agents',
   // Footer profile links
   'https://orcid.org/0009-0003-9851-042X',
@@ -175,7 +179,16 @@ const forbiddenPatterns = [
   { name: 'Email address', re: /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/ },
   { name: 'Timing fluff (*ms*)', re: /\b\d+\s*ms\b|milliseconds/i },
   { name: 'Google affiliation', re: /\bGoogle\b(?! Fonts)/i },
+  { name: 'Blanket air-stable claim', re: /\bair-stable\b/i },
+  { name: 'Pathogen Spike/SARS reference', re: /\b(SARS-CoV-2|Spike\s*RBD|deep freezers?)\b/i },
+  { name: 'Stale ThermoAb 17-baseline claim', re: /all 17 trained/i },
+  { name: 'Stale qLDPC frontier/error claim', re: /(9\/20 novel|8 record weight-6|10[×x]\s+fewer)/i },
+  { name: 'Blanket 100% Reproducible badge', re: /value:\s*'100%'/ },
 ];
+
+const licenseMatches = [...projectsBlock.matchAll(/licenseLabel:\s*'([^']+)'/g)].map((m) => m[1]);
+assert.equal(licenseMatches.length, 11, 'All 11 projects must specify explicit per-project licenseLabel');
+assert.ok(licenseMatches.includes('Apache-2.0'), 'LeftToSolve must carry Apache-2.0 licenseLabel');
 
 for (const file of sourceFiles) {
   const content = fs.readFileSync(file, 'utf8');

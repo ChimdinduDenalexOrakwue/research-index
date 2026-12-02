@@ -380,6 +380,27 @@ main {
   flex-shrink: 0;
 }
 
+.license-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2.5px 6px;
+  border-radius: var(--radius-sm);
+  font-size: 10px;
+  line-height: 13px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--color-ink-muted);
+  background: var(--color-bg-subtle);
+  border: 1px solid var(--color-border-subtle);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.project-license {
+  color: var(--color-ink-muted);
+  white-space: nowrap;
+}
+
 .status-tag-partial {
   color: var(--color-partial-ink);
   background: var(--color-partial-tint);
@@ -598,7 +619,8 @@ main {
 .flagship-meta-line {
   display: flex;
   align-items: center;
-  gap: 6px;
+  flex-wrap: wrap;
+  gap: 2px 6px;
   font-size: 11px;
   line-height: 15px;
   color: var(--color-ink-muted);

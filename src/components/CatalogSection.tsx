@@ -84,6 +84,7 @@ export function CatalogSection({ activeDomain, onSelectDomain }: CatalogSectionP
                     <span className={`domain-tag domain-tag-${project.domain} mono`}>
                       {project.domainLabel}
                     </span>
+                    <span className="license-tag mono">{project.licenseLabel}</span>
                     {project.statusBadge === 'Partial' && (
                       <span className="status-tag status-tag-partial mono">In progress</span>
                     )}

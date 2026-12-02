@@ -34,6 +34,8 @@ export function FlagshipCard({ project, activeDomain }: FlagshipCardProps) {
                   <span className="project-host">{project.host}</span>
                 </>
               )}
+              <span className="meta-dot" aria-hidden="true">·</span>
+              <span className="project-license">{project.licenseLabel}</span>
             </div>
             <h3 className="flagship-title">{project.title}</h3>
           </div>
