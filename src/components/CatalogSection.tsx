@@ -32,9 +32,15 @@ export function CatalogSection({ activeDomain, onSelectDomain }: CatalogSectionP
     <section id="catalog" className="catalog-section" aria-labelledby="catalog-heading">
       <div className="container">
         <div className="catalog-top-row">
-          <h2 id="catalog-heading" className="section-title">
-            Complete research catalog
-          </h2>
+          <div className="section-head-copy">
+            <h2 id="catalog-heading" className="section-title">
+              Complete research catalog
+            </h2>
+            <p className="section-intro">
+              Projects 05–11 sit below the four tools above. Filter all 11 by field, or click any
+              info icon for full notes.
+            </p>
+          </div>
 
           <div className="filter-track" role="tablist" aria-label="Filter projects by research domain">
             {DOMAIN_TABS.map((tab) => {
@@ -61,7 +67,7 @@ export function CatalogSection({ activeDomain, onSelectDomain }: CatalogSectionP
           <div className="catalog-col-header mono" aria-hidden="true">
             <span>#</span>
             <span>PROJECT</span>
-            <span>VERIFIED RESULT</span>
+            <span>KEY RESULT</span>
             <span className="col-right">LINKS</span>
           </div>
 
@@ -77,17 +83,22 @@ export function CatalogSection({ activeDomain, onSelectDomain }: CatalogSectionP
 
                 <div className="catalog-main">
                   <div className="catalog-title-row">
-                    {project.mark && (
-                      <ProjectMark mark={project.mark} size={22} className="catalog-inline-mark" />
-                    )}
-                    <h3 className="catalog-title">{renderProjectTitle(project)}</h3>
-                    <span className={`domain-tag domain-tag-${project.domain} mono`}>
-                      {project.domainLabel}
-                    </span>
-                    <span className="license-tag mono">{project.licenseLabel}</span>
-                    {project.statusBadge === 'Partial' && (
-                      <span className="status-tag status-tag-partial mono">In progress</span>
-                    )}
+                    <div className="catalog-title-lead">
+                      <span className="catalog-num-mobile mono">{project.index}</span>
+                      {project.mark && (
+                        <ProjectMark mark={project.mark} size={20} className="catalog-inline-mark" />
+                      )}
+                      <h3 className="catalog-title">{renderProjectTitle(project)}</h3>
+                    </div>
+                    <div className="catalog-tag-cluster">
+                      <span className={`domain-tag domain-tag-${project.domain} mono`}>
+                        {project.domainLabel}
+                      </span>
+                      <span className="license-tag mono">{project.licenseLabel}</span>
+                      {project.statusBadge === 'Partial' && (
+                        <span className="status-tag status-tag-partial mono">In progress</span>
+                      )}
+                    </div>
                   </div>
                   <p className="catalog-summary">{project.summary}</p>
                 </div>

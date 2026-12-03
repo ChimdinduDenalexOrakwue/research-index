@@ -5,6 +5,7 @@ import { Footer } from './components/Footer.tsx';
 import { InfoTooltip } from './components/InfoTooltip.tsx';
 import { GitHubIcon, OrcidIcon } from './components/Marks.tsx';
 import { PackagesBar } from './components/PackagesBar.tsx';
+import { TechnicalNotesDrawer } from './components/TechnicalNotesDrawer.tsx';
 import {
   AUTHOR_LEGAL_NAME,
   AUTHOR_NAME,
@@ -113,11 +114,11 @@ export function App() {
           <div className="container">
             <div className="hero-copy">
               <h1 className="hero-title">
-                Open-source physics, verified proofs, and live scientific tools
+                Open physics, checked proofs, and live science tools
               </h1>
               <p className="hero-subtitle">
-                Eleven open-source projects across biology, quantum codes, battery materials, and
-                formal math — ready to inspect and run.
+                Explore 11 open projects in biology, quantum codes, batteries, and math. Try five
+                tools in your browser, or run the code and proofs yourself.
               </p>
             </div>
 
@@ -151,9 +152,15 @@ export function App() {
         <section id="tools" className="flagship-section" aria-labelledby="flagship-heading">
           <div className="container">
             <div className="section-head-row">
-              <h2 id="flagship-heading" className="section-title">
-                Interactive live tools
-              </h2>
+              <div className="section-head-copy">
+                <h2 id="flagship-heading" className="section-title">
+                  Interactive live tools
+                </h2>
+                <p className="section-intro">
+                  Try four interactive tools in your browser with no setup. Click any info icon for
+                  exact scores and limits.
+                </p>
+              </div>
             </div>
 
             <div className="flagship-grid">
@@ -169,6 +176,8 @@ export function App() {
         </section>
 
         <CatalogSection activeDomain={activeDomain} onSelectDomain={setActiveDomain} />
+
+        <TechnicalNotesDrawer />
 
         <PackagesBar />
       </main>

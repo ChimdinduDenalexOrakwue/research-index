@@ -22,7 +22,7 @@ export function FlagshipCard({ project, activeDomain }: FlagshipCardProps) {
         <div className="flagship-identity">
           {project.mark && (
             <div className="flagship-mark-wrap">
-              <ProjectMark mark={project.mark} size={40} className="flagship-mark-svg" />
+              <ProjectMark mark={project.mark} size={38} className="flagship-mark-svg" />
             </div>
           )}
           <div className="flagship-title-stack">
@@ -34,13 +34,14 @@ export function FlagshipCard({ project, activeDomain }: FlagshipCardProps) {
                   <span className="project-host">{project.host}</span>
                 </>
               )}
-              <span className="meta-dot" aria-hidden="true">·</span>
-              <span className="project-license">{project.licenseLabel}</span>
             </div>
             <h3 className="flagship-title">{project.title}</h3>
           </div>
         </div>
-        <span className={`domain-tag domain-tag-${project.domain} mono`}>{project.domainLabel}</span>
+        <div className="flagship-head-badges">
+          <span className={`domain-tag domain-tag-${project.domain} mono`}>{project.domainLabel}</span>
+          <span className="license-tag mono">{project.licenseLabel}</span>
+        </div>
       </div>
 
       <p className="flagship-summary">{project.summary}</p>

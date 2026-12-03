@@ -41,7 +41,7 @@ const INSTALL_OPTIONS: readonly InstallOption[] = [
 
 const PACKAGES_POPOVER = {
   header: 'OPEN-SOURCE PACKAGES · PYPI & RUST',
-  body: 'Published on PyPI with prebuilt native wheels for Linux, macOS, and Windows (no Rust compiler required): thermoab, thermorna (+ thermorna-rs), thermoidp (+ thermoidp-rs), solid-electrolytes, and openadmet-physics.',
+  body: 'Published on PyPI with ready-to-run native wheels for Linux, macOS, and Windows (no Rust compiler needed): thermoab, thermorna (+ thermorna-rs), thermoidp (+ thermoidp-rs), solid-electrolytes, and openadmet-physics.',
   metaLabel: 'Packages',
   metaValue: '7 live PyPI & Rust distributions',
 };
@@ -67,8 +67,8 @@ export function PackagesBar() {
               Run locally
             </h2>
             <p className="packages-summary">
-              Install the published Python and Rust engines directly from PyPI, or inspect standalone
-              verification scripts in each repository.
+              Install the Python and Rust engines from PyPI in one command. You can also run
+              standalone check scripts in each GitHub repo.
             </p>
           </div>
 

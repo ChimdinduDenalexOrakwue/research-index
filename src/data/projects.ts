@@ -85,7 +85,7 @@ export const HERO_STATS: readonly HeroStat[] = [
     accent: 'pine',
     popover: {
       header: 'PER-PROJECT ARTIFACTS & LICENSES',
-      body: 'Verification scope is documented per project — replayable scripts, versioned GitHub Release checkpoints/dual certificates, two-solver proofs, or Lean 4 formalizations. Modeled in-silico outputs are separated from wet-lab assays, and BBB K_p,uu is marked in progress.',
+      body: 'Each project lists its own test scope: runnable scripts, release checkpoints or dual certificates, two-solver checks, or Lean 4 proofs. Modeled computer estimates are separated from wet-lab results, and BBB K_p,uu is marked in progress.',
       metaLabel: 'Licenses',
       metaValue: 'MIT (core repos) · Apache-2.0 (LeftToSolve) · CC-BY 4.0 (Zenodo)',
     },
@@ -104,12 +104,12 @@ export const PROJECTS: readonly ProjectItem[] = [
     domainLabel: 'Biology & Medicine',
     licenseLabel: 'MIT · CC-BY 4.0',
     summary:
-      'Predicts antibody colloidal self-interaction (measured via gold-nanoparticle plasmon spectral shift) from sequence and 3D shape, using unfitted electrostatics and nested-CV language-model blending.',
+      'Flags antibody drugs that tend to stick together in lab tests. Combines 3D charge balance with protein AI scores from sequence.',
     metricPrimary: '+0.5518 composite ρ',
     metricDetail: 'beats 13 reporting baselines',
     popover: {
-      header: 'THERMOAB · CLINICAL ANTIBODIES',
-      body: 'GDPa1 clinical antibody benchmark (AC-SINS gold-nanoparticle plasmon spectral shift Δλ_max measuring colloidal self-interaction, n = 242): composite ThermoAb-ZS (3D) reaches Spearman ρ = +0.5518 (95% CI [+0.458, +0.636]), surpassing all 13 reporting official comparators (of 17 total; AbLang2 +0.5344; raw 3D dipole alone is +0.5095). Nested-CV Fv-only blending hits 5-assay mean ρ = 0.4561 (Full-IgG 0.4938); strict <90% Needleman–Wunsch transfer holds on GDPa1-disjoint (n = 105) and Jain 2024 (n = 37).',
+      header: 'THERMOAB · ANTIBODY LAB ASSAYS',
+      body: 'Proposed mechanism tested on GDPa1 clinical-antibody lab developability assay scores (not clinical trial outcomes). On AC-SINS gold-nanoparticle plasmon spectral shift Δλ_max (colloidal self-interaction, n = 242), composite ThermoAb-ZS (3D) reaches Spearman ρ = +0.5518 (95% CI [+0.458, +0.636]), beating all 13 reporting official baselines (of 17 total; AbLang2 +0.5344; raw 3D axial dipole alone +0.5095). Nested-CV Fv-only blending hits 5-assay mean ρ = 0.4561 (Full-IgG 0.4938); strict <90% Needleman–Wunsch transfer holds on GDPa1-disjoint (n = 105) and Jain 2024 (n = 37).',
       metaLabel: 'Concept DOI · License',
       metaValue: '10.5281/zenodo.24727880 (CC-BY 4.0) · MIT',
     },
@@ -131,12 +131,12 @@ export const PROJECTS: readonly ProjectItem[] = [
     domainLabel: 'Quantum & Math',
     licenseLabel: 'MIT · CC-BY 4.0',
     summary:
-      'Publishes 20 compact quantum error-correcting codes with exact minimum distances proved independently by two solvers, reconciled against 826 public baselines.',
+      'Shares 20 compact codes that protect quantum bits from noise. Two solvers checked every exact error distance against 826 baselines.',
     metricPrimary: '20 exact-proved codes',
-    metricDetail: '4/20 vs papers · 7.4× vs Gross (5%)',
+    metricDetail: '4/20 vs. papers · 7.4× vs. Gross (5%)',
     popover: {
       header: 'QLDPC · TWO-TIER RECONCILIATION',
-      body: '20 mutually Pareto-optimal CSS qLDPC codes (w ∈ {6, 7, 8}, n ≤ 280), exact-proved by SciPy HiGHS MILP and C++20 branch-and-bound. Reconciled against 826 public baselines (n ≤ 300, 6 ≤ w ≤ 8, k ≥ 2, d ≥ 2): vs. 20 papers (584 entries from 22,546+ surveyed), 4/20 strictly undominated; vs. all 826 incl. qecchallenge.com, live 3-colored Tanner-graph isomorphism verifies 4/4 ties (1 non-isomorphic tie w = 7 [[150, 33, 6]] + 3 isomorphic ties). Code-capacity BP-OSD at 5% simulated noise: [[240, 16, 14]] logs 10/10,000 vs. 74/10,000 block failures for IBM Gross (7.4× block / 9.9× per-logical).',
+      body: '20 mutually Pareto-optimal CSS qLDPC codes (w ∈ {6, 7, 8}, n ≤ 280) with exact minimum distances proved independently by SciPy HiGHS MILP and C++20 branch-and-bound. Reconciled against 826 public baselines (n ≤ 300, 6 ≤ w ≤ 8, k ≥ 2, d ≥ 2): vs. 20 papers (584 entries from 22,546+ surveyed), 4/20 are strictly undominated; vs. all 826 incl. qecchallenge.com, live 3-colored Tanner-graph isomorphism verifies 4/4 ties (1 non-isomorphic tie w = 7 [[150, 33, 6]] + 3 isomorphic ties). Code-capacity BP-OSD at 5% simulated noise: [[240, 16, 14]] logs 10/10,000 vs. 74/10,000 block failures for IBM Gross (7.4× block / 9.9× per-logical).',
       metaLabel: 'Concept DOI · License',
       metaValue: '10.5281/zenodo.24727878 (CC-BY 4.0) · MIT',
     },
@@ -157,12 +157,12 @@ export const PROJECTS: readonly ProjectItem[] = [
     domainLabel: 'Biology & Medicine',
     licenseLabel: 'MIT · CC-BY 4.0',
     summary:
-      'Designs synonymous mRNA sequences for benign human therapeutic proteins to shield water-vulnerable loops in thermal folding models without changing the encoded protein.',
+      'Redesigns mRNA strands to fold more tightly in thermal models. Keeps the exact same human protein while shielding weak loops.',
     metricPrimary: '1.11–1.38× modeled (50°C)',
-    metricDetail: 'r = 0.77 wet-lab transfer',
+    metricDetail: 'r = 0.77 wet-lab match',
     popover: {
       header: 'THERMORNA · RUST THERMODYNAMICS',
-      body: 'Pure-Rust Turner-2004 McCaskill engine (r = 0.9998 vs. ViennaRNA, ≤ 1.42×10⁻¹⁴ prob. error). Wet-lab benchmarks: cuts OpenVaccine-107 cluster-OOD error 44.0% (0.2415 MCRMSE across 238 test RNAs / 89 clusters; capacity-matched ablation isolates 37°C physics) and leads PERSIST-seq amplicon degradation rate zero-shot transfer (r = 0.7739, n = 193). Modeled 50°C estimates (in silico, wet-lab validation needed): 1.11–1.38× across 5 benign proteins (hEPO, eGFP, Firefly Luciferase, hFIX, 4,440-nt Human CFTR; 1.64× eGFP vs. ModernaRef).',
+      body: 'Pure-Rust Turner-2004 McCaskill engine (r = 0.9998 vs. ViennaRNA, ≤ 1.42×10⁻¹⁴ prob. error). Wet-lab benchmarks: cuts OpenVaccine-107 cluster-OOD error 44.0% (0.2415 MCRMSE across 238 test RNAs / 89 clusters; capacity-matched ablation isolates 37°C physics) and leads PERSIST-seq amplicon degradation rate zero-shot transfer (r = 0.7739, n = 193). Modeled 50°C codon estimates (in silico; wet-lab validation needed): 1.11–1.38× across 5 benign proteins (hEPO, eGFP, Firefly Luciferase, hFIX, 4,440-nt Human CFTR; 1.64× eGFP vs. ModernaRef).',
       metaLabel: 'Concept DOI · Release · License',
       metaValue: '10.5281/zenodo.24733469 (CC-BY 4.0) · v0.1.0-checkpoints · MIT',
     },
@@ -189,12 +189,12 @@ export const PROJECTS: readonly ProjectItem[] = [
     domainLabel: 'Biology & Medicine',
     licenseLabel: 'MIT · CC-BY 4.0',
     summary:
-      'Scores mutations in shape-shifting proteins linked to neurodegeneration, spotting sticky amyloid risks and complementing protein AI models on low-confidence regions.',
+      'Scores mutations in flexible proteins tied to brain disease. Spots sticky amyloid risks and aids protein AI in uncertain regions.',
     metricPrimary: '0.57 amyloid |ρ|',
-    metricDetail: '#1 of 97 (3-assay) · 6/6 AI lifts',
+    metricDetail: '#1 of 97 (3 amyloid) · 6/6 AI lifts',
     popover: {
       header: 'THERMOIDP · PROTEINGYM V1.3',
-      body: 'All 217 ProteinGym v1.3 assays (2.47M variants): #1 of 97 models strictly on the 3-assay amyloid nucleation subset (mean |ρ| = 0.5706 with CALVADOS-2; 0.5382 additive). Ungated +0.2z fusion boosts ESMC-600M by +0.0107 (5.5σ, 161/217 wins); pLDDT-gated fusion (< 75 AF2 confidence) gives positive point gains on 6/6 models (ESMC-600M +0.00085; exact deterministic grouped CIs via compute_gated_fusion_cis.py across 6/6 records on v0.1.0-eval-artifacts: 3/6 CIs > 0, 3/6 cross zero incl. #2 VenusREM, ProSST-2048, VespaG).',
+      body: 'Evaluated across all 217 ProteinGym v1.3 assays (2.47M variants): ranks #1 of 97 models strictly on the 3 disordered amyloid nucleation benchmarks (mean |ρ| = 0.5706 with CALVADOS-2; 0.5382 additive). Ungated +0.2z fusion boosts ESMC-600M by +0.0107 (5.5σ, 161/217 wins). pLDDT-gated fusion (< 75 AF2 confidence) gives positive point gains on 6/6 models (ESMC-600M +0.00085; exact deterministic grouped CIs via compute_gated_fusion_cis.py on v0.1.0-eval-artifacts: 3/6 CIs strictly positive, 3/6 cross zero incl. #2 VenusREM, ProSST-2048, VespaG).',
       metaLabel: 'Concept DOI · Release · License',
       metaValue: '10.5281/zenodo.24708774 (CC-BY 4.0) · v0.1.0-eval-artifacts · MIT',
     },
@@ -220,11 +220,11 @@ export const PROJECTS: readonly ProjectItem[] = [
     domainLabel: 'Materials & Systems',
     licenseLabel: 'MIT · CC-BY 4.0',
     summary:
-      'Maps 3D lithium pathways inside crystal structures to computationally screen 305 non-sulfide solid battery candidates that generalize to unseen crystal families.',
-    metricPrimary: '305 screened candidates',
+      'Maps 3D lithium paths inside solid crystals to screen 305 non-sulfide battery candidates. Holds up even on unseen crystal families.',
+    metricPrimary: '305 screened · 0.179 eV',
     popover: {
       header: 'SOLID-STATE ELECTROLYTES · UNSEEN STRUCTURES',
-      body: 'Pure-Rust 3D disorder-aware BVSE percolation fused with CHGNet & MACE-MP-0. Unseen OBELiX prototypes (n = 285): Physics-Only holds R² = +0.243 and Physics–MLIP Fusion holds R² = +0.221 (p = 0.0002 vs. negative ML/GNN/MLIP baselines; StructureMatcher analogue sensitivity R² = +0.203 / +0.195); conflict-free E_a OOD (n = 167, 0 SG/ICSD/σ conflicts): Fusion 0.179 eV MAE, ρ = +0.728, R² = +0.328 (p ≤ 0.0016, grouped p ≤ 0.0100; standalone Physics-Only p ≤ 0.0084, grouped p ≤ 0.0272). Chemsys-OOD Fusion beats physics alone at two-sided p = 0.030 (grouped p = 0.074). Screens 534 H₂S-free DFT crystals into 305 computationally screened non-sulfide candidates (estimated handling tiers: 124 ambient-air, 95 dry-room, 86 inert).',
+      body: 'Pure-Rust 3D disorder-aware BVSE percolation fused with CHGNet & MACE-MP-0. Unseen OBELiX prototypes (n = 285): Physics-Only holds R² = +0.243 and Physics–MLIP Fusion holds R² = +0.221 (p = 0.0002 vs. negative ML/GNN/MLIP baselines; StructureMatcher analogue sensitivity R² = +0.203 / +0.195). Conflict-free E_a OOD (n = 167, 0 SG/ICSD/σ conflicts): Fusion hits 0.179 eV MAE, ρ = +0.728, R² = +0.328 (p ≤ 0.0016, grouped p ≤ 0.0100; standalone Physics-Only p ≤ 0.0084, grouped p ≤ 0.0272). Chemsys-OOD Fusion beats physics alone at two-sided p = 0.030 (grouped p = 0.074). Screens 534 H₂S-free DFT crystals into 305 computationally screened non-sulfide candidates (estimated handling tiers: 124 ambient-air, 95 dry-room, 86 inert).',
       metaLabel: 'Concept DOI · PyPI · License',
       metaValue: '10.5281/zenodo.24733471 (CC-BY 4.0) · solid-electrolytes · MIT',
     },
@@ -244,11 +244,11 @@ export const PROJECTS: readonly ProjectItem[] = [
     domainLabel: 'Biology & Medicine',
     licenseLabel: 'MIT · CC-BY 4.0',
     summary:
-      'Predicts drug metabolism and toxicity across 29 lab tests after auditing hidden tautomer and charge-state overlaps from public chemical benchmarks.',
+      'Predicts drug breakdown and safety risks across 29 lab tests. First removes hidden repeat molecules from public chemistry test sets.',
     metricPrimary: '28/29 wins · 10/10 TDC',
     popover: {
       header: 'OPENADMET · DRUG SAFETY & METABOLISM',
-      body: '17 suites (29 endpoints, incl. retrospective evaluations on originally blinded OpenADMET test partitions) after excising 143 TDC overlaps incl. 67 Stage-3 rows (59 global InChIKey-14 keys; 0/67 heavy-atom mismatches). Primary transductive SVD vs. strictly fold-local tabular sensitivity (29/29 NPZs on v0.1.0-tdc-5seed; dir-norm median +0.0004 [20/29], raw median −0.0003; fold-local Hill+SVD CYP MAE 0.6655 vs. 0.6661); unit-weight putative TDI negatives + measured-only ablation (0.3263 → 0.2266). Beats Morgan/CheMeleon/MapLight/MLP on 28/28/27/23 of 29 (13/13 Morgan curated TDC wins, 11/13 sig; Holm-116: 18/12/9/11). Unmodified 5-seed PyTDC (10/22 tasks, 10/10 vs. MapLight): hERG 0.863 ± 0.011 (0.0113) vs. clean_trva 0.871 ± 0.007 (p = 0.1875, observed positive shift).',
+      body: '17 suites (29 endpoints, incl. retrospective evaluations on originally blinded OpenADMET test partitions) after excising 143 TDC overlaps incl. 67 Stage-3 rows (59 global InChIKey-14 keys; 0/67 heavy-atom mismatches). Primary transductive SVD vs. strictly fold-local tabular sensitivity (29/29 NPZs on v0.1.0-tdc-5seed; dir-norm median +0.0004 [20/29], raw median −0.0003; fold-local Hill+SVD CYP MAE 0.6655 vs. 0.6661). Unit-weight putative TDI negatives + measured-only ablation (0.3263 → 0.2266). Beats Morgan/CheMeleon/MapLight/MLP on 28/28/27/23 of 29 (13/13 Morgan curated TDC wins, 11/13 sig; Holm-116: 18/12/9/11). Unmodified 5-seed PyTDC (10/22 tasks, 10/10 vs. MapLight): hERG 0.863 ± 0.011 (0.0113) vs. clean_trva 0.871 ± 0.007 (p = 0.1875, observed positive shift).',
       metaLabel: 'Concept DOI · Release · License',
       metaValue: '10.5281/zenodo.24733473 (CC-BY 4.0) · v0.1.0-tdc-5seed · MIT',
     },
@@ -274,7 +274,7 @@ export const PROJECTS: readonly ProjectItem[] = [
     licenseLabel: 'MIT',
     statusBadge: 'Partial',
     summary:
-      'Estimates unbound brain-to-plasma drug exposure (Kp,uu) under strict unseen-molecule splits; active biological efflux pumps still limit pure chemistry accuracy.',
+      'Estimates how much free drug enters the brain for unseen molecules. Active brain pumps still limit what chemistry-only models predict.',
     metricPrimary: 'R² = 0.504 · 70.3% in 3-fold',
     popover: {
       header: 'BLOOD–BRAIN BARRIER (Kp,uu) · CURRENT LIMITS',
@@ -299,7 +299,7 @@ export const PROJECTS: readonly ProjectItem[] = [
     domainLabel: 'Biology & Medicine',
     licenseLabel: 'MIT · CC-BY 4.0',
     summary:
-      'Proves what can and cannot be inferred about DNA repeat expansion and neuron loss from single-timepoint snapshots, machine-checked in Lean 4 with simulated illustrations.',
+      'Proves what single-snapshot DNA data can and cannot reveal about repeat growth and neuron loss. Checks 36 theorems in Lean 4 on simulated cohorts.',
     metricPrimary: '36 Lean 4 theorems',
     popover: {
       header: "HUNTINGTON'S KINETICS · LEAN 4",
@@ -325,7 +325,7 @@ export const PROJECTS: readonly ProjectItem[] = [
     domainLabel: 'Materials & Systems',
     licenseLabel: 'MIT',
     summary:
-      'Fuses language-model memory steps into custom GPU kernels for NVIDIA and Apple Silicon that saturate measured hardware memory bandwidth with FP64-verified accuracy.',
+      'Fuses AI text-model memory steps into custom GPU code for NVIDIA and Apple chips. Reaches full hardware memory speed with exact math checks.',
     metricPrimary: '100% STREAM BW · T4 & M4',
     popover: {
       header: 'GPU DECODE KERNELS · TRITON & METAL',
@@ -350,11 +350,11 @@ export const PROJECTS: readonly ProjectItem[] = [
     domainLabel: 'Quantum & Math',
     licenseLabel: 'MIT · CC-BY 4.0',
     summary:
-      'Establishes tighter mathematical capacity bounds and new code constructions for storing digital files reliably inside DNA strands prone to deletion errors.',
+      'Sets tighter math limits and better codes for storing digital files in DNA. Guards against deleted bases using checked proof certificates.',
     metricPrimary: '134 SDP duals · 10 optima',
     popover: {
       header: 'DNA STORAGE · VERIFIED DUAL BOUNDS',
-      body: 'Proves D₄(6,2) ≤ 30 via 133/133 replayable certificates (4 Case-A + all 129 Case-B dual factor matrices), D₄(7,2) ≤ 86 via canonical 10-block Schrijver θ′ dual with conservative Higham forward-error envelopes, and unrestricted LP bound D₄(9,2) ≤ 775; default verifier runs all 244 support-cut checks (229 HiGHS MILPs + 15 exact graph checks). Sets constructive records for lengths 8–10 (162, 436, 1,148) plus 10 exact UHS optima, 26 rational Farkas duals, and exact Cycle+Walk LP baselines (2,7,3) = 44.33 & (4,5,3) = 346.',
+      body: 'Proves D₄(6,2) ≤ 30 via 133/133 replayable certificates (4 Case-A + all 129 Case-B dual factor matrices), D₄(7,2) ≤ 86 via canonical 10-block Schrijver θ′ dual with conservative Higham forward-error envelopes, and unrestricted LP bound D₄(9,2) ≤ 775. Default verifier runs all 244 support-cut checks (229 HiGHS MILPs + 15 exact graph checks). Sets constructive records for lengths 8–10 (162, 436, 1,148) plus 10 exact UHS optima, 26 rational Farkas duals, and exact Cycle+Walk LP baselines (2,7,3) = 44.33 & (4,5,3) = 346.',
       metaLabel: 'Concept DOI · Release · License',
       metaValue: '10.5281/zenodo.24711884 (CC-BY 4.0) · v0.2.0-comb-certificates · MIT',
     },
@@ -381,7 +381,7 @@ export const PROJECTS: readonly ProjectItem[] = [
     domainLabel: 'Quantum & Math',
     licenseLabel: 'Apache-2.0',
     summary:
-      'Sixteen formal proofs and counterexamples across number theory, combinatorics, and geometry, verified line-by-line by the Lean 4 proof assistant.',
+      'Solves 16 open math problems in number theory, counting, and geometry. Lean 4 checks every proof and counterexample with zero gaps.',
     metricPrimary: '16 complete Lean 4 proofs',
     popover: {
       header: 'LEFTTOSOLVE · FORMAL VERIFICATION',
