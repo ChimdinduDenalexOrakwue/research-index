@@ -52,10 +52,15 @@ export function PackagesBar() {
 
   const active = INSTALL_OPTIONS.find((opt) => opt.id === pkgManager) ?? INSTALL_OPTIONS[0];
 
-  const handleCopy = () => {
-    navigator.clipboard?.writeText(active.raw).catch(() => {});
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 1500);
+  const handleCopy = async () => {
+    if (!navigator.clipboard?.writeText) return;
+    try {
+      await navigator.clipboard.writeText(active.raw);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1500);
+    } catch {
+      setCopied(false);
+    }
   };
 
   return (

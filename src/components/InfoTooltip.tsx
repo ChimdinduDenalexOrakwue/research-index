@@ -1,4 +1,5 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import type { PopoverSpec } from '../data/projects.ts';
 import { InfoIcon } from './Marks.tsx';
 
@@ -18,7 +19,6 @@ export function InfoTooltip({
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const [pinned, setPinned] = useState(false);
-  const [placedAbove, setPlacedAbove] = useState(false);
   const wrapRef = useRef<HTMLSpanElement | null>(null);
   const popoverRef = useRef<HTMLSpanElement | null>(null);
   const tipId = useId();
@@ -26,63 +26,70 @@ export function InfoTooltip({
   const open = hovered || focused || pinned;
 
   useLayoutEffect(() => {
-    if (!open) {
-      setPlacedAbove(false);
-      return;
-    }
+    if (!open) return;
+
     const positionPopover = () => {
       const el = popoverRef.current;
       const wrap = wrapRef.current;
       if (!el || !wrap) return;
 
-      // 1. Reset placement to measure natural bounding box
-      el.classList.remove('above');
-      const baseTransform = align === 'center' ? 'translateX(-50%)' : 'translateX(0px)';
-      el.style.transform = baseTransform;
-
-      const wrapRect = wrap.getBoundingClientRect();
-      const rect = el.getBoundingClientRect();
+      const pad = 12;
+      const gap = 8;
       const vw = window.innerWidth;
       const vh = window.innerHeight;
-      const pad = 12;
+      const wrapRect = wrap.getBoundingClientRect();
+      const popRect = el.getBoundingClientRect();
+      const w = popRect.width;
+      const h = popRect.height;
 
-      // 2. Flip above if clipped near viewport bottom and more room exists above (below sticky header)
-      const spaceBelow = vh - wrapRect.bottom - pad;
-      const spaceAbove = wrapRect.top - 64;
-      const shouldFlip = rect.height > spaceBelow && spaceAbove > spaceBelow;
-      if (shouldFlip) {
-        el.classList.add('above');
+      let left: number;
+      if (align === 'right') {
+        left = wrapRect.right - w;
+      } else if (align === 'center') {
+        left = wrapRect.left + wrapRect.width / 2 - w / 2;
+      } else {
+        left = wrapRect.left;
       }
-      setPlacedAbove(shouldFlip);
+      left = Math.max(pad, Math.min(vw - pad - w, left));
 
-      // 3. Clamp horizontally inside viewport
-      const nextRect = el.getBoundingClientRect();
-      let dx = 0;
-      if (nextRect.right > vw - pad) {
-        dx = vw - pad - nextRect.right;
+      const belowTop = wrapRect.bottom + gap;
+      const aboveTop = wrapRect.top - gap - h;
+      const spaceBelow = vh - pad - belowTop;
+      const spaceAbove = wrapRect.top - gap - pad;
+
+      let top: number;
+      if (h <= spaceBelow) {
+        top = belowTop;
+      } else if (h <= spaceAbove) {
+        top = aboveTop;
+      } else {
+        top = spaceAbove > spaceBelow ? aboveTop : belowTop;
       }
-      if (nextRect.left + dx < pad) {
-        dx = pad - nextRect.left;
-      }
-      if (dx !== 0) {
-        el.style.transform =
-          align === 'center' ? `translateX(calc(-50% + ${dx}px))` : `translateX(${dx}px)`;
-      }
+      top = Math.max(pad, Math.min(vh - pad - h, top));
+
+      el.style.left = `${Math.round(left)}px`;
+      el.style.top = `${Math.round(top)}px`;
+      el.style.visibility = 'visible';
     };
 
     positionPopover();
     window.addEventListener('resize', positionPopover);
-    window.addEventListener('scroll', positionPopover, { passive: true });
+    window.addEventListener('scroll', positionPopover, { passive: true, capture: true });
     return () => {
       window.removeEventListener('resize', positionPopover);
-      window.removeEventListener('scroll', positionPopover);
+      window.removeEventListener('scroll', positionPopover, { capture: true });
     };
   }, [open, align]);
 
   useEffect(() => {
     if (!open) return;
     const handleOutside = (e: MouseEvent) => {
-      if (wrapRef.current && !wrapRef.current.contains(e.target as Node)) {
+      const target = e.target as Node;
+      if (
+        wrapRef.current &&
+        !wrapRef.current.contains(target) &&
+        !popoverRef.current?.contains(target)
+      ) {
         setPinned(false);
         setHovered(false);
         setFocused(false);
@@ -111,7 +118,8 @@ export function InfoTooltip({
       onMouseLeave={() => setHovered(false)}
       onFocus={() => setFocused(true)}
       onBlur={(e) => {
-        if (!wrapRef.current?.contains(e.relatedTarget as Node | null)) {
+        const next = e.relatedTarget as Node | null;
+        if (!wrapRef.current?.contains(next) && !popoverRef.current?.contains(next)) {
           setFocused(false);
         }
       }}
@@ -129,23 +137,31 @@ export function InfoTooltip({
       >
         <InfoIcon />
       </button>
-      {open && (
-        <span
-          ref={popoverRef}
-          id={tipId}
-          className={`info-popover ${align}${placedAbove ? ' above' : ''}`}
-          role="tooltip"
-        >
-          <span className="info-popover-header mono">{spec.header}</span>
-          <span className="info-popover-body">{spec.body}</span>
-          {spec.metaValue && (
-            <span className="info-popover-meta mono">
-              {spec.metaLabel && <span className="info-popover-meta-label">{spec.metaLabel}</span>}
-              <span className="info-popover-meta-val">{spec.metaValue}</span>
-            </span>
-          )}
-        </span>
-      )}
+      {open &&
+        typeof document !== 'undefined' &&
+        createPortal(
+          <span
+            ref={popoverRef}
+            id={tipId}
+            className="info-popover"
+            role="tooltip"
+            style={{ visibility: 'hidden' }}
+            onMouseEnter={() => setHovered(true)}
+            onMouseLeave={() => setHovered(false)}
+          >
+            <span className="info-popover-header mono">{spec.header}</span>
+            <span className="info-popover-body">{spec.body}</span>
+            {spec.metaValue && (
+              <span className="info-popover-meta mono">
+                {spec.metaLabel && (
+                  <span className="info-popover-meta-label">{spec.metaLabel}</span>
+                )}
+                <span className="info-popover-meta-val">{spec.metaValue}</span>
+              </span>
+            )}
+          </span>,
+          document.body,
+        )}
     </span>
   );
 }
