@@ -131,7 +131,7 @@ export const PROJECTS: readonly ProjectItem[] = [
     domainLabel: 'Quantum & Math',
     licenseLabel: 'MIT · CC-BY 4.0',
     summary:
-      'Shares 20 compact codes that protect quantum bits from noise. Two solvers checked every exact error distance against 826 baselines.',
+      'Two independent solvers prove exact minimum distances for all 20 compact quantum codes. Separately, a two-tier check compares them against 826 public codes. It finds 4/20 undominated vs. 584 paper baselines and 1 distinct frontier tie (w=7 [[150,33,6]]) across all 826 including community challenge entries.',
     metricPrimary: '20 exact-proved codes',
     metricDetail: '4/20 vs. papers · 7.4× vs. Gross (5%)',
     popover: {
