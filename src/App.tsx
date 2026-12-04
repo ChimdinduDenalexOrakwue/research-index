@@ -157,8 +157,8 @@ export function App() {
                   Interactive live tools
                 </h2>
                 <p className="section-intro">
-                  Try four interactive tools in your browser with no setup. Click any info icon for
-                  exact scores and limits.
+                  Try four flagship tools here, plus three more live apps in the catalog below.
+                  Click any info icon for exact scores and limits.
                 </p>
               </div>
             </div>
