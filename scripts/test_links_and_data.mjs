@@ -122,11 +122,13 @@ const requiredUrls = [
   'https://doi.org/10.5281/zenodo.24733471',
   'https://pypi.org/project/solid-electrolytes/',
   'https://github.com/ChimdinduDenalexOrakwue/solid-electrolytes',
+  'https://openadmet-physics.pages.dev',
   'https://doi.org/10.5281/zenodo.24733473',
   'https://pypi.org/project/openadmet-physics/',
   'https://github.com/ChimdinduDenalexOrakwue/openadmet-physics',
   'https://github.com/ChimdinduDenalexOrakwue/openadmet-physics/releases/tag/v0.1.0-tdc-5seed',
   'https://github.com/ChimdinduDenalexOrakwue/alzh-unsolved-solutions/tree/main/bbb_kpuu_v2',
+  'https://huntington-kinetics.pages.dev',
   'https://doi.org/10.5281/zenodo.24708715',
   'https://github.com/ChimdinduDenalexOrakwue/alzh-unsolved-solutions/tree/main/huntington-somatic-cag-kinetics',
   'https://github.com/ChimdinduDenalexOrakwue/exact-decode-kernels',
@@ -147,8 +149,15 @@ for (const url of requiredUrls) {
 }
 
 // 7. Validate every project link href is a real https:// URL (no dead # or placeholder links)
+const liveKindMatches = [...projectsBlock.matchAll(/kind:\s*'live'/g)];
+assert.equal(liveKindMatches.length, 7, `Expected exactly 7 live tool links, found ${liveKindMatches.length}`);
+assert.match(
+  projectsTs,
+  /value:\s*'7',\s*\n\s*label:\s*'Live Tools'/,
+  'HERO_STATS must report exactly 7 Live Tools',
+);
 const allProjectHrefs = [...projectsTs.matchAll(/href:\s*'([^']+)'/g)].map((m) => m[1]);
-assert.ok(allProjectHrefs.length >= 27, `Expected >= 27 project links, found ${allProjectHrefs.length}`);
+assert.ok(allProjectHrefs.length >= 29, `Expected >= 29 project links, found ${allProjectHrefs.length}`);
 for (const href of allProjectHrefs) {
   assert.ok(href.startsWith('https://'), `Project link must be https://, found: ${href}`);
   assert.ok(

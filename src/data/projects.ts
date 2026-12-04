@@ -66,7 +66,7 @@ export const EXTERNAL_PROFILES = {
 
 export const HERO_STATS: readonly HeroStat[] = [
   {
-    value: '5',
+    value: '7',
     label: 'Live Tools',
   },
   {
@@ -253,6 +253,7 @@ export const PROJECTS: readonly ProjectItem[] = [
       metaValue: '10.5281/zenodo.24733473 (CC-BY 4.0) · v0.1.0-tdc-5seed · MIT',
     },
     links: [
+      { label: 'Explorer ↗', href: 'https://openadmet-physics.pages.dev', kind: 'live' },
       { label: 'Paper', href: 'https://doi.org/10.5281/zenodo.24733473', kind: 'paper' },
       { label: 'PyPI', href: 'https://pypi.org/project/openadmet-physics/', kind: 'pypi' },
       { label: 'GitHub', href: 'https://github.com/ChimdinduDenalexOrakwue/openadmet-physics', kind: 'github' },
@@ -308,6 +309,7 @@ export const PROJECTS: readonly ProjectItem[] = [
       metaValue: '10.5281/zenodo.24708715 (CC-BY 4.0) · MIT',
     },
     links: [
+      { label: 'Simulator ↗', href: 'https://huntington-kinetics.pages.dev', kind: 'live' },
       { label: 'Paper', href: 'https://doi.org/10.5281/zenodo.24708715', kind: 'paper' },
       {
         label: 'GitHub',

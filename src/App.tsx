@@ -117,7 +117,7 @@ export function App() {
                 Open physics, checked proofs, and live science tools
               </h1>
               <p className="hero-subtitle">
-                Explore 11 open projects in biology, quantum codes, batteries, and math. Try five
+                Explore 11 open projects in biology, quantum codes, batteries, and math. Try seven
                 tools in your browser, or run the code and proofs yourself.
               </p>
             </div>
