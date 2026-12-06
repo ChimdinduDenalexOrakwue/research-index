@@ -21,6 +21,7 @@ function walkFiles(dir, exts) {
 }
 
 const projectsTs = fs.readFileSync(path.join(ROOT, 'src/data/projects.ts'), 'utf8');
+const appTsx = fs.readFileSync(path.join(ROOT, 'src/App.tsx'), 'utf8');
 const indexHtml = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 const viteConfig = fs.readFileSync(path.join(ROOT, 'vite.config.ts'), 'utf8');
 const stylesCss = fs.readFileSync(path.join(ROOT, 'src/styles.css'), 'utf8');
@@ -226,11 +227,38 @@ for (const m of stylesCss.matchAll(/border-radius\s*:\s*([^;]+);/g)) {
   }
 }
 
+// 11. Runtime catalog filter & Featured heading / nav contract
+const { FLAGSHIP_PROJECTS, filterCatalogProjects } = await import('../src/data/projects.ts');
+const allCatalog = filterCatalogProjects('all');
+assert.deepEqual(
+  allCatalog.map((p) => p.index),
+  ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11'],
+  "filterCatalogProjects('all') must return all 11 projects (01–11)",
+);
+assert.deepEqual(
+  FLAGSHIP_PROJECTS.map((p) => p.index),
+  ['01', '02', '03', '04'],
+  'FLAGSHIP_PROJECTS must contain projects 01–04',
+);
+assert.equal(filterCatalogProjects('biology').length, 6, 'Biology filter must return 6 projects');
+assert.equal(filterCatalogProjects('quantum').length, 3, 'Quantum & Math filter must return 3 projects');
+assert.equal(filterCatalogProjects('materials').length, 2, 'Materials filter must return 2 projects');
+assert.ok(!projectsTs.includes('CATALOG_ONLY_PROJECTS'), 'Unused CATALOG_ONLY_PROJECTS must be removed');
+assert.match(
+  appTsx,
+  /<h2 id="flagship-heading" className="section-title">\s*Featured\s*<\/h2>/,
+  'App.tsx must use Featured heading for #flagship-heading',
+);
+assert.match(appTsx, /href="#tools"[\s\S]*?>\s*Featured\s*<\/a>/, 'Primary nav must label #tools as Featured');
+assert.match(appTsx, /href="#catalog"[\s\S]*?>\s*Catalog\s*<\/a>/, 'Primary nav must label #catalog as Catalog');
+assert.match(appTsx, /href="#code"[\s\S]*?>\s*Code\s*<\/a>/, 'Primary nav must label #code as Code');
+
 console.log(
   JSON.stringify(
     {
       status: 'PASS',
       projects: indexMatches.length,
+      catalogAllCount: allCatalog.length,
       tiers: tierCounts,
       domains: domainCounts,
       projectLinksVerified: allProjectHrefs.length,

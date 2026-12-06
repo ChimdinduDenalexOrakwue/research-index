@@ -15,7 +15,7 @@ import {
   type DomainId,
 } from './data/projects.ts';
 
-type ActiveNav = 'tools' | 'papers' | 'code';
+type ActiveNav = 'tools' | 'catalog' | 'code';
 
 export function App() {
   const [activeNav, setActiveNav] = useState<ActiveNav>('tools');
@@ -43,14 +43,14 @@ export function App() {
                 className={`nav-link${activeNav === 'tools' ? ' active' : ''}`}
                 onClick={() => setActiveNav('tools')}
               >
-                Tools
+                Featured
               </a>
               <a
                 href="#catalog"
-                className={`nav-link${activeNav === 'papers' ? ' active' : ''}`}
-                onClick={() => setActiveNav('papers')}
+                className={`nav-link${activeNav === 'catalog' ? ' active' : ''}`}
+                onClick={() => setActiveNav('catalog')}
               >
-                Papers
+                Catalog
               </a>
               <a
                 href="#code"
@@ -153,7 +153,7 @@ export function App() {
             <div className="section-head-row">
               <div className="section-head-copy">
                 <h2 id="flagship-heading" className="section-title">
-                  Live tools
+                  Featured
                 </h2>
               </div>
             </div>

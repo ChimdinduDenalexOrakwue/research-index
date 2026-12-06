@@ -405,7 +405,6 @@ export const PROJECTS: readonly ProjectItem[] = [
 ];
 
 export const FLAGSHIP_PROJECTS = PROJECTS.filter((p) => p.tier === 'flagship');
-export const CATALOG_ONLY_PROJECTS = PROJECTS.filter((p) => p.tier === 'catalog');
 
 export const DOMAIN_TABS: readonly DomainTabSpec[] = [
   { id: 'all', label: 'All (11)', count: PROJECTS.length },
@@ -428,7 +427,7 @@ export const DOMAIN_TABS: readonly DomainTabSpec[] = [
 
 export function filterCatalogProjects(domain: DomainId): readonly ProjectItem[] {
   if (domain === 'all') {
-    return CATALOG_ONLY_PROJECTS;
+    return PROJECTS;
   }
   return PROJECTS.filter((p) => p.domain === domain);
 }
