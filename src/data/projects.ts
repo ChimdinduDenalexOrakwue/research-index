@@ -66,7 +66,7 @@ export const EXTERNAL_PROFILES = {
 
 export const HERO_STATS: readonly HeroStat[] = [
   {
-    value: '7',
+    value: '10',
     label: 'Live Tools',
   },
   {
@@ -336,6 +336,7 @@ export const PROJECTS: readonly ProjectItem[] = [
       metaValue: 'ChimdinduDenalexOrakwue/exact-decode-kernels · MIT',
     },
     links: [
+      { label: 'Explorer ↗', href: 'https://exact-decode-kernels.pages.dev', kind: 'live' },
       {
         label: 'GitHub',
         href: 'https://github.com/ChimdinduDenalexOrakwue/exact-decode-kernels',
@@ -361,6 +362,7 @@ export const PROJECTS: readonly ProjectItem[] = [
       metaValue: '10.5281/zenodo.24711884 (CC-BY 4.0) · v0.2.0-comb-certificates · MIT',
     },
     links: [
+      { label: 'Explorer ↗', href: 'https://combinatorial-certificates.pages.dev', kind: 'live' },
       { label: 'Paper', href: 'https://doi.org/10.5281/zenodo.24711884', kind: 'paper' },
       {
         label: 'GitHub',
@@ -387,11 +389,12 @@ export const PROJECTS: readonly ProjectItem[] = [
     metricPrimary: '16 Lean 4 proofs',
     popover: {
       header: 'LEFTTOSOLVE · FORMAL VERIFICATION',
-      body: '16 complete, machine-checked Lean 4 proofs and counterexamples (924 benchmark points across 16 formalized proofs on the LeftToSolve open-problem benchmark covering number theory, combinatorics, and geometry; 9 merged, 7 open) — verified strictly under standard axioms with no unproven gaps.',
+      body: '16 complete, machine-checked Lean 4 proofs and counterexamples (924 benchmark points across 16 formalized proofs on the LeftToSolve open-problem benchmark covering number theory, combinatorics, and geometry; 12 merged, 4 open) — verified strictly under standard axioms with no unproven gaps.',
       metaLabel: 'Repo · License',
       metaValue: 'ChimdinduDenalexOrakwue/open-math-agents · Apache-2.0',
     },
     links: [
+      { label: 'Explorer ↗', href: 'https://open-math-agents.pages.dev', kind: 'live' },
       {
         label: 'GitHub',
         href: 'https://github.com/ChimdinduDenalexOrakwue/open-math-agents',
