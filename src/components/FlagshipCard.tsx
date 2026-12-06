@@ -40,7 +40,6 @@ export function FlagshipCard({ project, activeDomain }: FlagshipCardProps) {
         </div>
         <div className="flagship-head-badges">
           <span className={`domain-tag domain-tag-${project.domain} mono`}>{project.domainLabel}</span>
-          <span className="license-tag mono">{project.licenseLabel}</span>
         </div>
       </div>
 

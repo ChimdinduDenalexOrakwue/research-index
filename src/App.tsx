@@ -114,11 +114,10 @@ export function App() {
           <div className="container">
             <div className="hero-copy">
               <h1 className="hero-title">
-                Open physics, checked proofs, and live science tools
+                Physics, formal proofs, and live tools
               </h1>
               <p className="hero-subtitle">
-                Explore 11 open projects in biology, quantum codes, batteries, and math. Try seven
-                tools in your browser, or run the code and proofs yourself.
+                11 open projects in biology, quantum codes, materials, and math.
               </p>
             </div>
 
@@ -154,12 +153,8 @@ export function App() {
             <div className="section-head-row">
               <div className="section-head-copy">
                 <h2 id="flagship-heading" className="section-title">
-                  Interactive live tools
+                  Live tools
                 </h2>
-                <p className="section-intro">
-                  Try four flagship tools here, plus three more live apps in the catalog below.
-                  Click any info icon for exact scores and limits.
-                </p>
               </div>
             </div>
 

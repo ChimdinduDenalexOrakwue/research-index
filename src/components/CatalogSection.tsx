@@ -34,12 +34,8 @@ export function CatalogSection({ activeDomain, onSelectDomain }: CatalogSectionP
         <div className="catalog-top-row">
           <div className="section-head-copy">
             <h2 id="catalog-heading" className="section-title">
-              Complete research catalog
+              Catalog
             </h2>
-            <p className="section-intro">
-              Projects 05–11 sit below the four tools above. Filter all 11 by field, or click any
-              info icon for full notes.
-            </p>
           </div>
 
           <div className="filter-track" role="tablist" aria-label="Filter projects by research domain">
@@ -67,7 +63,7 @@ export function CatalogSection({ activeDomain, onSelectDomain }: CatalogSectionP
           <div className="catalog-col-header mono" aria-hidden="true">
             <span>#</span>
             <span>PROJECT</span>
-            <span>KEY RESULT</span>
+            <span>RESULT</span>
             <span className="col-right">LINKS</span>
           </div>
 
@@ -94,7 +90,6 @@ export function CatalogSection({ activeDomain, onSelectDomain }: CatalogSectionP
                       <span className={`domain-tag domain-tag-${project.domain} mono`}>
                         {project.domainLabel}
                       </span>
-                      <span className="license-tag mono">{project.licenseLabel}</span>
                       {project.statusBadge === 'Partial' && (
                         <span className="status-tag status-tag-partial mono">In progress</span>
                       )}

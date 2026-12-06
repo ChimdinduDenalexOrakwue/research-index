@@ -31,14 +31,10 @@ export function TechnicalNotesDrawer() {
             onClick={() => setOpen((v) => !v)}
           >
             <div className="tech-drawer-summary-left">
-              <span className="tech-drawer-title">Technical notes &amp; verification</span>
-              <span className="tech-drawer-hint">
-                Open this panel for full benchmark stats, test limits, Zenodo DOIs, and licenses
-                across all 11 projects.
-              </span>
+              <span className="tech-drawer-title">Technical notes &amp; licenses</span>
             </div>
             <span className="tech-drawer-toggle mono" aria-hidden="true">
-              <span>{open ? 'Hide details' : 'Show details'}</span>
+              <span>{open ? 'Hide' : 'Show'}</span>
               <svg
                 className="tech-drawer-chevron"
                 width="13"

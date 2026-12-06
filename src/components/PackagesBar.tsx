@@ -49,17 +49,21 @@ const PACKAGES_POPOVER = {
 export function PackagesBar() {
   const [pkgManager, setPkgManager] = useState<PkgManager>('uv');
   const [copied, setCopied] = useState(false);
+  const [copyFailed, setCopyFailed] = useState(false);
 
   const active = INSTALL_OPTIONS.find((opt) => opt.id === pkgManager) ?? INSTALL_OPTIONS[0];
 
   const handleCopy = async () => {
-    if (!navigator.clipboard?.writeText) return;
     try {
+      if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
       await navigator.clipboard.writeText(active.raw);
+      setCopyFailed(false);
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1500);
     } catch {
       setCopied(false);
+      setCopyFailed(true);
+      window.setTimeout(() => setCopyFailed(false), 2000);
     }
   };
 
@@ -71,10 +75,6 @@ export function PackagesBar() {
             <h2 id="packages-heading" className="section-title">
               Run locally
             </h2>
-            <p className="packages-summary">
-              Install the Python and Rust engines from PyPI in one command. You can also run
-              standalone check scripts in each GitHub repo.
-            </p>
           </div>
 
           <div className="terminal-box">
@@ -121,11 +121,17 @@ export function PackagesBar() {
               <button
                 type="button"
                 className="term-copy-btn"
-                aria-label="Copy install command"
-                title={copied ? 'Copied' : 'Copy'}
+                aria-label={copyFailed ? 'Copy failed' : 'Copy install command'}
+                title={copyFailed ? 'Copy failed' : copied ? 'Copied' : 'Copy'}
                 onClick={handleCopy}
               >
-                {copied ? <CheckIcon /> : <ClipboardIcon />}
+                {copyFailed ? (
+                  <span className="mono" style={{ fontSize: 11 }}>Copy failed</span>
+                ) : copied ? (
+                  <CheckIcon />
+                ) : (
+                  <ClipboardIcon />
+                )}
               </button>
             </div>
           </div>

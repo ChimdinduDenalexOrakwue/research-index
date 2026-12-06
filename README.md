@@ -3,7 +3,7 @@
 [![CI](https://github.com/ChimdinduDenalexOrakwue/research-index/actions/workflows/ci.yml/badge.svg)](https://github.com/ChimdinduDenalexOrakwue/research-index/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/Hub%20Code-MIT-16735B.svg)](LICENSE)
 
-**Live hub:** [research-index-4t5.pages.dev](https://research-index-4t5.pages.dev)
+**Live hub:** [denalex-computational-science.pages.dev](https://denalex-computational-science.pages.dev)
 
 This site brings together 11 open-source science and math projects in one place. They span biology, quantum error codes, solid-state batteries, GPU code, and machine-checked math proofs. You can try seven tools right in your browser, read eight open preprints, or install seven packages to run locally.
 

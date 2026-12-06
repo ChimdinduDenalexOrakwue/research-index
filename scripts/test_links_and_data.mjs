@@ -187,7 +187,7 @@ const forbiddenPatterns = [
   { name: 'Local filesystem path', re: new RegExp('/' + 'Users/') },
   { name: 'Email address', re: /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/ },
   { name: 'Timing fluff (*ms*)', re: /\b\d+\s*ms\b|milliseconds/i },
-  { name: 'Google affiliation', re: /\bGoogle\b(?! Fonts)/i },
+  { name: 'Google affiliation', re: /\bGoogle\b(?! Fonts|-site-verification)/i },
   { name: 'Blanket air-stable claim', re: /\bair-stable\b/i },
   { name: 'Pathogen Spike/SARS reference', re: /\b(SARS-CoV-2|Spike\s*RBD|deep freezers?)\b/i },
   { name: 'Stale ThermoAb 17-baseline claim', re: /all 17 trained/i },

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://research-index-4t5.pages.dev/sitemap.xml
+Sitemap: https://denalex-computational-science.pages.dev/sitemap.xml

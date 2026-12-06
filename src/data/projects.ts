@@ -75,13 +75,13 @@ export const HERO_STATS: readonly HeroStat[] = [
   },
   {
     value: '7',
-    label: 'PyPI / Rust Packages',
-    mobileLabel: 'PyPI / Rust',
+    label: 'Packages',
+    mobileLabel: 'Packages',
   },
   {
     value: 'Open',
-    label: 'Artifacts & Licenses',
-    mobileLabel: 'Artifacts & Licenses',
+    label: 'Code & Proofs',
+    mobileLabel: 'Code & Proofs',
     accent: 'pine',
     popover: {
       header: 'PER-PROJECT ARTIFACTS & LICENSES',
@@ -101,12 +101,12 @@ export const PROJECTS: readonly ProjectItem[] = [
     tier: 'flagship',
     mark: 'thermoab',
     domain: 'biology',
-    domainLabel: 'Biology & Medicine',
+    domainLabel: 'Biology',
     licenseLabel: 'MIT · CC-BY 4.0',
     summary:
-      'Flags antibody drugs that tend to stick together in lab tests. Combines 3D charge balance with protein AI scores from sequence.',
-    metricPrimary: '+0.5518 composite ρ',
-    metricDetail: 'beats 13 reporting baselines',
+      '3D charge physics + sequence scores for antibody self-association.',
+    metricPrimary: '+0.5518 ρ',
+    metricDetail: 'beats 13 baselines',
     popover: {
       header: 'THERMOAB · ANTIBODY LAB ASSAYS',
       body: 'Proposed mechanism tested on GDPa1 clinical-antibody lab developability assay scores (not clinical trial outcomes). On AC-SINS gold-nanoparticle plasmon spectral shift Δλ_max (colloidal self-interaction, n = 242), composite ThermoAb-ZS (3D) reaches Spearman ρ = +0.5518 (95% CI [+0.458, +0.636]), beating all 13 reporting official baselines (of 17 total; AbLang2 +0.5344; raw 3D axial dipole alone +0.5095). Nested-CV Fv-only blending hits 5-assay mean ρ = 0.4561 (Full-IgG 0.4938); strict <90% Needleman–Wunsch transfer holds on GDPa1-disjoint (n = 105) and Jain 2024 (n = 37).',
@@ -114,7 +114,7 @@ export const PROJECTS: readonly ProjectItem[] = [
       metaValue: '10.5281/zenodo.24727880 (CC-BY 4.0) · MIT',
     },
     links: [
-      { label: 'Try live ↗', href: 'https://thermoab.dev', kind: 'live' },
+      { label: 'Open ↗', href: 'https://thermoab.dev', kind: 'live' },
       { label: 'Paper', href: 'https://doi.org/10.5281/zenodo.24727880', kind: 'paper' },
       { label: 'PyPI', href: 'https://pypi.org/project/thermoab/', kind: 'pypi' },
       { label: 'GitHub', href: 'https://github.com/ChimdinduDenalexOrakwue/thermoab', kind: 'github' },
@@ -131,9 +131,9 @@ export const PROJECTS: readonly ProjectItem[] = [
     domainLabel: 'Quantum & Math',
     licenseLabel: 'MIT · CC-BY 4.0',
     summary:
-      'Two independent solvers prove exact minimum distances for all 20 compact quantum codes. Separately, a two-tier check compares them against 826 public codes. It finds 4/20 undominated vs. 584 paper baselines and 1 distinct frontier tie (w=7 [[150,33,6]]) across all 826 including community challenge entries.',
-    metricPrimary: '20 exact-proved codes',
-    metricDetail: '4/20 vs. papers · 7.4× vs. Gross (5%)',
+      '20 compact quantum codes with two-solver exact distances vs. 826 baselines.',
+    metricPrimary: '20 exact codes',
+    metricDetail: '4/20 vs. papers · 7.4× vs. Gross',
     popover: {
       header: 'QLDPC · TWO-TIER RECONCILIATION',
       body: '20 mutually Pareto-optimal CSS qLDPC codes (w ∈ {6, 7, 8}, n ≤ 280) with exact minimum distances proved independently by SciPy HiGHS MILP and C++20 branch-and-bound. Reconciled against 826 public baselines (n ≤ 300, 6 ≤ w ≤ 8, k ≥ 2, d ≥ 2): vs. 20 papers (584 entries from 22,546+ surveyed), 4/20 are strictly undominated; vs. all 826 incl. qecchallenge.com, live 3-colored Tanner-graph isomorphism verifies 4/4 ties (1 non-isomorphic tie w = 7 [[150, 33, 6]] + 3 isomorphic ties). Code-capacity BP-OSD at 5% simulated noise: [[240, 16, 14]] logs 10/10,000 vs. 74/10,000 block failures for IBM Gross (7.4× block / 9.9× per-logical).',
@@ -141,7 +141,7 @@ export const PROJECTS: readonly ProjectItem[] = [
       metaValue: '10.5281/zenodo.24727878 (CC-BY 4.0) · MIT',
     },
     links: [
-      { label: 'Try live ↗', href: 'https://qldpc-codes.pages.dev', kind: 'live' },
+      { label: 'Open ↗', href: 'https://qldpc-codes.pages.dev', kind: 'live' },
       { label: 'Paper', href: 'https://doi.org/10.5281/zenodo.24727878', kind: 'paper' },
       { label: 'GitHub', href: 'https://github.com/ChimdinduDenalexOrakwue/qldpc-codes', kind: 'github' },
     ],
@@ -154,12 +154,12 @@ export const PROJECTS: readonly ProjectItem[] = [
     tier: 'flagship',
     mark: 'thermorna',
     domain: 'biology',
-    domainLabel: 'Biology & Medicine',
+    domainLabel: 'Biology',
     licenseLabel: 'MIT · CC-BY 4.0',
     summary:
-      'Redesigns mRNA strands to fold more tightly in thermal models. Keeps the exact same human protein while shielding weak loops.',
+      'Thermodynamic mRNA folding redesign preserving exact amino-acid sequence.',
     metricPrimary: '1.11–1.38× modeled (50°C)',
-    metricDetail: 'r = 0.77 wet-lab match',
+    metricDetail: 'r = 0.77 wet-lab',
     popover: {
       header: 'THERMORNA · RUST THERMODYNAMICS',
       body: 'Pure-Rust Turner-2004 McCaskill engine (r = 0.9998 vs. ViennaRNA; exact 7-state probabilities sum to 1 within ≤ 1.42×10⁻¹⁴ normalization residual). Wet-lab benchmarks: trained ThermoRNA-Hybrid cuts OpenVaccine-107 cluster-OOD error 44.0% (0.2415 MCRMSE across 238 test RNAs / 89 clusters; capacity-matched ablation isolates 37°C physics), and ThermoRNA-Physics Ridge leads PERSIST-seq amplicon degradation rate zero-shot transfer (r = 0.7739, n = 193). Modeled 50°C codon estimates (in silico; wet-lab validation needed; all 25 ThermoRNA Pareto designs of 51 total meet ≤4-letter repeat limit): 1.11–1.38× across 5 benign proteins (hEPO, eGFP, Firefly Luciferase, hFIX, 4,440-nt Human CFTR; 1.64× eGFP vs. ModernaRef).',
@@ -167,7 +167,7 @@ export const PROJECTS: readonly ProjectItem[] = [
       metaValue: '10.5281/zenodo.24733469 (CC-BY 4.0) · v0.1.0-checkpoints · MIT',
     },
     links: [
-      { label: 'Try live ↗', href: 'https://thermorna.com', kind: 'live' },
+      { label: 'Open ↗', href: 'https://thermorna.com', kind: 'live' },
       { label: 'Paper', href: 'https://doi.org/10.5281/zenodo.24733469', kind: 'paper' },
       { label: 'PyPI', href: 'https://pypi.org/project/thermorna/', kind: 'pypi' },
       { label: 'GitHub', href: 'https://github.com/ChimdinduDenalexOrakwue/thermorna', kind: 'github' },
@@ -186,12 +186,12 @@ export const PROJECTS: readonly ProjectItem[] = [
     tier: 'flagship',
     mark: 'thermoidp',
     domain: 'biology',
-    domainLabel: 'Biology & Medicine',
+    domainLabel: 'Biology',
     licenseLabel: 'MIT · CC-BY 4.0',
     summary:
-      'Scores mutations in flexible proteins tied to brain disease. Spots sticky amyloid risks and aids protein AI in uncertain regions.',
+      'Mutation scoring and amyloid-risk screening for disordered proteins.',
     metricPrimary: '0.57 amyloid |ρ|',
-    metricDetail: '#1 of 97 (3 amyloid) · 6/6 + (3/6 CIs > 0)',
+    metricDetail: '#1/97 (3 amyloid) · 6/6 +',
     popover: {
       header: 'THERMOIDP · PROTEINGYM V1.3',
       body: 'Evaluated across all 217 ProteinGym v1.3 assays (2.47M variants): ranks #1 of 97 models strictly on the 3 disordered amyloid nucleation benchmarks (mean |ρ| = 0.5706 with CALVADOS-2; 0.5382 additive). Ungated +0.2z fusion boosts ESMC-600M by +0.0107 (5.5σ, 161/217 wins). pLDDT-gated fusion (< 75 AF2 confidence) gives positive point gains on 6/6 models (ESMC-600M +0.00085; exact deterministic grouped CIs via compute_gated_fusion_cis.py on v0.1.0-eval-artifacts: 3/6 CIs strictly positive, 3/6 cross zero incl. #2 VenusREM, ProSST-2048, VespaG).',
@@ -199,7 +199,7 @@ export const PROJECTS: readonly ProjectItem[] = [
       metaValue: '10.5281/zenodo.24708774 (CC-BY 4.0) · v0.1.0-eval-artifacts · MIT',
     },
     links: [
-      { label: 'Try live ↗', href: 'https://thermoidp.com', kind: 'live' },
+      { label: 'Open ↗', href: 'https://thermoidp.com', kind: 'live' },
       { label: 'Paper', href: 'https://doi.org/10.5281/zenodo.24708774', kind: 'paper' },
       { label: 'PyPI', href: 'https://pypi.org/project/thermoidp/', kind: 'pypi' },
       { label: 'GitHub', href: 'https://github.com/ChimdinduDenalexOrakwue/thermoidp', kind: 'github' },
@@ -217,10 +217,10 @@ export const PROJECTS: readonly ProjectItem[] = [
     tier: 'catalog',
     mark: 'solidstate',
     domain: 'materials',
-    domainLabel: 'Materials & Systems',
+    domainLabel: 'Materials',
     licenseLabel: 'MIT · CC-BY 4.0',
     summary:
-      'Maps 3D lithium paths inside solid crystals to screen 305 non-sulfide battery candidates. Holds up even on unseen crystal families.',
+      '3D lithium-path screening of 305 non-sulfide solid electrolytes.',
     metricPrimary: '305 screened · 0.179 eV',
     popover: {
       header: 'SOLID-STATE ELECTROLYTES · UNSEEN STRUCTURES',
@@ -241,10 +241,10 @@ export const PROJECTS: readonly ProjectItem[] = [
     title: 'OpenADMET',
     tier: 'catalog',
     domain: 'biology',
-    domainLabel: 'Biology & Medicine',
+    domainLabel: 'Biology',
     licenseLabel: 'MIT · CC-BY 4.0',
     summary:
-      'Predicts drug breakdown and safety risks across 29 lab tests. Removes 143 overlapping training rows while keeping every official test set untouched.',
+      'Drug metabolism and safety prediction across 29 lab endpoints.',
     metricPrimary: '28/29 wins · 10/10 TDC',
     popover: {
       header: 'OPENADMET · DRUG SAFETY & METABOLISM',
@@ -271,11 +271,11 @@ export const PROJECTS: readonly ProjectItem[] = [
     titleSubscript: { prefix: 'Blood-Brain Barrier (BBB K', sub: 'p,uu', suffix: ')' },
     tier: 'catalog',
     domain: 'biology',
-    domainLabel: 'Biology & Medicine',
+    domainLabel: 'Biology',
     licenseLabel: 'MIT',
     statusBadge: 'Partial',
     summary:
-      'Estimates how much free drug enters the brain for unseen molecules. Active brain pumps still limit what chemistry-only models predict.',
+      'Unbound brain-penetration prediction for unseen molecules; limited by active efflux.',
     metricPrimary: 'R² = 0.504 · 70.3% in 3-fold',
     popover: {
       header: 'BLOOD–BRAIN BARRIER (Kp,uu) · CURRENT LIMITS',
@@ -297,10 +297,10 @@ export const PROJECTS: readonly ProjectItem[] = [
     title: "Huntington's Somatic DNA Kinetics",
     tier: 'catalog',
     domain: 'biology',
-    domainLabel: 'Biology & Medicine',
+    domainLabel: 'Biology',
     licenseLabel: 'MIT · CC-BY 4.0',
     summary:
-      'Proves what single-snapshot DNA data can and cannot reveal about repeat growth and neuron loss. 36 core theorems about the kinetic model are machine-verified in 5,360 lines of Lean 4 (zero unproven steps), alongside separate simulated cohort checks (no patient data).',
+      'Identifiability theory for somatic repeat kinetics; 36 Lean 4 theorems (simulated).',
     metricPrimary: '36 Lean 4 theorems',
     popover: {
       header: "HUNTINGTON'S KINETICS · LEAN 4",
@@ -324,10 +324,10 @@ export const PROJECTS: readonly ProjectItem[] = [
     title: 'Memory-Roofline GPU Inference Kernels',
     tier: 'catalog',
     domain: 'materials',
-    domainLabel: 'Materials & Systems',
+    domainLabel: 'Materials',
     licenseLabel: 'MIT',
     summary:
-      'Fuses AI text-model memory steps into custom GPU code for NVIDIA and Apple chips. Reaches full hardware memory speed with exact math checks.',
+      'Fused GPU decode kernels for NVIDIA and Apple silicon.',
     metricPrimary: '100% STREAM BW · T4 & M4',
     popover: {
       header: 'GPU DECODE KERNELS · TRITON & METAL',
@@ -352,7 +352,7 @@ export const PROJECTS: readonly ProjectItem[] = [
     domainLabel: 'Quantum & Math',
     licenseLabel: 'MIT · CC-BY 4.0',
     summary:
-      'Sets tighter math limits and better codes for storing digital files in DNA. Guards against deleted bases using checked proof certificates.',
+      'Checked dual bounds and codes for deletion-tolerant DNA storage.',
     metricPrimary: '134 SDP duals · 10 optima',
     popover: {
       header: 'DNA STORAGE · VERIFIED DUAL BOUNDS',
@@ -383,8 +383,8 @@ export const PROJECTS: readonly ProjectItem[] = [
     domainLabel: 'Quantum & Math',
     licenseLabel: 'Apache-2.0',
     summary:
-      'Solves 16 open math problems in number theory, counting, and geometry. Lean 4 checks every proof and counterexample with zero gaps.',
-    metricPrimary: '16 complete Lean 4 proofs',
+      '16 machine-checked Lean 4 proofs and counterexamples.',
+    metricPrimary: '16 Lean 4 proofs',
     popover: {
       header: 'LEFTTOSOLVE · FORMAL VERIFICATION',
       body: '16 complete, machine-checked Lean 4 proofs and counterexamples (924 benchmark points across 16 formalized proofs on the LeftToSolve open-problem benchmark covering number theory, combinatorics, and geometry; 9 merged, 7 open) — verified strictly under standard axioms with no unproven gaps.',
@@ -408,7 +408,7 @@ export const DOMAIN_TABS: readonly DomainTabSpec[] = [
   { id: 'all', label: 'All (11)', count: PROJECTS.length },
   {
     id: 'biology',
-    label: 'Biology & Medicine',
+    label: 'Biology',
     count: PROJECTS.filter((p) => p.domain === 'biology').length,
   },
   {
@@ -418,7 +418,7 @@ export const DOMAIN_TABS: readonly DomainTabSpec[] = [
   },
   {
     id: 'materials',
-    label: 'Materials & Systems',
+    label: 'Materials',
     count: PROJECTS.filter((p) => p.domain === 'materials').length,
   },
 ];
