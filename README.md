@@ -34,6 +34,8 @@ You can try live browser tools for each topic and watch **18 short videos**. You
 
 The hub also holds **18 short visual videos** (covering the 1520 Cistarelli Italian cipher and Inka khipu knots) and **11 Conjecture Studies**.
 
+Recent updates add `lefttosolve_verify` and 4-tile `qLDPC` planar routing. `lefttosolve_verify` runs a Rust `nanoda` second-kernel check, catches `4/4` red-team attacks, and verifies an `N=32` matrix proof in `8.5 s`. Its honest limits are `49×` Lean RAM vs. Python and `0.36` raw CDAS AUC. For `qLDPC`, 4-tile planar routing cuts non-planar links by `31%–49%` (`218` vs. `317–427`), with no 2-tile gain (`308` vs. `308`).
+
 ---
 
 ## Run This Site Locally

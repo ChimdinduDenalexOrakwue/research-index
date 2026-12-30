@@ -57,6 +57,8 @@ export interface DomainTabSpec {
 export const AUTHOR_NAME = 'Denalex Orakwue';
 export const AUTHOR_LEGAL_NAME = 'Chimdindu Denalex Orakwue';
 export const AI_EXPLORER_URL = 'https://denalex-efficient-learning.pages.dev';
+export const AI_EXPLORER_GITHUB_URL =
+  'https://github.com/ChimdinduDenalexOrakwue/efficient-learning-lab';
 
 export const EXTERNAL_PROFILES = {
   aiExplorer: AI_EXPLORER_URL,
@@ -484,7 +486,7 @@ export const PROJECTS: readonly ProjectItem[] = [
       },
       {
         label: 'GitHub',
-        href: 'https://github.com/ChimdinduDenalexOrakwue',
+        href: 'https://github.com/ChimdinduDenalexOrakwue/efficient-learning-lab',
         kind: 'github',
       },
     ],

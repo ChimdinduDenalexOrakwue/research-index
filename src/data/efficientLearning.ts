@@ -1,4 +1,6 @@
-import { AI_EXPLORER_URL, type PopoverSpec } from './projects.ts';
+import { AI_EXPLORER_GITHUB_URL, AI_EXPLORER_URL, type PopoverSpec } from './projects.ts';
+
+export { AI_EXPLORER_GITHUB_URL };
 
 export interface AiPaperVideo {
   slug: string;

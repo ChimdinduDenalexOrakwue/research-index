@@ -1,4 +1,5 @@
 import {
+  AI_EXPLORER_GITHUB_URL,
   AI_EXPLORER_SCOPE_POPOVER,
   AI_PAPER_MODULES,
 } from '../data/efficientLearning.ts';
@@ -59,7 +60,7 @@ export function EfficientLearningSection({
               Zenodo
             </a>
             <a
-              href={EXTERNAL_PROFILES.github}
+              href={AI_EXPLORER_GITHUB_URL}
               target="_blank"
               rel="noreferrer"
               className="quiet-link"

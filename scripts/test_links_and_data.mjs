@@ -159,6 +159,7 @@ const requiredUrls = [
   'https://github.com/ChimdinduDenalexOrakwue/alzh-unsolved-solutions/releases/tag/v0.2.0-comb-certificates',
   'https://open-math-agents.pages.dev',
   'https://github.com/ChimdinduDenalexOrakwue/open-math-agents',
+  'https://github.com/ChimdinduDenalexOrakwue/efficient-learning-lab',
   'https://orcid.org/0009-0003-9851-042X',
   'https://github.com/ChimdinduDenalexOrakwue',
   'https://pypi.org/user/DenalexOrakwue/',
@@ -172,6 +173,7 @@ for (const url of requiredUrls) {
 
 // 7. Validate live tool links, absence of hero KPI stat strips, and all project hrefs
 const {
+  AI_EXPLORER_GITHUB_URL,
   AI_EXPLORER_URL,
   DOMAIN_TABS,
   FEATURED_PROJECTS,
@@ -180,6 +182,24 @@ const {
 } = await import('../src/data/projects.ts');
 
 assert.equal(AI_EXPLORER_URL, 'https://denalex-efficient-learning.pages.dev');
+assert.equal(
+  AI_EXPLORER_GITHUB_URL,
+  'https://github.com/ChimdinduDenalexOrakwue/efficient-learning-lab',
+);
+const dualfastProj = PROJECTS.find((p) => p.id === 'dualfast');
+assert.equal(
+  dualfastProj?.links.find((l) => l.kind === 'github')?.href,
+  'https://github.com/ChimdinduDenalexOrakwue/efficient-learning-lab',
+  'Efficient Learning catalog entry must link to efficient-learning-lab repository',
+);
+const effSectionTsx = fs.readFileSync(
+  path.join(ROOT, 'src/components/EfficientLearningSection.tsx'),
+  'utf8',
+);
+assert.ok(
+  effSectionTsx.includes('href={AI_EXPLORER_GITHUB_URL}'),
+  'EfficientLearningSection.tsx must link GitHub to AI_EXPLORER_GITHUB_URL',
+);
 assert.ok(!appTsx.includes('stat-strip'), 'App.tsx must not render a hero marketing KPI stat-strip');
 assert.deepEqual(
   DOMAIN_TABS.map((t) => t.label),
