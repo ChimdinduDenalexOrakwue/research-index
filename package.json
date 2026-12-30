@@ -4,7 +4,10 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "sync:videos": "node scripts/sync-videos.mjs",
+    "predev": "node scripts/sync-videos.mjs",
     "dev": "vite",
+    "prebuild": "node scripts/sync-videos.mjs",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "test:check": "node scripts/test_links_and_data.mjs"

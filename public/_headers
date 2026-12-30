@@ -3,3 +3,7 @@ https://denalex-computational-science.pages.dev/*
 
 https://research-index-4t5.pages.dev/*
   X-Robots-Tag: noindex
+
+/videos/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=86400

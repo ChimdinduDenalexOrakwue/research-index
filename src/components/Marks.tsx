@@ -159,6 +159,32 @@ export function SolidStateMark({ size = 40, className }: MarkProps) {
   );
 }
 
+/** 3.6 DualFast — Fast-Weight Loop + Sparse Attention Bridge */
+export function DualFastMark({ size = 40, className }: MarkProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 44 44"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M4.5 10V4.5H10M34 4.5H39.5V10M39.5 34V39.5H34M10 39.5H4.5V34" stroke="#9AA3B0" strokeWidth="1.15" strokeLinecap="square" />
+      <rect x="10" y="10" width="24" height="24" stroke="#14181F" strokeWidth="1.75" />
+      <line x1="10" y1="22" x2="34" y2="22" stroke="#9AA3B0" strokeWidth="0.9" strokeDasharray="2 2" />
+      <line x1="22" y1="10" x2="22" y2="34" stroke="#9AA3B0" strokeWidth="0.9" strokeDasharray="2 2" />
+      <path d="M14.5 29.5V14.5H29.5" stroke="#16735B" strokeWidth="2.1" strokeLinecap="square" strokeLinejoin="miter" />
+      <path d="M29.5 14.5V29.5H14.5" stroke="#2457C5" strokeWidth="1.75" strokeLinecap="square" strokeLinejoin="miter" />
+      <polygon points="29.5,11.6 32.4,14.5 29.5,17.4 26.6,14.5" fill="#16735B" />
+      <polygon points="14.5,26.6 17.4,29.5 14.5,32.4 11.6,29.5" fill="#2457C5" />
+      <rect x="19.3" y="19.3" width="5.4" height="5.4" fill="#FAF9F6" stroke="#C84B31" strokeWidth="1.6" />
+      <rect x="21" y="21" width="2" height="2" fill="#14181F" />
+    </svg>
+  );
+}
+
 export function ProjectMark({ mark, size = 40, className }: { mark: MarkId; size?: number; className?: string }) {
   switch (mark) {
     case 'thermoab':
@@ -171,6 +197,8 @@ export function ProjectMark({ mark, size = 40, className }: { mark: MarkId; size
       return <ThermoIdpMark size={size} className={className} />;
     case 'solidstate':
       return <SolidStateMark size={size} className={className} />;
+    case 'dualfast':
+      return <DualFastMark size={size} className={className} />;
   }
 }
 
@@ -180,6 +208,21 @@ export function InfoIcon() {
       <circle cx="8" cy="8" r="6.5" stroke="currentColor" strokeWidth="1.35" />
       <line x1="8" y1="7.2" x2="8" y2="11.2" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" />
       <circle cx="8" cy="4.8" r="0.65" fill="currentColor" />
+    </svg>
+  );
+}
+
+export function QuestionIcon() {
+  return (
+    <svg className="info-svg" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <circle cx="8" cy="8" r="6.5" stroke="currentColor" strokeWidth="1.35" />
+      <path
+        d="M6.2 6.1C6.2 5.1 7 4.4 8.05 4.4C9.1 4.4 9.85 5.05 9.85 5.95C9.85 6.75 9.35 7.2 8.65 7.6C8.15 7.9 7.95 8.2 7.95 8.8V9.2"
+        stroke="currentColor"
+        strokeWidth="1.3"
+        strokeLinecap="round"
+      />
+      <circle cx="8" cy="11.35" r="0.7" fill="currentColor" />
     </svg>
   );
 }

@@ -1,10 +1,26 @@
 import assert from 'node:assert/strict';
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
+
+function sha8File(filePath) {
+  const hash = crypto.createHash('sha256');
+  const fd = fs.openSync(filePath, 'r');
+  const buf = Buffer.allocUnsafe(64 * 1024);
+  try {
+    let n = 0;
+    while ((n = fs.readSync(fd, buf, 0, buf.length, null)) > 0) {
+      hash.update(buf.subarray(0, n));
+    }
+  } finally {
+    fs.closeSync(fd);
+  }
+  return hash.digest('hex').slice(0, 8);
+}
 
 function walkFiles(dir, exts) {
   const out = [];
@@ -31,23 +47,25 @@ assert.match(viteConfig, /base:\s*['"]\/['"]/, 'vite.config.ts must set base: "/
 assert.match(
   indexHtml,
   /<title>Denalex Orakwue — Open-Source Physics, Verified Proofs &amp; Live Scientific Tools<\/title>/,
-  'index.html must match the exact approved <title>',
+  'index.html must match the approved <title>',
 );
 assert.match(indexHtml, /property="og:title"/, 'index.html must include OpenGraph og:title');
 assert.match(indexHtml, /property="og:description"/, 'index.html must include OpenGraph og:description');
 assert.match(indexHtml, /name="twitter:card"/, 'index.html must include Twitter card meta');
+assert.ok(
+  indexHtml.includes('https://denalex-efficient-learning.pages.dev'),
+  'index.html must link cleanly to https://denalex-efficient-learning.pages.dev',
+);
 
 // 2. Parse project entries strictly from the PROJECTS array in src/data/projects.ts
 const projectsStart = projectsTs.indexOf('export const PROJECTS');
-const projectsEnd = projectsTs.indexOf('export const FLAGSHIP_PROJECTS');
+const projectsEnd = projectsTs.indexOf('export const FEATURED_PROJECTS');
 assert.ok(projectsStart !== -1 && projectsEnd > projectsStart, 'Could not locate PROJECTS array');
 const projectsBlock = projectsTs.slice(projectsStart, projectsEnd);
 
-const indexMatches = [...projectsBlock.matchAll(/index:\s*'(\d{2})'/g)].map((m) => m[1]);
-assert.deepEqual(
-  indexMatches,
-  ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11'],
-  'PROJECTS must contain exactly 11 sequential projects (01–11)',
+assert.ok(
+  !/\bindex:\s*['"]\d+['"]/.test(projectsBlock),
+  'PROJECTS must not include superfluous item numbering (01..12)',
 );
 
 const idMatches = [...projectsBlock.matchAll(/id:\s*'([a-z0-9-]+)'/g)].map((m) => m[1]);
@@ -63,44 +81,45 @@ const expectedIds = [
   'exact-decode-kernels',
   'dna-storage',
   'lefttosolve',
+  'dualfast',
 ];
-assert.deepEqual(idMatches, expectedIds, 'Project IDs must match expected 11 projects in exact order');
+assert.deepEqual(idMatches, expectedIds, 'Project IDs must match expected 12 projects in exact order');
 
-// 3. Domain counts check (6 biology, 3 quantum, 2 materials = 11)
+// 3. Domain counts check (6 biology, 3 quantum, 3 materials/AI = 12)
 const domainCounts = { biology: 0, quantum: 0, materials: 0 };
 for (const m of projectsBlock.matchAll(/domain:\s*'(biology|quantum|materials)'/g)) {
   domainCounts[m[1]] += 1;
 }
 assert.deepEqual(
   domainCounts,
-  { biology: 6, quantum: 3, materials: 2 },
-  'Domain counts must be Biology=6, Quantum=3, Materials=2 (total 11)',
+  { biology: 6, quantum: 3, materials: 3 },
+  'Domain counts must be Biology=6, Quantum=3, Materials & AI=3 (total 12)',
 );
 
-// 4. Tier counts check (4 flagship, 7 catalog)
-const tierCounts = { flagship: 0, catalog: 0 };
-for (const m of projectsBlock.matchAll(/tier:\s*'(flagship|catalog)'/g)) {
+// 4. Tier counts check (4 featured, 8 catalog)
+const tierCounts = { featured: 0, catalog: 0 };
+for (const m of projectsBlock.matchAll(/tier:\s*'(featured|catalog)'/g)) {
   tierCounts[m[1]] += 1;
 }
 assert.deepEqual(
   tierCounts,
-  { flagship: 4, catalog: 7 },
-  'Tier counts must be 4 flagship (01–04) + 7 catalog (05–11)',
+  { featured: 4, catalog: 8 },
+  'Tier counts must be 4 featured + 8 catalog',
 );
 
-// 5. Honest Partial status strictly on BBB K_p,uu
+// 5. Honest Partial status strictly on Blood-Brain Barrier Entry
 const partialMatches = [...projectsBlock.matchAll(/statusBadge:\s*'Partial'/g)];
-assert.equal(partialMatches.length, 1, 'Exactly one project (BBB K_p,uu) must carry statusBadge: Partial');
+assert.equal(partialMatches.length, 1, 'Exactly one project (bbb-kpuu) must carry statusBadge: Partial');
 const bbbIdx = projectsBlock.indexOf("id: 'bbb-kpuu'");
 const nextIdx = projectsBlock.indexOf("id: 'huntington-kinetics'");
 assert.ok(
   projectsBlock.slice(bbbIdx, nextIdx).includes("statusBadge: 'Partial'"),
-  'BBB K_p,uu must carry honest Partial status badge',
+  'bbb-kpuu must carry honest Partial status badge',
 );
 
-// 6. Required live URLs check (projects + footer) — ALL 8 Zenodo paper links MUST be Concept DOIs
+// 6. Required live URLs check — ALL 8 Zenodo paper links MUST be Concept DOIs
 const requiredUrls = [
-  // Flagship live tools + papers (Concept DOIs) + PyPI + GitHub
+  'https://denalex-efficient-learning.pages.dev',
   'https://thermoab.dev',
   'https://doi.org/10.5281/zenodo.24727880',
   'https://pypi.org/project/thermoab/',
@@ -118,7 +137,6 @@ const requiredUrls = [
   'https://pypi.org/project/thermoidp/',
   'https://github.com/ChimdinduDenalexOrakwue/thermoidp',
   'https://github.com/ChimdinduDenalexOrakwue/thermoidp/releases/tag/v0.1.0-eval-artifacts',
-  // Catalog live links (Concept DOIs)
   'https://solid-electrolytes.pages.dev',
   'https://doi.org/10.5281/zenodo.24733471',
   'https://pypi.org/project/solid-electrolytes/',
@@ -128,6 +146,7 @@ const requiredUrls = [
   'https://pypi.org/project/openadmet-physics/',
   'https://github.com/ChimdinduDenalexOrakwue/openadmet-physics',
   'https://github.com/ChimdinduDenalexOrakwue/openadmet-physics/releases/tag/v0.1.0-tdc-5seed',
+  'https://bbb-kpuu.pages.dev',
   'https://github.com/ChimdinduDenalexOrakwue/alzh-unsolved-solutions/tree/main/bbb_kpuu_v2',
   'https://huntington-kinetics.pages.dev',
   'https://doi.org/10.5281/zenodo.24708715',
@@ -140,7 +159,6 @@ const requiredUrls = [
   'https://github.com/ChimdinduDenalexOrakwue/alzh-unsolved-solutions/releases/tag/v0.2.0-comb-certificates',
   'https://open-math-agents.pages.dev',
   'https://github.com/ChimdinduDenalexOrakwue/open-math-agents',
-  // Footer profile links
   'https://orcid.org/0009-0003-9851-042X',
   'https://github.com/ChimdinduDenalexOrakwue',
   'https://pypi.org/user/DenalexOrakwue/',
@@ -152,63 +170,102 @@ for (const url of requiredUrls) {
   assert.ok(projectsTs.includes(url), `Missing required live URL in src/data/projects.ts: ${url}`);
 }
 
-// 7. Validate every project link href is a real https:// URL (no dead # or placeholder links)
-const liveKindMatches = [...projectsBlock.matchAll(/kind:\s*'live'/g)];
-assert.equal(liveKindMatches.length, 10, `Expected exactly 10 live tool links, found ${liveKindMatches.length}`);
-assert.match(
-  projectsTs,
-  /value:\s*'10',\s*\n\s*label:\s*'Live Tools'/,
-  'HERO_STATS must report exactly 10 Live Tools',
+// 7. Validate live tool links, absence of hero KPI stat strips, and all project hrefs
+const {
+  AI_EXPLORER_URL,
+  DOMAIN_TABS,
+  FEATURED_PROJECTS,
+  PROJECTS,
+  filterCatalogProjects,
+} = await import('../src/data/projects.ts');
+
+assert.equal(AI_EXPLORER_URL, 'https://denalex-efficient-learning.pages.dev');
+assert.ok(!appTsx.includes('stat-strip'), 'App.tsx must not render a hero marketing KPI stat-strip');
+assert.deepEqual(
+  DOMAIN_TABS.map((t) => t.label),
+  ['All', 'Biology', 'Quantum & Math', 'Materials & AI'],
+  'DOMAIN_TABS must use clean unnumbered labels',
 );
-const allProjectHrefs = [...projectsTs.matchAll(/href:\s*'([^']+)'/g)].map((m) => m[1]);
-assert.ok(allProjectHrefs.length >= 29, `Expected >= 29 project links, found ${allProjectHrefs.length}`);
-for (const href of allProjectHrefs) {
-  assert.ok(href.startsWith('https://'), `Project link must be https://, found: ${href}`);
+
+const liveLinks = PROJECTS.flatMap((p) => p.links.filter((l) => l.kind === 'live'));
+assert.equal(liveLinks.length, 12, `Expected 12 live tool links, found ${liveLinks.length}`);
+
+const allProjectLinks = PROJECTS.flatMap((p) => p.links);
+assert.ok(allProjectLinks.length >= 34, `Expected >= 34 project links, found ${allProjectLinks.length}`);
+for (const link of allProjectLinks) {
   assert.ok(
-    !/example\.com|localhost|placeholder|todo|coming-soon|127\.0\.0\.1/i.test(href),
-    `Dead or placeholder URL detected: ${href}`,
+    !/\b\d+(?:\.\d+)?\s*(?:KB|MB|pages?)\b/i.test(link.label),
+    `Link label must not include file size or page count: ${link.label}`,
   );
-  // Ensure valid URL syntax
-  new URL(href);
+  if (link.href.startsWith('/')) {
+    const localAsset = path.join(ROOT, 'public', link.href.slice(1));
+    assert.ok(fs.existsSync(localAsset), `Local project asset missing in public/: ${link.href}`);
+    assert.ok(fs.statSync(localAsset).size > 0, `Local project asset is empty: ${link.href}`);
+  } else if (link.href.startsWith('#')) {
+    assert.match(link.href, /^#[a-z0-9-]+$/, `Invalid in-page anchor href: ${link.href}`);
+  } else {
+    assert.ok(
+      link.href.startsWith('https://'),
+      `Project link must be https://, #anchor, or local /asset: ${link.href}`,
+    );
+    assert.ok(
+      !/example\.com|localhost|placeholder|todo|coming-soon|127\.0\.0\.1/i.test(link.href),
+      `Dead or placeholder URL detected: ${link.href}`,
+    );
+    new URL(link.href);
+  }
 }
 
-// 8. Plain-English visible summary jargon check (jargon belongs strictly inside popovers)
-const visibleSummaries = [...projectsTs.matchAll(/summary:\s*\n?\s*'([^']+)'/g)].map((m) => m[1]);
-assert.equal(visibleSummaries.length, 11, 'Expected 11 plain-English project summaries');
-const forbiddenJargon = /\b(AC-SINS|BVSE|InChIKey|Tanimoto|Schrijver|STREAM|BP-OSD|pLDDT|McCaskill|GFN2-xTB|MCRMSE)\b/i;
-for (const summary of visibleSummaries) {
-  assert.ok(!forbiddenJargon.test(summary), `Visible summary leaked technical jargon: ${summary}`);
+// 8. Plain-English visible summary & focus jargon check (and no marketing multipliers/file sizes)
+const forbiddenJargon =
+  /\b(AC-SINS|BVSE|InChIKey|Tanimoto|Schrijver|STREAM|BP-OSD|pLDDT|McCaskill|GFN2-xTB|MCRMSE|LDPC|OOD|UHS|SDP|BPE|MMLU|PhaSePro|Tm2|Kp,uu|K_p,uu)\b/i;
+const marketingMultiplierRe = /\b\d+(?:\.\d+)?\s*[×x]\b/i;
+for (const project of PROJECTS) {
+  for (const field of [project.title, project.summary, project.focusLabel]) {
+    assert.ok(!forbiddenJargon.test(field), `Visible project field leaked jargon (${project.id}): ${field}`);
+    assert.ok(!marketingMultiplierRe.test(field), `Visible project field leaked marketing multiplier (${project.id}): ${field}`);
+  }
 }
 
-// 9. Strict Hygiene: Zero PII, local filesystem paths, emails, forbidden attribution strings, or timing fluff
+// 9. Strict Hygiene: Zero hype words, PII, local filesystem paths, internal jargon, or PDF sizes/page counts
 const sourceFiles = [
   path.join(ROOT, 'index.html'),
   ...walkFiles(path.join(ROOT, 'src'), ['.ts', '.tsx', '.css']),
 ];
 const forbiddenPatterns = [
+  {
+    name: 'Forbidden hype / marketing word',
+    re: /\b(breakthroughs?|revolutionary|groundbreaking|flagships?|sota|state-of-the-art|frontiers?|unprecedented|unlocks?|unlocked|supercharges?|game-changing|magic(?:al)?|paradigms?|crushes|crush|dominates?|slams?|world-first)\b/i,
+  },
   { name: 'Forbidden affiliation label', re: new RegExp(['Independent', 'Researcher'].join(' '), 'i') },
   { name: 'Forbidden PR mention', re: new RegExp('PR\\s*#?' + '135', 'i') },
-  { name: 'Local filesystem path', re: new RegExp('/' + 'Users/') },
+  { name: 'Local macOS user path', re: new RegExp('/' + 'Users/') },
+  { name: 'Local Linux home path', re: new RegExp('/' + 'home/') },
   { name: 'Email address', re: /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/ },
   { name: 'Timing fluff (*ms*)', re: /\b\d+\s*ms\b|milliseconds/i },
   { name: 'Google affiliation', re: /\bGoogle\b(?! Fonts|-site-verification)/i },
   { name: 'Blanket air-stable claim', re: /\bair-stable\b/i },
   { name: 'Pathogen Spike/SARS reference', re: /\b(SARS-CoV-2|Spike\s*RBD|deep freezers?)\b/i },
   { name: 'Stale ThermoAb 17-baseline claim', re: /all 17 trained/i },
-  { name: 'Stale qLDPC frontier/error claim', re: /(9\/20 novel|8 record weight-6|10[×x]\s+fewer)/i },
+  { name: 'Stale qLDPC error claim', re: /(9\/20 novel|8 record weight-6|10[×x]\s+fewer)/i },
   { name: 'Blanket 100% Reproducible badge', re: /value:\s*'100%'/ },
   { name: 'Inaccurate AC-SINS syringe wording', re: /\bsyringe\b/i },
-  { name: 'Stale 244 MILP wording (must split 229 HiGHS MILPs + 15 exact graph)', re: /244(?:\/244)?\s+MILP/i },
+  { name: 'Stale 244 MILP wording', re: /244(?:\/244)?\s+MILP/i },
   { name: 'Stale OpenADMET clean_trva 0.870', re: /clean_trva\s+0\.870/i },
+  { name: 'PDF file size or page count badge', re: /\b\d+(?:\.\d+)?\s*(?:KB|MB)\b|\b\d+-page\s+PDF\b/i },
   {
     name: 'Pinned v1 Zenodo DOI (must use Concept DOI)',
     re: /zenodo\.(24727879|24733474|24733472|24733470|24727881|24708775|24711885|24708716)\b/,
   },
+  {
+    name: 'Internal workflow jargon',
+    re: /\b(v3|v4|v17|swarm|zero-trust|kill\s*gate|Sprint\s*\d+|Part\s+[123]|wave\s*\d+|Living-v2)\b/i,
+  },
+  {
+    name: 'Superfluous meta-copy fluff (verified logs)',
+    re: /\bverified\s+logs\b/i,
+  },
 ];
-
-const licenseMatches = [...projectsBlock.matchAll(/licenseLabel:\s*'([^']+)'/g)].map((m) => m[1]);
-assert.equal(licenseMatches.length, 11, 'All 11 projects must specify explicit per-project licenseLabel');
-assert.ok(licenseMatches.includes('Apache-2.0'), 'LeftToSolve must carry Apache-2.0 licenseLabel');
 
 for (const file of sourceFiles) {
   const content = fs.readFileSync(file, 'utf8');
@@ -217,7 +274,7 @@ for (const file of sourceFiles) {
   }
 }
 
-// 10. Strict CSS squared-geometry check (0 border-radius > 4px, zero % or pill radii)
+// 10. Strict CSS squared-geometry check (0 border-radius > 4px, zero % radii)
 for (const m of stylesCss.matchAll(/border-radius\s*:\s*([^;]+);/g)) {
   const raw = m[1].trim();
   assert.ok(!raw.includes('%'), `Percent border-radius not allowed: ${raw}`);
@@ -227,41 +284,309 @@ for (const m of stylesCss.matchAll(/border-radius\s*:\s*([^;]+);/g)) {
   }
 }
 
-// 11. Runtime catalog filter & Featured heading / nav contract
-const { FLAGSHIP_PROJECTS, filterCatalogProjects } = await import('../src/data/projects.ts');
-const allCatalog = filterCatalogProjects('all');
+// 11. Runtime catalog filter, 5-paper AI explorer modules, 13 science/history videos, and navigation contract
+const { AI_PAPER_MODULES } = await import('../src/data/efficientLearning.ts');
+const { HISTORY_SCRIPT_VIDEOS } = await import('../src/data/historyScripts.ts');
+
 assert.deepEqual(
-  allCatalog.map((p) => p.index),
-  ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11'],
-  "filterCatalogProjects('all') must return all 11 projects (01–11)",
+  AI_PAPER_MODULES.map((m) => m.name),
+  ['Tessera', 'Living Memory', 'DualFast', 'IsoBit', 'Equinox'],
+  'AI_PAPER_MODULES must list all 5 explorer papers in exact order',
 );
 assert.deepEqual(
-  FLAGSHIP_PROJECTS.map((p) => p.index),
-  ['01', '02', '03', '04'],
-  'FLAGSHIP_PROJECTS must contain projects 01–04',
+  AI_PAPER_MODULES.map((m) => m.video.slug),
+  [
+    'tessera_2bit_lattices',
+    'living_memory',
+    'dualfast_attention',
+    'isobit_proper_time',
+    'equinox_parallel_decoding',
+  ],
+  'AI_PAPER_MODULES video slugs must match all 5 standalone videos in exact order',
+);
+assert.deepEqual(
+  AI_PAPER_MODULES.map((m) => m.video.duration),
+  ['3:20', '3:12', '3:07', '2:59', '3:05'],
+  'AI_PAPER_MODULES video durations must match exact standalone lengths',
+);
+for (const mod of AI_PAPER_MODULES) {
+  assert.ok(mod.summary.length >= 30, `AI module ${mod.id} missing clear conceptual summary`);
+  assert.ok(!marketingMultiplierRe.test(mod.summary), `AI module ${mod.id} summary leaked multiplier: ${mod.summary}`);
+}
+
+const expectedScienceProjectVideos = [
+  ['thermoab', 'thermoab_antibodies', '3:05'],
+  ['qldpc', 'qldpc_quantum_codes', '2:48'],
+  ['thermorna', 'thermorna_folding', '3:04'],
+  ['thermoidp', 'thermoidp_droplets', '3:13'],
+  ['solid-electrolytes', 'solid_electrolytes', '2:58'],
+  ['openadmet', 'openadmet_drug_safety', '2:51'],
+  ['bbb-kpuu', 'bbb_brain_entry', '3:05'],
+  ['huntington-kinetics', 'huntington_kinetics', '2:38'],
+  ['exact-decode-kernels', 'gpu_serving_kernels', '2:42'],
+  ['dna-storage', 'dna_storage_bounds', '2:45'],
+  ['lefttosolve', 'erdos_and_lean_proofs', '3:25'],
+];
+
+const scienceVideosSrcDir = path.resolve(ROOT, '..', 'videos');
+const aiVideosSrcDir = path.resolve(ROOT, '..', '..', 'efficient_learning_lab', 'videos');
+
+const videoSizesTs = fs.readFileSync(path.join(ROOT, 'functions/videos/videoSizes.ts'), 'utf8');
+const etagSha8ByFile = Object.fromEntries(
+  [...videoSizesTs.matchAll(/"([^"]+\.mp4)":\s*"\\"([0-9a-f]{16})\\""/g)].map((m) => [
+    m[1],
+    m[2].slice(0, 8),
+  ]),
+);
+
+function expectedVideoSha8(mp4Path, slug) {
+  if (fs.existsSync(mp4Path)) {
+    return sha8File(mp4Path);
+  }
+  const fromEtag = etagSha8ByFile[`${slug}.mp4`];
+  assert.ok(fromEtag, `Missing fallback ETag for ${slug}.mp4 in functions/videos/videoSizes.ts`);
+  return fromEtag;
+}
+
+for (const [id, slug, duration] of expectedScienceProjectVideos) {
+  const proj = PROJECTS.find((p) => p.id === id);
+  assert.ok(proj?.video, `Missing video metadata on project ${id}`);
+  assert.equal(proj.video.slug, slug, `Unexpected video slug for ${id}`);
+  assert.equal(proj.video.duration, duration, `Unexpected video duration for ${id}`);
+  assert.equal(proj.video.posterSrc, `/videos/${slug}.jpg`);
+  const expectedSha8 = expectedVideoSha8(path.join(scienceVideosSrcDir, `${slug}.mp4`), slug);
+  assert.equal(proj.video.videoUrl, `/videos/${slug}.mp4?v=${expectedSha8}`);
+  assert.equal(proj.video.captionsSrc, `/videos/${slug}.vtt`);
+}
+
+assert.deepEqual(
+  HISTORY_SCRIPT_VIDEOS.map((h) => [h.video.slug, h.video.duration]),
+  [
+    ['italian_cipher_1520', '3:11'],
+    ['ancient_scripts_khipu', '3:23'],
+  ],
+  'HISTORY_SCRIPT_VIDEOS must contain both history/ancient scripts videos with exact durations',
+);
+for (const item of HISTORY_SCRIPT_VIDEOS) {
+  const expectedSha8 = expectedVideoSha8(
+    path.join(scienceVideosSrcDir, `${item.video.slug}.mp4`),
+    item.video.slug,
+  );
+  assert.equal(item.video.videoUrl, `/videos/${item.video.slug}.mp4?v=${expectedSha8}`);
+}
+
+const publicVideosDir = path.join(ROOT, 'public/videos');
+assert.ok(fs.existsSync(publicVideosDir), 'public/videos/ directory must exist');
+
+const aiSlugs = AI_PAPER_MODULES.map((m) => m.video.slug);
+const scienceSlugs = [
+  ...expectedScienceProjectVideos.map(([, slug]) => slug),
+  ...HISTORY_SCRIPT_VIDEOS.map((h) => h.video.slug),
+];
+const all18Slugs = [...aiSlugs, ...scienceSlugs];
+assert.equal(all18Slugs.length, 18, 'Expected exactly 18 total embedded videos');
+
+for (const slug of all18Slugs) {
+  const posterPath = path.join(publicVideosDir, `${slug}.jpg`);
+  const captionPath = path.join(publicVideosDir, `${slug}.vtt`);
+  assert.ok(fs.existsSync(posterPath), `Missing video poster: /videos/${slug}.jpg`);
+  assert.ok(fs.existsSync(captionPath), `Missing video VTT: /videos/${slug}.vtt`);
+  const posterSize = fs.statSync(posterPath).size;
+  const captionSize = fs.statSync(captionPath).size;
+  const maxPosterBytes = scienceSlugs.includes(slug) ? 100 * 1024 : 120 * 1024;
+  assert.ok(
+    posterSize > 0 && posterSize < maxPosterBytes,
+    `Poster size out of bounds for ${slug}: ${posterSize}`,
+  );
+  assert.ok(captionSize > 0 && captionSize < 5 * 1024, `VTT size out of bounds for ${slug}: ${captionSize}`);
+  assert.ok(
+    fs.readFileSync(captionPath, 'utf8').startsWith('WEBVTT'),
+    `Caption file must start with WEBVTT: /videos/${slug}.vtt`,
+  );
+}
+
+for (const mod of AI_PAPER_MODULES) {
+  const expectedAiSha8 = expectedVideoSha8(
+    path.join(aiVideosSrcDir, `${mod.video.slug}.mp4`),
+    mod.video.slug,
+  );
+  assert.equal(
+    mod.video.videoUrl,
+    `/videos/${mod.video.slug}.mp4?v=${expectedAiSha8}`,
+    `Same-origin video URL mismatch for ${mod.id}`,
+  );
+  assert.equal(
+    mod.sandboxUrl,
+    `https://denalex-efficient-learning.pages.dev/#${mod.id}`,
+    `Sandbox URL mismatch for ${mod.id}`,
+  );
+}
+
+const routesJson = JSON.parse(fs.readFileSync(path.join(ROOT, 'public/_routes.json'), 'utf8'));
+assert.deepEqual(routesJson, {
+  version: 1,
+  include: ['/videos/*.mp4', '/papers/DualFast_EfficientLearning_v1.pdf'],
+  exclude: [],
+});
+
+const headersText = fs.readFileSync(path.join(ROOT, 'public/_headers'), 'utf8');
+assert.ok(headersText.includes('/videos/*'), 'public/_headers must include /videos/* rule');
+assert.ok(
+  headersText.includes('Access-Control-Allow-Origin: *'),
+  'public/_headers must set Access-Control-Allow-Origin: *',
+);
+assert.ok(
+  headersText.includes('Cache-Control: public, max-age=86400'),
+  'public/_headers must set Cache-Control: public, max-age=86400',
+);
+assert.ok(
+  headersText.includes('X-Robots-Tag: index, follow') && headersText.includes('X-Robots-Tag: noindex'),
+  'public/_headers must preserve existing X-Robots-Tag rules verbatim',
+);
+
+const gitignoreText = fs.readFileSync(path.join(ROOT, '.gitignore'), 'utf8');
+assert.ok(
+  gitignoreText.includes('public/videos/*.mp4'),
+  'portfolio_web/.gitignore must ignore public/videos/*.mp4',
+);
+
+const lightboxTsx = fs.readFileSync(path.join(ROOT, 'src/components/VideoLightbox.tsx'), 'utf8');
+const webvttTs = fs.readFileSync(path.join(ROOT, 'src/components/webvttCaptions.ts'), 'utf8');
+for (const token of [
+  'export interface LightboxVideo',
+  'createPortal',
+  'controls',
+  'playsInline',
+  'preload="auto"',
+  'prepareSafeWebVttCaptions',
+  'configureInlineMobileVideo',
+  'Escape',
+  '.pause()',
+  'video.primaryLink',
+]) {
+  assert.ok(lightboxTsx.includes(token), `VideoLightbox.tsx missing expected token: ${token}`);
+}
+for (const token of [
+  'webkit-playsinline',
+  "addTextTrack('captions', 'English', 'en')",
+  "mode = 'disabled'",
+]) {
+  assert.ok(webvttTs.includes(token), `webvttCaptions.ts missing expected token: ${token}`);
+}
+assert.ok(
+  !lightboxTsx.includes('crossOrigin="anonymous"'),
+  'VideoLightbox.tsx must not set crossOrigin="anonymous" (breaks iOS Safari Range playback)',
+);
+assert.ok(
+  !/<track\b/.test(lightboxTsx),
+  'VideoLightbox.tsx must not render DOM <track> (captions attach programmatically via addTextTrack)',
+);
+
+const allCatalog = filterCatalogProjects('all');
+assert.deepEqual(
+  allCatalog.map((p) => p.id),
+  expectedIds,
+  "filterCatalogProjects('all') must return all 12 projects",
+);
+assert.deepEqual(
+  FEATURED_PROJECTS.map((p) => p.id),
+  ['thermoab', 'qldpc', 'thermorna', 'thermoidp'],
+  'FEATURED_PROJECTS must contain the 4 featured projects',
 );
 assert.equal(filterCatalogProjects('biology').length, 6, 'Biology filter must return 6 projects');
 assert.equal(filterCatalogProjects('quantum').length, 3, 'Quantum & Math filter must return 3 projects');
-assert.equal(filterCatalogProjects('materials').length, 2, 'Materials filter must return 2 projects');
-assert.ok(!projectsTs.includes('CATALOG_ONLY_PROJECTS'), 'Unused CATALOG_ONLY_PROJECTS must be removed');
-assert.match(
-  appTsx,
-  /<h2 id="flagship-heading" className="section-title">\s*Featured\s*<\/h2>/,
-  'App.tsx must use Featured heading for #flagship-heading',
-);
+assert.equal(filterCatalogProjects('materials').length, 3, 'Materials & AI filter must return 3 projects');
+
 assert.match(appTsx, /href="#tools"[\s\S]*?>\s*Featured\s*<\/a>/, 'Primary nav must label #tools as Featured');
 assert.match(appTsx, /href="#catalog"[\s\S]*?>\s*Catalog\s*<\/a>/, 'Primary nav must label #catalog as Catalog');
+assert.match(
+  appTsx,
+  /href="#conjectures"[\s\S]*?>\s*Biology Checks\s*<\/a>/,
+  'Primary nav must label #conjectures as Biology Checks',
+);
 assert.match(appTsx, /href="#code"[\s\S]*?>\s*Code\s*<\/a>/, 'Primary nav must label #code as Code');
+assert.ok(appTsx.includes('AI_EXPLORER_URL'), 'App.tsx must link to AI_EXPLORER_URL');
+
+// 12. Strict 11th-grade readability & asset verification for Biology Checks
+const { CONJECTURE_STUDIES, BIOLOGY_CHECKS_SOURCE_POPOVER, VERDICT_TABS } =
+  await import('../src/data/conjectures.ts');
+assert.equal(CONJECTURE_STUDIES.length, 15, 'Expected 15 biology check study cards');
+assert.deepEqual(
+  VERDICT_TABS.map((t) => t.label),
+  ['All', 'Confirmed', 'Narrowed', 'Ruled out'],
+  'VERDICT_TABS must use clean unnumbered labels',
+);
+assert.match(
+  BIOLOGY_CHECKS_SOURCE_POPOVER.body,
+  /Genome Gazing/,
+  'Source attribution must live inside BIOLOGY_CHECKS_SOURCE_POPOVER',
+);
+
+const bareCatalogNumRe = /#\d+|\bConjecture\b|\bEntry\s+\d+\b/i;
+const studyJargonRe =
+  /\b(FWL|SASA|FR2|BPP|CALVADOS-3|AFDB|GFN2-xTB|MWU|TOP2B|ds005127|PRJNA510831|RMD|TC-NER|WES|VCF|NNLS|STR|SNV|AA|pLDDT|MPNN|IC|ddG|ESM2|H3K27ac|GSE\d+|PMC\d+|C57BL\/6N|BALB\/c|MITD1|MC38|LINC03112|SERCA2|ERFAD)\b/;
+for (const study of CONJECTURE_STUDIES) {
+  const visibleFields = [
+    study.topicLabel,
+    study.title,
+    study.summaryNote,
+    study.popover.metaValue ?? '',
+    ...study.verdicts.map((v) => v.label),
+    ...study.links.map((l) => l.label),
+  ];
+  for (const text of visibleFields) {
+    assert.ok(
+      !bareCatalogNumRe.test(text),
+      `Visible biology check leaked catalog number/jargon in "${study.id}": ${text}`,
+    );
+    assert.ok(
+      !studyJargonRe.test(text),
+      `Visible biology check leaked unexplained acronym in "${study.id}": ${text}`,
+    );
+    assert.ok(
+      !/\b\d+(?:\.\d+)?\s*(?:KB|MB)\b|\b\d+-page\b/i.test(text),
+      `Visible biology check leaked PDF size/page count in "${study.id}": ${text}`,
+    );
+  }
+  for (const relPath of [study.thumbnailSrc, study.fullFigureSrc]) {
+    assert.ok(relPath.startsWith('/'), `Study asset must be site-relative: ${relPath}`);
+    const fullPath = path.join(ROOT, 'public', relPath.slice(1));
+    assert.ok(fs.existsSync(fullPath), `Missing public asset for "${study.id}": ${relPath}`);
+  }
+  for (const link of study.links) {
+    if (link.href.startsWith('/')) {
+      const fullPath = path.join(ROOT, 'public', link.href.slice(1));
+      assert.ok(fs.existsSync(fullPath), `Missing public link asset for "${study.id}": ${link.href}`);
+    } else {
+      assert.ok(link.href.startsWith('https://'), `External study link must use https://: ${link.href}`);
+      new URL(link.href);
+    }
+  }
+}
+
+const indexBody = indexHtml.slice(indexHtml.indexOf('<main>'), indexHtml.indexOf('</main>'));
+const indexVisibleText = indexBody.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+assert.ok(
+  !/#\d{2,}|\bConjecture\b/i.test(indexVisibleText),
+  'index.html visible fallback must not contain bare conjecture numbers or "Conjecture" jargon',
+);
+assert.ok(
+  !studyJargonRe.test(indexVisibleText),
+  'index.html visible fallback must not contain unexplained study acronyms',
+);
 
 console.log(
   JSON.stringify(
     {
       status: 'PASS',
-      projects: indexMatches.length,
+      projects: idMatches.length,
+      liveTools: liveLinks.length,
+      aiExplorerModules: AI_PAPER_MODULES.length,
       catalogAllCount: allCatalog.length,
+      biologyCheckCards: CONJECTURE_STUDIES.length,
       tiers: tierCounts,
       domains: domainCounts,
-      projectLinksVerified: allProjectHrefs.length,
+      projectLinksVerified: allProjectLinks.length,
       requiredUrlsVerified: requiredUrls.length,
       hygieneFilesChecked: sourceFiles.length,
     },

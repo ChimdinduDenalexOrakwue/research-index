@@ -1,8 +1,10 @@
+import type { LightboxVideo } from '../components/VideoLightbox.tsx';
+
 export type DomainId = 'all' | 'biology' | 'quantum' | 'materials';
 
 export type ProjectDomain = Exclude<DomainId, 'all'>;
 
-export type MarkId = 'thermoab' | 'qldpc' | 'thermorna' | 'thermoidp' | 'solidstate';
+export type MarkId = 'thermoab' | 'qldpc' | 'thermorna' | 'thermoidp' | 'solidstate' | 'dualfast';
 
 export type LinkKind = 'live' | 'paper' | 'pypi' | 'github' | 'release';
 
@@ -19,43 +21,45 @@ export interface PopoverSpec {
   metaValue?: string;
 }
 
+export interface ProjectVideo {
+  slug: string;
+  title: string;
+  duration: string;
+  posterSrc: string;
+  videoUrl: string;
+  captionsSrc: string;
+  posterAlt: string;
+}
+
 export interface ProjectItem {
-  index: string;
   id: string;
   title: string;
-  titleSubscript?: { prefix: string; sub: string; suffix: string };
+  shortLabel?: string;
   host?: string;
-  tier: 'flagship' | 'catalog';
+  tier: 'featured' | 'catalog';
   mark?: MarkId;
   domain: ProjectDomain;
   domainLabel: string;
   licenseLabel: string;
   statusBadge?: 'Partial';
   summary: string;
-  metricPrimary: string;
-  metricDetail?: string;
+  focusLabel: string;
+  video?: ProjectVideo;
   popover: PopoverSpec;
   links: readonly ProjectLink[];
-}
-
-export interface HeroStat {
-  value: string;
-  label: string;
-  mobileLabel?: string;
-  accent?: 'pine';
-  popover?: PopoverSpec;
 }
 
 export interface DomainTabSpec {
   id: DomainId;
   label: string;
-  count: number;
 }
 
 export const AUTHOR_NAME = 'Denalex Orakwue';
 export const AUTHOR_LEGAL_NAME = 'Chimdindu Denalex Orakwue';
+export const AI_EXPLORER_URL = 'https://denalex-efficient-learning.pages.dev';
 
 export const EXTERNAL_PROFILES = {
+  aiExplorer: AI_EXPLORER_URL,
   orcid: 'https://orcid.org/0009-0003-9851-042X',
   github: 'https://github.com/ChimdinduDenalexOrakwue',
   pypi: 'https://pypi.org/user/DenalexOrakwue/',
@@ -64,54 +68,33 @@ export const EXTERNAL_PROFILES = {
   x: 'https://x.com/denalexorakwue',
 } as const;
 
-export const HERO_STATS: readonly HeroStat[] = [
-  {
-    value: '10',
-    label: 'Live Tools',
-  },
-  {
-    value: '8',
-    label: 'Preprints',
-  },
-  {
-    value: '7',
-    label: 'Packages',
-    mobileLabel: 'Packages',
-  },
-  {
-    value: 'Open',
-    label: 'Code & Proofs',
-    mobileLabel: 'Code & Proofs',
-    accent: 'pine',
-    popover: {
-      header: 'PER-PROJECT ARTIFACTS & LICENSES',
-      body: 'Each project lists its own test scope: runnable scripts, release checkpoints or dual certificates, two-solver checks, or Lean 4 proofs. Modeled computer estimates are separated from wet-lab results, and BBB K_p,uu is marked in progress.',
-      metaLabel: 'Licenses',
-      metaValue: 'MIT (core repos) · Apache-2.0 (LeftToSolve) · CC-BY 4.0 (Zenodo)',
-    },
-  },
-];
-
 export const PROJECTS: readonly ProjectItem[] = [
   {
-    index: '01',
     id: 'thermoab',
     title: 'ThermoAb',
     host: 'thermoab.dev',
-    tier: 'flagship',
+    tier: 'featured',
     mark: 'thermoab',
     domain: 'biology',
     domainLabel: 'Biology',
     licenseLabel: 'MIT · CC-BY 4.0',
     summary:
-      '3D charge physics + sequence scores for antibody self-association.',
-    metricPrimary: '+0.5518 ρ',
-    metricDetail: 'beats 13 baselines',
+      'Models why antibody medicines stay dissolved or clump using 3D water physics and per-antibody uncertainty blending.',
+    focusLabel: '3D water physics & uncertainty fusion',
+    video: {
+      slug: 'thermoab_antibodies',
+      title: 'Why Antibodies Clump — and How Physics Keeps Them Separate',
+      duration: '3:05',
+      posterSrc: '/videos/thermoab_antibodies.jpg',
+      videoUrl: '/videos/thermoab_antibodies.mp4?v=db52f6d8',
+      captionsSrc: '/videos/thermoab_antibodies.vtt',
+      posterAlt: 'Y-shaped antibody structure in water with binding tips and flexible hinge',
+    },
     popover: {
-      header: 'THERMOAB · ANTIBODY LAB ASSAYS',
-      body: 'Proposed mechanism tested on GDPa1 clinical-antibody lab developability assay scores (not clinical trial outcomes). On AC-SINS gold-nanoparticle plasmon spectral shift Δλ_max (colloidal self-interaction, n = 242), composite ThermoAb-ZS (3D) reaches Spearman ρ = +0.5518 (95% CI [+0.458, +0.636]), beating all 13 reporting official baselines (of 17 total; AbLang2 +0.5344; raw 3D axial dipole alone +0.5095). Nested-CV Fv-only blending hits 5-assay mean ρ = 0.4561 (Full-IgG 0.4938); strict <90% Needleman–Wunsch transfer holds on GDPa1-disjoint (n = 105) and Jain 2024 (n = 37).',
-      metaLabel: 'Concept DOI · License',
-      metaValue: '10.5281/zenodo.24727880 (CC-BY 4.0) · MIT',
+      header: 'THERMOAB · ANTIBODY STABILITY & CLUMPING',
+      body: 'Antibody medicines fail when molecules stick to each other or unfold during storage. ThermoAb pairs three-dimensional surface charge and water-repelling patch physics with per-antibody uncertainty-weighted blending of physics and machine learning to improve accuracy on unfamiliar sequences while letting you inspect how sequence edits shift stability.',
+      metaLabel: 'Paper · License',
+      metaValue: 'DOI 10.5281/zenodo.24727880 · MIT',
     },
     links: [
       { label: 'Open ↗', href: 'https://thermoab.dev', kind: 'live' },
@@ -121,24 +104,31 @@ export const PROJECTS: readonly ProjectItem[] = [
     ],
   },
   {
-    index: '02',
     id: 'qldpc',
-    title: 'Quantum LDPC Codes',
+    title: 'Quantum Error Codes',
     host: 'qldpc-codes.pages.dev',
-    tier: 'flagship',
+    tier: 'featured',
     mark: 'qldpc',
     domain: 'quantum',
     domainLabel: 'Quantum & Math',
     licenseLabel: 'MIT · CC-BY 4.0',
     summary:
-      '20 compact quantum codes with two-solver exact distances vs. 826 baselines.',
-    metricPrimary: '20 exact codes',
-    metricDetail: '4/20 vs. papers · 7.4× vs. Gross',
+      'Designs two-layer quantum error codes with cyclic measurement gates and link-aware optical decoding.',
+    focusLabel: 'Two-layer codes, cyclic gates & optical links',
+    video: {
+      slug: 'qldpc_quantum_codes',
+      title: 'Protecting Quantum Bits on Two Flat Circuit Layers',
+      duration: '2:48',
+      posterSrc: '/videos/qldpc_quantum_codes.jpg',
+      videoUrl: '/videos/qldpc_quantum_codes.mp4?v=e0b0e580',
+      captionsSrc: '/videos/qldpc_quantum_codes.vtt',
+      posterAlt: 'Quantum parity-check graph split across two crossing-free flat circuit layers',
+    },
     popover: {
-      header: 'QLDPC · TWO-TIER RECONCILIATION',
-      body: '20 mutually Pareto-optimal CSS qLDPC codes (w ∈ {6, 7, 8}, n ≤ 280) with exact minimum distances proved independently by SciPy HiGHS MILP and C++20 branch-and-bound. Reconciled against 826 public baselines (n ≤ 300, 6 ≤ w ≤ 8, k ≥ 2, d ≥ 2): vs. 20 papers (584 entries from 22,546+ surveyed), 4/20 are strictly undominated; vs. all 826 incl. qecchallenge.com, live 3-colored Tanner-graph isomorphism verifies 4/4 ties (1 non-isomorphic tie w = 7 [[150, 33, 6]] + 3 isomorphic ties). Code-capacity BP-OSD at 5% simulated noise: [[240, 16, 14]] logs 10/10,000 vs. 74/10,000 block failures for IBM Gross (7.4× block / 9.9× per-logical).',
-      metaLabel: 'Concept DOI · License',
-      metaValue: '10.5281/zenodo.24727878 (CC-BY 4.0) · MIT',
+      header: 'QUANTUM ERROR CODES · TWO-LAYER DESIGNS',
+      body: 'Quantum bits lose information easily, so error codes spread data across many physical qubits using parity checks. This tool explores compact codes on two crossing-free flat layers, cyclic Floquet measurement loops generating 112,102 certified non-commuting logical gate pairs across all 10 non-Abelian codes, and link-aware optical decoding that cuts errors 2.19× on average (up to 25.1×).',
+      metaLabel: 'Paper · License',
+      metaValue: 'DOI 10.5281/zenodo.24727878 · MIT',
     },
     links: [
       { label: 'Open ↗', href: 'https://qldpc-codes.pages.dev', kind: 'live' },
@@ -147,24 +137,30 @@ export const PROJECTS: readonly ProjectItem[] = [
     ],
   },
   {
-    index: '03',
     id: 'thermorna',
     title: 'ThermoRNA',
     host: 'thermorna.com',
-    tier: 'flagship',
+    tier: 'featured',
     mark: 'thermorna',
     domain: 'biology',
     domainLabel: 'Biology',
     licenseLabel: 'MIT · CC-BY 4.0',
-    summary:
-      'Thermodynamic mRNA folding redesign preserving exact amino-acid sequence.',
-    metricPrimary: '1.11–1.38× modeled (50°C)',
-    metricDetail: 'r = 0.77 wet-lab',
+    summary: 'Models how linear and ring-shaped RNA strands fold across temperatures.',
+    focusLabel: 'RNA folding & circular rings',
+    video: {
+      slug: 'thermorna_folding',
+      title: 'Why RNA Folds Differently at Fever Temperatures',
+      duration: '3:04',
+      posterSrc: '/videos/thermorna_folding.jpg',
+      videoUrl: '/videos/thermorna_folding.mp4?v=16f643fd',
+      captionsSrc: '/videos/thermorna_folding.vtt',
+      posterAlt: '3D twisted RNA hairpin with paired letters inside and exposed loop in water',
+    },
     popover: {
-      header: 'THERMORNA · RUST THERMODYNAMICS',
-      body: 'Pure-Rust Turner-2004 McCaskill engine (r = 0.9998 vs. ViennaRNA; exact 7-state probabilities sum to 1 within ≤ 1.42×10⁻¹⁴ normalization residual). Wet-lab benchmarks: trained ThermoRNA-Hybrid cuts OpenVaccine-107 cluster-OOD error 44.0% (0.2415 MCRMSE across 238 test RNAs / 89 clusters; capacity-matched ablation isolates 37°C physics), and ThermoRNA-Physics Ridge leads PERSIST-seq amplicon degradation rate zero-shot transfer (r = 0.7739, n = 193). Modeled 50°C codon estimates (in silico; wet-lab validation needed; all 25 ThermoRNA Pareto designs of 51 total meet ≤4-letter repeat limit): 1.11–1.38× across 5 benign proteins (hEPO, eGFP, Firefly Luciferase, hFIX, 4,440-nt Human CFTR; 1.64× eGFP vs. ModernaRef).',
-      metaLabel: 'Concept DOI · Release · License',
-      metaValue: '10.5281/zenodo.24733469 (CC-BY 4.0) · v0.1.0-checkpoints · MIT',
+      header: 'THERMORNA · RNA FOLDING & CIRCULAR RNA',
+      body: 'RNA strands fold into paired stems and open loops that control how long genetic messages last inside a cell. ThermoRNA calculates folding energies across temperature changes for both linear strands and closed circular RNAs using exact partition physics.',
+      metaLabel: 'Paper · License',
+      metaValue: 'DOI 10.5281/zenodo.24733469 · MIT',
     },
     links: [
       { label: 'Open ↗', href: 'https://thermorna.com', kind: 'live' },
@@ -179,24 +175,30 @@ export const PROJECTS: readonly ProjectItem[] = [
     ],
   },
   {
-    index: '04',
     id: 'thermoidp',
     title: 'ThermoIDP',
     host: 'thermoidp.com',
-    tier: 'flagship',
+    tier: 'featured',
     mark: 'thermoidp',
     domain: 'biology',
     domainLabel: 'Biology',
     licenseLabel: 'MIT · CC-BY 4.0',
-    summary:
-      'Mutation scoring and amyloid-risk screening for disordered proteins.',
-    metricPrimary: '0.57 amyloid |ρ|',
-    metricDetail: '#1/97 (3 amyloid) · 6/6 +',
+    summary: 'Models how flexible proteins form liquid cell droplets or rigid tangles.',
+    focusLabel: 'Protein droplets & tangles',
+    video: {
+      slug: 'thermoidp_droplets',
+      title: 'How Shapeless Proteins Form Liquid Droplets — or Rigid Tangles',
+      duration: '3:13',
+      posterSrc: '/videos/thermoidp_droplets.jpg',
+      videoUrl: '/videos/thermoidp_droplets.mp4?v=07d7cee3',
+      captionsSrc: '/videos/thermoidp_droplets.vtt',
+      posterAlt: 'Flexible disordered protein chains pulled together inside a liquid droplet',
+    },
     popover: {
-      header: 'THERMOIDP · PROTEINGYM V1.3',
-      body: 'Evaluated across all 217 ProteinGym v1.3 assays (2.47M variants): ranks #1 of 97 models strictly on the 3 disordered amyloid nucleation benchmarks (mean |ρ| = 0.5706 with CALVADOS-2; 0.5382 additive). Ungated +0.2z fusion boosts ESMC-600M by +0.0107 (5.5σ, 161/217 wins). pLDDT-gated fusion (< 75 AF2 confidence) gives positive point gains on 6/6 models (ESMC-600M +0.00085; exact deterministic grouped CIs via compute_gated_fusion_cis.py on v0.1.0-eval-artifacts: 3/6 CIs strictly positive, 3/6 cross zero incl. #2 VenusREM, ProSST-2048, VespaG).',
-      metaLabel: 'Concept DOI · Release · License',
-      metaValue: '10.5281/zenodo.24708774 (CC-BY 4.0) · v0.1.0-eval-artifacts · MIT',
+      header: 'THERMOIDP · FLEXIBLE PROTEINS & DROPLETS',
+      body: 'Unlike rigid folded proteins, flexible proteins stay loose like strands of yarn in water. Depending on electric charge patterns and sticky patches, those chains either gather into reversible liquid droplets or lock into harmful tangles. ThermoIDP simulates how mutations shift that balance.',
+      metaLabel: 'Paper · License',
+      metaValue: 'DOI 10.5281/zenodo.24708774 · MIT',
     },
     links: [
       { label: 'Open ↗', href: 'https://thermoidp.com', kind: 'live' },
@@ -211,7 +213,6 @@ export const PROJECTS: readonly ProjectItem[] = [
     ],
   },
   {
-    index: '05',
     id: 'solid-electrolytes',
     title: 'Solid-State Battery Electrolytes',
     tier: 'catalog',
@@ -220,13 +221,22 @@ export const PROJECTS: readonly ProjectItem[] = [
     domainLabel: 'Materials',
     licenseLabel: 'MIT · CC-BY 4.0',
     summary:
-      '3D lithium-path screening of 305 non-sulfide solid electrolytes.',
-    metricPrimary: '305 screened · 0.179 eV',
+      'Maps how lithium ions hop through solid crystals and shifts trust toward physics on unseen crystal families.',
+    focusLabel: 'Ion-hopping physics & uncertainty fusion',
+    video: {
+      slug: 'solid_electrolytes',
+      title: 'How Lithium Ions Hop Through Solid Battery Crystals',
+      duration: '2:58',
+      posterSrc: '/videos/solid_electrolytes.jpg',
+      videoUrl: '/videos/solid_electrolytes.mp4?v=9e484a57',
+      captionsSrc: '/videos/solid_electrolytes.vtt',
+      posterAlt: 'Glowing lithium ion approaching an atomic doorway toward an empty crystal seat',
+    },
     popover: {
-      header: 'SOLID-STATE ELECTROLYTES · UNSEEN STRUCTURES',
-      body: 'Pure-Rust 3D disorder-aware BVSE percolation fused with CHGNet & MACE-MP-0. Unseen OBELiX prototypes (n = 285): Physics-Only holds R² = +0.243 and Physics–MLIP Fusion holds R² = +0.221 (p = 0.0002 vs. negative ML/GNN/MLIP baselines; StructureMatcher analogue sensitivity R² = +0.203 / +0.195). Conflict-free E_a OOD (n = 167, 0 SG/ICSD/σ conflicts): Fusion hits 0.179 eV MAE, ρ = +0.728, R² = +0.328 (p ≤ 0.0016, grouped p ≤ 0.0100; standalone Physics-Only p ≤ 0.0084, grouped p ≤ 0.0272). Chemsys-OOD Fusion beats physics alone at two-sided p = 0.030 (grouped p = 0.074). Screens 534 H₂S-free DFT crystals into 305 computationally screened non-sulfide candidates (estimated handling tiers: 124 ambient-air, 95 dry-room, 86 inert).',
-      metaLabel: 'Concept DOI · PyPI · License',
-      metaValue: '10.5281/zenodo.24733471 (CC-BY 4.0) · solid-electrolytes · MIT',
+      header: 'SOLID-STATE BATTERIES · ION FLOW & DOPING',
+      body: 'Solid-state batteries replace liquid electrolytes with solid crystals that let lithium ions hop between empty atomic seats. This atlas compares crystal vibrations, doorway spacing, and element substitutions, pairing physical transport priors with uncertainty-weighted blending that automatically falls back to physics on unfamiliar crystal chemistries.',
+      metaLabel: 'Paper · PyPI',
+      metaValue: 'DOI 10.5281/zenodo.24733471 · solid-electrolytes',
     },
     links: [
       { label: 'Atlas ↗', href: 'https://solid-electrolytes.pages.dev', kind: 'live' },
@@ -236,21 +246,28 @@ export const PROJECTS: readonly ProjectItem[] = [
     ],
   },
   {
-    index: '06',
     id: 'openadmet',
     title: 'OpenADMET',
     tier: 'catalog',
     domain: 'biology',
     domainLabel: 'Biology',
     licenseLabel: 'MIT · CC-BY 4.0',
-    summary:
-      'Drug metabolism and safety prediction across 29 lab endpoints.',
-    metricPrimary: '28/29 wins · 10/10 TDC',
+    summary: 'Explores how small chemical edits change drug safety and liver breakdown.',
+    focusLabel: 'Drug safety & one-atom cliffs',
+    video: {
+      slug: 'openadmet_drug_safety',
+      title: 'Why Changing One Atom Can Flip a Safe Drug Into a Toxin',
+      duration: '2:51',
+      posterSrc: '/videos/openadmet_drug_safety.jpg',
+      videoUrl: '/videos/openadmet_drug_safety.mp4?v=1e992ec9',
+      captionsSrc: '/videos/openadmet_drug_safety.vtt',
+      posterAlt: 'Drug molecule docked beside the active iron center inside a liver enzyme pocket',
+    },
     popover: {
-      header: 'OPENADMET · DRUG SAFETY & METABOLISM',
-      body: '17 suites (29 endpoints, incl. retrospective evaluations on originally blinded OpenADMET test partitions) after excising 143 overlapping TDC training rows (keeping every official test set untouched) incl. 67 Stage-3 rows (59 global InChIKey-14 keys; 0/67 heavy-atom mismatches). Primary transductive SVD vs. strictly fold-local tabular sensitivity (29/29 NPZs on v0.1.0-tdc-5seed; dir-norm median +0.0004 [20/29], raw median −0.0003; fold-local Hill+SVD CYP MAE 0.6655 vs. 0.6661). Unit-weight putative TDI negatives + measured-only ablation (0.3263 → 0.2266). Beats Morgan/CheMeleon/MapLight/MLP on 28/28/27/23 of 29 (13/13 Morgan curated TDC wins, 11/13 sig; Holm-116: 18/12/9/11). Unmodified 5-seed PyTDC (10/22 tasks, 10/10 vs. MapLight): hERG 0.863 ± 0.011 (0.0113) vs. clean_trva 0.871 ± 0.007 (p = 0.1875, observed positive shift).',
-      metaLabel: 'Concept DOI · Release · License',
-      metaValue: '10.5281/zenodo.24733473 (CC-BY 4.0) · v0.1.0-tdc-5seed · MIT',
+      header: 'OPENADMET · DRUG SAFETY & ONE-ATOM CLIFFS',
+      body: 'Changing a single atom or flipping a molecule into its mirror image can abruptly change how the body absorbs, clears, or reacts to a medicine. OpenADMET pairs physical 3D shape, mirror-image handedness scores, and deduplicated splits to map chemical safety cliffs while showing honestly where liver-clearance modeling still faces limits.',
+      metaLabel: 'Paper · PyPI',
+      metaValue: 'DOI 10.5281/zenodo.24733473 · openadmet-physics',
     },
     links: [
       { label: 'Explorer ↗', href: 'https://openadmet-physics.pages.dev', kind: 'live' },
@@ -265,25 +282,33 @@ export const PROJECTS: readonly ProjectItem[] = [
     ],
   },
   {
-    index: '07',
     id: 'bbb-kpuu',
-    title: 'Blood-Brain Barrier (BBB K_p,uu)',
-    titleSubscript: { prefix: 'Blood-Brain Barrier (BBB K', sub: 'p,uu', suffix: ')' },
+    title: 'Blood-Brain Barrier Entry',
     tier: 'catalog',
     domain: 'biology',
     domainLabel: 'Biology',
     licenseLabel: 'MIT',
     statusBadge: 'Partial',
     summary:
-      'Unbound brain-penetration prediction for unseen molecules; limited by active efflux.',
-    metricPrimary: 'R² = 0.504 · 70.3% in 3-fold',
+      'Models how brain vessel walls and pumps filter medicines, shifting trust toward physics on unfamiliar drugs.',
+    focusLabel: 'Membrane physics & uncertainty fusion',
+    video: {
+      slug: 'bbb_brain_entry',
+      title: "How Medicines Cross the Brain's Gatekeepers",
+      duration: '3:05',
+      posterSrc: '/videos/bbb_brain_entry.jpg',
+      videoUrl: '/videos/bbb_brain_entry.mp4?v=ba1d205b',
+      captionsSrc: '/videos/bbb_brain_entry.vtt',
+      posterAlt: 'Blood-brain barrier fatty membrane separating water-loving heads and an oily core',
+    },
     popover: {
-      header: 'BLOOD–BRAIN BARRIER (Kp,uu) · CURRENT LIMITS',
-      body: 'Evaluated on strictly dissimilar molecules (ECFP4 Tanimoto ≤ 0.40 nested CV, wild-type rat unbound brain-to-plasma ratio Kp,uu, N = 663; excludes total-brain logBB datasets). Multi-scale physical descriptors, 8-solvent GFN2-xTB quantum chemistry, and P-gp/BCRP efflux-transporter docking reach R² = 0.504 (RMSE 0.477, 70.3% within 3-fold error) — still below our target accuracy threshold (R² ≥ 0.52, RMSE ≤ 0.42) due to active efflux biology.',
-      metaLabel: 'Repo · License',
-      metaValue: 'alzh-unsolved-solutions/bbb_kpuu_v2 · MIT',
+      header: 'BLOOD-BRAIN BARRIER · FREE DRUG ENTRY',
+      body: 'Many brain medicines fail because tightly packed vessel walls and active efflux pumps push drugs right back into the bloodstream. This interactive model separates passive membrane crossing from active pump removal and uses uncertainty-weighted physics blending to stay reliable on unfamiliar polar molecules while the full write-up is in progress.',
+      metaLabel: 'Status · License',
+      metaValue: 'In progress · MIT',
     },
     links: [
+      { label: 'Explorer ↗', href: 'https://bbb-kpuu.pages.dev', kind: 'live' },
       {
         label: 'GitHub',
         href: 'https://github.com/ChimdinduDenalexOrakwue/alzh-unsolved-solutions/tree/main/bbb_kpuu_v2',
@@ -292,21 +317,28 @@ export const PROJECTS: readonly ProjectItem[] = [
     ],
   },
   {
-    index: '08',
     id: 'huntington-kinetics',
-    title: "Huntington's Somatic DNA Kinetics",
+    title: "Huntington's DNA Kinetics",
     tier: 'catalog',
     domain: 'biology',
     domainLabel: 'Biology',
     licenseLabel: 'MIT · CC-BY 4.0',
-    summary:
-      'Identifiability theory for somatic repeat kinetics; 36 Lean 4 theorems (simulated).',
-    metricPrimary: '36 Lean 4 theorems',
+    summary: 'Formalizes what a single tissue DNA snapshot can and cannot prove about repeat growth.',
+    focusLabel: 'Formal kinetics & identifiability',
+    video: {
+      slug: 'huntington_kinetics',
+      title: 'What a Single DNA Snapshot Can—and Cannot—Prove',
+      duration: '2:38',
+      posterSrc: '/videos/huntington_kinetics.jpg',
+      videoUrl: '/videos/huntington_kinetics.mp4?v=a7e5d804',
+      captionsSrc: '/videos/huntington_kinetics.vtt',
+      posterAlt: 'Three-dimensional DNA double helix highlighting repeating C-A-G segments',
+    },
     popover: {
-      header: "HUNTINGTON'S KINETICS · LEAN 4",
-      body: 'Identifiability and Fisher-information theory for pure birth-with-killing somatic CAG repeat expansion & neuronal loss. All 36 core theorems about the kinetic model are machine-verified in 5,360 lines of Lean 4 (zero unproven steps / zero sorry, standard axioms only), alongside separate simulated 5-allele cohort checks (example alleles & ages, no patient data).',
-      metaLabel: 'Concept DOI · License',
-      metaValue: '10.5281/zenodo.24708715 (CC-BY 4.0) · MIT',
+      header: "HUNTINGTON'S DNA KINETICS · CHECKED PROOFS",
+      body: "In Huntington's disease, a short DNA repeat lengthens over time inside brain cells while affected cells slowly die. Because a single snapshot mixes repeat expansion and cell loss together, distinct timelines can produce the exact same distribution. Machine-checked Lean 4 theorems map what snapshot data can and cannot separate.",
+      metaLabel: 'Paper · License',
+      metaValue: 'DOI 10.5281/zenodo.24708715 · MIT',
     },
     links: [
       { label: 'Simulator ↗', href: 'https://huntington-kinetics.pages.dev', kind: 'live' },
@@ -319,21 +351,28 @@ export const PROJECTS: readonly ProjectItem[] = [
     ],
   },
   {
-    index: '09',
     id: 'exact-decode-kernels',
-    title: 'Memory-Roofline GPU Inference Kernels',
+    title: 'GPU AI Serving Kernels',
     tier: 'catalog',
     domain: 'materials',
     domainLabel: 'Materials',
     licenseLabel: 'MIT',
-    summary:
-      'Fused GPU decode kernels for NVIDIA and Apple silicon.',
-    metricPrimary: '100% STREAM BW · T4 & M4',
+    summary: 'Explores memory-bound GPU arithmetic and exact parallel text tokenization.',
+    focusLabel: 'Memory-bandwidth GPU kernels',
+    video: {
+      slug: 'gpu_serving_kernels',
+      title: 'Why Modern GPUs Spend Most of Their Time Waiting for Memory',
+      duration: '2:42',
+      posterSrc: '/videos/gpu_serving_kernels.jpg',
+      videoUrl: '/videos/gpu_serving_kernels.mp4?v=9d82aa55',
+      captionsSrc: '/videos/gpu_serving_kernels.vtt',
+      posterAlt: 'Parallel GPU token merge peaks glowing above letter tiles and compute cores',
+    },
     popover: {
-      header: 'GPU DECODE KERNELS · TRITON & METAL',
-      body: 'Three fused GPU kernels (RMSNorm+RoPE+INT8 KV scatter, Split-KV INT8 GQA decode, W4A16 SwiGLU GEMV) in Triton/CUDA and native Apple Metal 3.1. Reaches 100.3% of measured STREAM Triad memory bandwidth on NVIDIA Tesla T4 (242.8 GB/s) and 102.4% on Apple M4 Max (394.8 GB/s), matching FP64 reference outputs across all 24 edge-case tensor shapes.',
-      metaLabel: 'Repo · License',
-      metaValue: 'ChimdinduDenalexOrakwue/exact-decode-kernels · MIT',
+      header: 'GPU SERVING KERNELS · MEMORY-SPEED MATH',
+      body: 'During single-stream text generation, modern GPUs spend far more time moving weights and attention history from memory than doing arithmetic. This explorer illustrates roofline bandwidth limits, fused decoding kernels, and exact parallel text splitting on NVIDIA and Apple GPUs.',
+      metaLabel: 'Code · License',
+      metaValue: 'exact-decode-kernels · MIT',
     },
     links: [
       { label: 'Explorer ↗', href: 'https://exact-decode-kernels.pages.dev', kind: 'live' },
@@ -345,21 +384,28 @@ export const PROJECTS: readonly ProjectItem[] = [
     ],
   },
   {
-    index: '10',
     id: 'dna-storage',
-    title: 'DNA Storage & Deletion Bounds',
+    title: 'DNA Storage Bounds',
     tier: 'catalog',
     domain: 'quantum',
     domainLabel: 'Quantum & Math',
     licenseLabel: 'MIT · CC-BY 4.0',
-    summary:
-      'Checked dual bounds and codes for deletion-tolerant DNA storage.',
-    metricPrimary: '134 SDP duals · 10 optima',
+    summary: 'Proves mathematical packing limits for DNA strands that survive deletion typos.',
+    focusLabel: 'Combinatorial packing bounds',
+    video: {
+      slug: 'dna_storage_bounds',
+      title: 'How Much Data Can You Pack Into DNA Without Typos?',
+      duration: '2:45',
+      posterSrc: '/videos/dna_storage_bounds.jpg',
+      videoUrl: '/videos/dna_storage_bounds.mp4?v=d1dcfda6',
+      captionsSrc: '/videos/dna_storage_bounds.vtt',
+      posterAlt: 'Non-overlapping DNA deletion-error safety bubbles of varying sizes',
+    },
     popover: {
-      header: 'DNA STORAGE · VERIFIED DUAL BOUNDS',
-      body: 'Proves D₄(6,2) ≤ 30 via 133/133 replayable n=6 certificates (4 Case-A + all 129 Case-B dual factor matrices) plus 1 canonical 10-block Schrijver θ′ dual certificate for D₄(7,2) ≤ 86 (134 total replayed SDP certificates) with conservative Higham forward-error envelopes, and unrestricted LP bound D₄(9,2) ≤ 775. Default verifier runs all 244 support-cut checks (229 HiGHS MILPs + 15 exact graph checks). Sets constructive records for lengths 8–10 (162, 436, 1,148) plus 10 exact UHS optima, 26 rational Farkas duals, and exact Cycle+Walk LP baselines (2,7,3) = 44.33 & (4,5,3) = 346.',
-      metaLabel: 'Concept DOI · Release · License',
-      metaValue: '10.5281/zenodo.24711884 (CC-BY 4.0) · v0.2.0-comb-certificates · MIT',
+      header: 'DNA DATA STORAGE · PROVED PACKING LIMITS',
+      body: 'DNA can store dense digital archives, but missing-letter deletion errors blur messages unless codewords keep safety buffers apart. This project computes replayable mathematical upper bounds on how many deletion-safe strands fit into a given alphabet and strand length.',
+      metaLabel: 'Paper · License',
+      metaValue: 'DOI 10.5281/zenodo.24711884 · MIT',
     },
     links: [
       { label: 'Explorer ↗', href: 'https://combinatorial-certificates.pages.dev', kind: 'live' },
@@ -377,21 +423,29 @@ export const PROJECTS: readonly ProjectItem[] = [
     ],
   },
   {
-    index: '11',
     id: 'lefttosolve',
-    title: 'LeftToSolve Formal Math Proofs',
+    title: 'LeftToSolve Math Proofs',
     tier: 'catalog',
     domain: 'quantum',
     domainLabel: 'Quantum & Math',
     licenseLabel: 'Apache-2.0',
     summary:
-      '16 machine-checked Lean 4 proofs and counterexamples.',
-    metricPrimary: '16 Lean 4 proofs',
+      'Complete formal proofs checked line by line in Lean 4, paired with one-step hindsight proof-step guidance.',
+    focusLabel: 'Lean 4 proofs & hindsight search',
+    video: {
+      slug: 'erdos_and_lean_proofs',
+      title: 'An Ancient Fraction Puzzle and How Computers Check Proofs',
+      duration: '3:25',
+      posterSrc: '/videos/erdos_and_lean_proofs.jpg',
+      videoUrl: '/videos/erdos_and_lean_proofs.mp4?v=b02a00c8',
+      captionsSrc: '/videos/erdos_and_lean_proofs.vtt',
+      posterAlt: 'Glowing unit fraction bars showing 1/11 plus 1/12 overflowing 1/7 beneath numbered circles',
+    },
     popover: {
-      header: 'LEFTTOSOLVE · FORMAL VERIFICATION',
-      body: '16 complete, machine-checked Lean 4 proofs and counterexamples (924 benchmark points across 16 formalized proofs on the LeftToSolve open-problem benchmark covering number theory, combinatorics, and geometry; 12 merged, 4 open) — verified strictly under standard axioms with no unproven gaps.',
-      metaLabel: 'Repo · License',
-      metaValue: 'ChimdinduDenalexOrakwue/open-math-agents · Apache-2.0',
+      header: 'LEFTTOSOLVE · MACHINE-CHECKED PROOFS',
+      body: 'Formal proofs and counterexamples in number theory, combinatorics, and geometry from open math problem lists. Every logical step is checked automatically by the Lean 4 proof assistant under standard axioms, alongside a one-step hindsight critic that ranks next proof moves more reliably than multi-step guesswork on deeper theorems.',
+      metaLabel: 'Code · License',
+      metaValue: 'open-math-agents · Apache-2.0',
     },
     links: [
       { label: 'Explorer ↗', href: 'https://open-math-agents.pages.dev', kind: 'live' },
@@ -402,27 +456,48 @@ export const PROJECTS: readonly ProjectItem[] = [
       },
     ],
   },
+  {
+    id: 'dualfast',
+    title: 'Efficient Learning',
+    shortLabel: 'AI Explorer',
+    tier: 'catalog',
+    mark: 'dualfast',
+    domain: 'materials',
+    domainLabel: 'AI & Systems',
+    licenseLabel: 'MIT · CC-BY 4.0',
+    summary:
+      'Interactive browser lab for 2-bit lattice AI, interference-free memory, linear backbones, raw bytes, and exact parallel decoding.',
+    focusLabel: 'Compact & continual AI',
+    popover: {
+      header: 'EFFICIENT LEARNING · INTERACTIVE AI LAB',
+      body: 'A unified browser workspace covering 2-bit lattice weights and 3D hardware blueprints (Tessera), gated interference-free memory (Living Memory), pure linear-time backbones with fused depth recurrence (DualFast), adaptive byte pacing with lattice pattern lookup (IsoBit), and exact parallel decoding with basin-safe training (Equinox).',
+      metaLabel: 'Explorer · License',
+      metaValue: 'denalex-efficient-learning.pages.dev · MIT',
+    },
+    links: [
+      { label: 'Explorer ↗', href: AI_EXPLORER_URL, kind: 'live' },
+      { label: '5 PDFs ↑', href: '#efficient-ai', kind: 'paper' },
+      {
+        label: 'Zenodo',
+        href: 'https://zenodo.org/search?q=metadata.creators.person_or_org.identifiers.identifier%3A0009-0003-9851-042X',
+        kind: 'release',
+      },
+      {
+        label: 'GitHub',
+        href: 'https://github.com/ChimdinduDenalexOrakwue',
+        kind: 'github',
+      },
+    ],
+  },
 ];
 
-export const FLAGSHIP_PROJECTS = PROJECTS.filter((p) => p.tier === 'flagship');
+export const FEATURED_PROJECTS = PROJECTS.filter((p) => p.tier === 'featured');
 
 export const DOMAIN_TABS: readonly DomainTabSpec[] = [
-  { id: 'all', label: 'All (11)', count: PROJECTS.length },
-  {
-    id: 'biology',
-    label: 'Biology',
-    count: PROJECTS.filter((p) => p.domain === 'biology').length,
-  },
-  {
-    id: 'quantum',
-    label: 'Quantum & Math',
-    count: PROJECTS.filter((p) => p.domain === 'quantum').length,
-  },
-  {
-    id: 'materials',
-    label: 'Materials',
-    count: PROJECTS.filter((p) => p.domain === 'materials').length,
-  },
+  { id: 'all', label: 'All' },
+  { id: 'biology', label: 'Biology' },
+  { id: 'quantum', label: 'Quantum & Math' },
+  { id: 'materials', label: 'Materials & AI' },
 ];
 
 export function filterCatalogProjects(domain: DomainId): readonly ProjectItem[] {
@@ -430,4 +505,27 @@ export function filterCatalogProjects(domain: DomainId): readonly ProjectItem[] 
     return PROJECTS;
   }
   return PROJECTS.filter((p) => p.domain === domain);
+}
+
+export function projectToLightboxVideo(project: ProjectItem): LightboxVideo | null {
+  if (!project.video) {
+    return null;
+  }
+  const liveLink = project.links.find((l) => l.kind === 'live');
+  return {
+    id: project.id,
+    badgeLabel: project.title,
+    title: project.video.title,
+    duration: project.video.duration,
+    slug: project.video.slug,
+    posterSrc: project.video.posterSrc,
+    videoUrl: project.video.videoUrl,
+    captionsSrc: project.video.captionsSrc,
+    primaryLink: liveLink
+      ? {
+          label: liveLink.label === 'Open ↗' ? `Open ${project.title} ↗` : liveLink.label,
+          href: liveLink.href,
+        }
+      : undefined,
+  };
 }

@@ -1,0 +1,177 @@
+WEBVTT
+
+00:00:02.000 --> 00:00:07.557
+Inside every neural network sit
+millions of tiny dials called weights.
+
+00:00:07.557 --> 00:00:12.609
+Usually, each weight
+takes 16 bits of memory.
+
+00:00:12.609 --> 00:00:16.415
+What if we squeezed every
+dial down to 2 bits — 8×
+
+00:00:16.415 --> 00:00:19.920
+smaller — without losing
+what the network knows?
+
+00:00:20.640 --> 00:00:25.083
+Try rounding one weight at a time,
+and accuracy collapses quickly.
+
+00:00:25.083 --> 00:00:29.820
+2 bits offer only 4 coarse
+steps along a number line.
+
+00:00:29.820 --> 00:00:33.915
+Every subtle value snaps harshly
+onto the nearest rough rung.
+
+00:00:34.595 --> 00:00:37.056
+Now picture pairing 2 weights together
+
+00:00:37.056 --> 00:00:40.882
+as one point on a flat geometric plane.
+
+00:00:40.882 --> 00:00:45.040
+Place allowed points on a
+square grid, and wide empty
+
+00:00:45.040 --> 00:00:48.125
+corners go to waste between
+the touching circles.
+
+00:00:48.805 --> 00:00:51.313
+Slide every alternate
+row by half a step, and
+
+00:00:51.313 --> 00:00:54.415
+the circles lock into a natural honeycomb.
+
+00:00:54.415 --> 00:00:58.037
+Those wasted corners
+shrink away, and every
+
+00:00:58.037 --> 00:01:01.005
+circle now kisses 6
+neighbors instead of 4.
+
+00:01:02.155 --> 00:01:06.246
+Now lift that same packing
+pattern into 3 dimensions.
+
+00:01:06.246 --> 00:01:10.912
+On a plain cubic grid,
+every sphere touches only 6
+
+00:01:10.912 --> 00:01:14.715
+neighbors, leaving wide hollow
+pockets across the corners.
+
+00:01:15.395 --> 00:01:18.921
+Now shift the layers so
+each sphere settles into the
+
+00:01:18.921 --> 00:01:23.328
+pocket below, just like
+stacked oranges at a market.
+
+00:01:23.328 --> 00:01:25.750
+Those hollow pockets vanish!
+
+00:01:25.750 --> 00:01:30.875
+Suddenly 12 spheres kiss the center
+at once — twice as many neighbors.
+
+00:01:31.675 --> 00:01:37.888
+Now imagine leaping from 3
+dimensions all the way to 8.
+
+00:01:37.888 --> 00:01:43.302
+In 8 dimensions, a famous
+crystal lattice called E8 packs
+
+00:01:43.302 --> 00:01:47.785
+240 kissing spheres tightly
+around every single point.
+
+00:01:49.385 --> 00:01:51.625
+Stop rounding weights alone.
+
+00:01:51.625 --> 00:01:56.400
+Bundle 8 weights together into
+one point in 8-dimensional space.
+
+00:01:56.400 --> 00:01:59.435
+At 2 bits each, that gives 16 bits — over
+
+00:01:59.435 --> 00:02:02.335
+65,000 tightly packed
+shapes to choose from.
+
+00:02:03.055 --> 00:02:08.941
+Wait — can a neural network actually
+learn inside a grid like this?
+
+00:02:08.941 --> 00:02:11.648
+Zoom into one glowing cell.
+
+00:02:11.648 --> 00:02:15.256
+A small training nudge
+pushes the weight partway
+
+00:02:15.256 --> 00:02:19.232
+toward the wall, then
+rounding snaps it back.
+
+00:02:19.232 --> 00:02:21.235
+It stays stuck inside its tile.
+
+00:02:21.955 --> 00:02:25.887
+Here is the gentle trick:
+remember the leftover push.
+
+00:02:25.887 --> 00:02:29.345
+Save that small remainder
+from step to step.
+
+00:02:29.345 --> 00:02:34.250
+Slowly, those saved nudges
+build past the glowing border —
+
+00:02:34.250 --> 00:02:38.505
+and the weight glides cleanly
+into the neighboring cell.
+
+00:02:39.855 --> 00:02:44.380
+Zoom back out, and the entire
+geometric grid comes alive.
+
+00:02:44.380 --> 00:02:49.252
+Weights drift smoothly from tile to
+tile directly on the 2-bit grid itself.
+
+00:02:49.252 --> 00:02:55.010
+That needs no bulky backup copy, and
+causes zero shock when training stops.
+
+00:02:55.730 --> 00:02:58.667
+Together, tight 8-dimensional
+packing and saved
+
+00:02:58.667 --> 00:03:01.621
+remainders shrink every
+weight from 16 bits down to 2.
+
+00:03:01.621 --> 00:03:06.150
+That delivers an 8× drop in memory
+while keeping learning smooth.
+
+00:03:06.900 --> 00:03:11.383
+Pure geometry — packing spheres
+tightly across 8 dimensions —
+
+00:03:11.383 --> 00:03:16.695
+turns 4 coarse steps into a
+finely tuned learning landscape.

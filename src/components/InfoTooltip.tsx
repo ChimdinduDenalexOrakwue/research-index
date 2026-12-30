@@ -1,13 +1,14 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import type { PopoverSpec } from '../data/projects.ts';
-import { InfoIcon } from './Marks.tsx';
+import { InfoIcon, QuestionIcon } from './Marks.tsx';
 
 interface InfoTooltipProps {
   spec: PopoverSpec;
   ariaLabel: string;
   align?: 'left' | 'right' | 'center';
   darkSurface?: boolean;
+  icon?: 'info' | 'question';
 }
 
 export function InfoTooltip({
@@ -15,10 +16,12 @@ export function InfoTooltip({
   ariaLabel,
   align = 'left',
   darkSurface = false,
+  icon = 'question',
 }: InfoTooltipProps) {
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const [pinned, setPinned] = useState(false);
+  const pointerDownRef = useRef(false);
   const wrapRef = useRef<HTMLSpanElement | null>(null);
   const popoverRef = useRef<HTMLSpanElement | null>(null);
   const tipId = useId();
@@ -116,7 +119,11 @@ export function InfoTooltip({
       className="info-popover-wrap"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      onFocus={() => setFocused(true)}
+      onFocus={() => {
+        if (!pointerDownRef.current) {
+          setFocused(true);
+        }
+      }}
       onBlur={(e) => {
         const next = e.relatedTarget as Node | null;
         if (!wrapRef.current?.contains(next) && !popoverRef.current?.contains(next)) {
@@ -130,12 +137,25 @@ export function InfoTooltip({
         aria-label={ariaLabel}
         aria-expanded={open}
         aria-describedby={open ? tipId : undefined}
+        onPointerDown={() => {
+          pointerDownRef.current = true;
+          window.setTimeout(() => {
+            pointerDownRef.current = false;
+          }, 0);
+        }}
         onClick={(e) => {
           e.stopPropagation();
-          setPinned((v) => !v);
+          setPinned((prev) => {
+            const next = !prev;
+            if (!next) {
+              setHovered(false);
+              setFocused(false);
+            }
+            return next;
+          });
         }}
       >
-        <InfoIcon />
+        {icon === 'question' ? <QuestionIcon /> : <InfoIcon />}
       </button>
       {open &&
         typeof document !== 'undefined' &&

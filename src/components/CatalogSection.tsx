@@ -1,31 +1,24 @@
 import {
   DOMAIN_TABS,
   filterCatalogProjects,
+  projectToLightboxVideo,
   type DomainId,
-  type ProjectItem,
 } from '../data/projects.ts';
 import { InfoTooltip } from './InfoTooltip.tsx';
 import { ProjectMark } from './Marks.tsx';
+import type { LightboxVideo } from './VideoLightbox.tsx';
 
 interface CatalogSectionProps {
   activeDomain: DomainId;
   onSelectDomain: (domain: DomainId) => void;
+  onPlayVideo: (video: LightboxVideo) => void;
 }
 
-function renderProjectTitle(project: ProjectItem) {
-  if (project.titleSubscript) {
-    return (
-      <>
-        {project.titleSubscript.prefix}
-        <sub className="chem-sub">{project.titleSubscript.sub}</sub>
-        {project.titleSubscript.suffix}
-      </>
-    );
-  }
-  return project.title;
-}
-
-export function CatalogSection({ activeDomain, onSelectDomain }: CatalogSectionProps) {
+export function CatalogSection({
+  activeDomain,
+  onSelectDomain,
+  onPlayVideo,
+}: CatalogSectionProps) {
   const visibleRows = filterCatalogProjects(activeDomain);
 
   return (
@@ -52,7 +45,6 @@ export function CatalogSection({ activeDomain, onSelectDomain }: CatalogSectionP
                   onClick={() => onSelectDomain(tab.id)}
                 >
                   <span>{tab.label}</span>
-                  {tab.id !== 'all' && <span className="filter-count mono">{tab.count}</span>}
                 </button>
               );
             })}
@@ -61,9 +53,9 @@ export function CatalogSection({ activeDomain, onSelectDomain }: CatalogSectionP
 
         <div className="catalog-plate" role="tabpanel" aria-label="Research catalog entries">
           <div className="catalog-col-header mono" aria-hidden="true">
-            <span>#</span>
             <span>PROJECT</span>
-            <span>RESULT</span>
+            <span>VIDEO</span>
+            <span>FOCUS</span>
             <span className="col-right">LINKS</span>
           </div>
 
@@ -75,18 +67,18 @@ export function CatalogSection({ activeDomain, onSelectDomain }: CatalogSectionP
                 data-catalog-id={project.id}
                 data-domain={project.domain}
               >
-                <div className="catalog-num mono">{project.index}</div>
-
                 <div className="catalog-main">
                   <div className="catalog-title-row">
                     <div className="catalog-title-lead">
-                      <span className="catalog-num-mobile mono">{project.index}</span>
                       {project.mark && (
-                        <ProjectMark mark={project.mark} size={20} className="catalog-inline-mark" />
+                        <ProjectMark mark={project.mark} size={18} className="catalog-inline-mark" />
                       )}
-                      <h3 className="catalog-title">{renderProjectTitle(project)}</h3>
+                      <h3 className="catalog-title">{project.title}</h3>
                     </div>
                     <div className="catalog-tag-cluster">
+                      {project.shortLabel && (
+                        <span className="short-label-tag mono">{project.shortLabel}</span>
+                      )}
                       <span className={`domain-tag domain-tag-${project.domain} mono`}>
                         {project.domainLabel}
                       </span>
@@ -98,6 +90,45 @@ export function CatalogSection({ activeDomain, onSelectDomain }: CatalogSectionP
                   <p className="catalog-summary">{project.summary}</p>
                 </div>
 
+                <div className="catalog-video-cell">
+                  {project.video ? (
+                    <button
+                      type="button"
+                      className={`catalog-video-btn catalog-video-${project.domain}`}
+                      onClick={() => {
+                        const lb = projectToLightboxVideo(project);
+                        if (lb) onPlayVideo(lb);
+                      }}
+                      aria-label={`Play ${project.title} video (${project.video.duration}): ${project.video.title}`}
+                      data-video-play={project.id}
+                      data-catalog-video-play={project.id}
+                    >
+                      <span className="catalog-video-thumb">
+                        <img
+                          src={project.video.posterSrc}
+                          alt={project.video.posterAlt}
+                          width={1280}
+                          height={720}
+                          decoding="async"
+                          className="catalog-video-thumb-img"
+                        />
+                        <span className="catalog-video-thumb-play" aria-hidden="true">
+                          <svg width="9" height="9" viewBox="0 0 16 16" fill="none">
+                            <path d="M4.5 2.5L13.5 8L4.5 13.5V2.5Z" fill="currentColor" />
+                          </svg>
+                        </span>
+                      </span>
+                      <span className="catalog-video-dur mono" aria-hidden="true">
+                        {project.video.duration}
+                      </span>
+                    </button>
+                  ) : (
+                    <a href="#efficient-ai" className="catalog-video-jump mono">
+                      Videos ↑
+                    </a>
+                  )}
+                </div>
+
                 <div className="catalog-metric-cell">
                   <span
                     className={`catalog-metric mono ${
@@ -106,9 +137,10 @@ export function CatalogSection({ activeDomain, onSelectDomain }: CatalogSectionP
                         : `metric-accent-${project.domain}`
                     }`}
                   >
-                    {project.metricPrimary}
+                    {project.focusLabel}
                   </span>
                   <InfoTooltip
+                    icon="question"
                     spec={project.popover}
                     ariaLabel={`Technical details for ${project.title}`}
                     align="right"
@@ -116,21 +148,24 @@ export function CatalogSection({ activeDomain, onSelectDomain }: CatalogSectionP
                 </div>
 
                 <div className="catalog-links">
-                  {project.links.map((link) => (
-                    <a
-                      key={link.label}
-                      href={link.href}
-                      target="_blank"
-                      rel="noreferrer"
-                      className={
-                        link.kind === 'live'
-                          ? `catalog-live-link catalog-live-${project.domain}`
-                          : 'quiet-link'
-                      }
-                    >
-                      {link.label}
-                    </a>
-                  ))}
+                  {project.links.map((link) => {
+                    const isAnchor = link.href.startsWith('#');
+                    return (
+                      <a
+                        key={link.label}
+                        href={link.href}
+                        target={isAnchor ? undefined : '_blank'}
+                        rel={isAnchor ? undefined : 'noreferrer'}
+                        className={
+                          link.kind === 'live'
+                            ? `catalog-live-link catalog-live-${project.domain}`
+                            : 'quiet-link'
+                        }
+                      >
+                        {link.label}
+                      </a>
+                    );
+                  })}
                 </div>
               </article>
             ))}

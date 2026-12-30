@@ -1,0 +1,158 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.358
+Ever wonder why an AI writes one word
+at a time, like falling dominoes?
+
+00:00:06.358 --> 00:00:13.530
+Even on a modern processor built to
+run thousands of math lanes together?
+
+00:00:14.250 --> 00:00:17.224
+For every single word, the chip hauls the
+
+00:00:17.224 --> 00:00:20.226
+model's entire wall of
+weights across its wires.
+
+00:00:20.226 --> 00:00:23.420
+Those math lanes finish in a flash, then
+
+00:00:23.420 --> 00:00:27.420
+sit empty waiting for the next trip.
+
+00:00:28.100 --> 00:00:34.586
+Here is a clever twist: pair that
+giant model with a tiny, nimble scout.
+
+00:00:34.586 --> 00:00:39.153
+The scout sprints ahead, sketching 4 to
+
+00:00:39.153 --> 00:00:42.130
+8 likely next words in a split second.
+
+00:00:42.830 --> 00:00:45.965
+Now the big model checks
+all of those draft
+
+00:00:45.965 --> 00:00:49.067
+words together in one single memory trip.
+
+00:00:49.067 --> 00:00:52.549
+Every candidate runs in parallel, across
+
+00:00:52.549 --> 00:00:55.915
+those otherwise empty compute lanes.
+
+00:00:56.635 --> 00:01:02.022
+Every matching draft locks
+right in, glowing teal.
+
+00:01:02.022 --> 00:01:06.495
+The moment the big model
+spots a mismatch, it discards
+
+00:01:06.495 --> 00:01:11.195
+the trailing guesses and
+snaps in its own exact word.
+
+00:01:12.445 --> 00:01:16.545
+When a model always picks its top
+word, checking is straightforward.
+
+00:01:16.545 --> 00:01:20.089
+What about creative
+writing, where it rolls
+
+00:01:20.089 --> 00:01:22.625
+weighted dice among
+several plausible options?
+
+00:01:23.345 --> 00:01:28.453
+We can keep creative writing
+completely exact too.
+
+00:01:28.453 --> 00:01:32.310
+Line up the scout's odds
+and the big model's true
+
+00:01:32.310 --> 00:01:36.555
+odds along the exact same
+random ruler from 0 to 1.
+
+00:01:37.275 --> 00:01:43.340
+Whenever the scout did not
+over-guess a word, keep its choice.
+
+00:01:43.340 --> 00:01:48.087
+Whenever the scout guessed
+too high, reject just the
+
+00:01:48.087 --> 00:01:52.105
+extra overhang and redraw
+from the leftover gap.
+
+00:01:53.655 --> 00:01:57.105
+Yet one sneaky trap hides
+inside computer math,
+
+00:01:57.105 --> 00:02:00.705
+especially between two almost-tied scores.
+
+00:02:00.705 --> 00:02:05.153
+Checking a batch in a
+slightly different order can
+
+00:02:05.153 --> 00:02:09.510
+nudge the final rounded
+digit and flip the winner.
+
+00:02:10.230 --> 00:02:13.190
+Flip one single word,
+and the entire sentence
+
+00:02:13.190 --> 00:02:16.001
+wanders down a completely different road.
+
+00:02:16.001 --> 00:02:20.733
+Locking the check math to
+one fixed order every time
+
+00:02:20.733 --> 00:02:24.715
+keeps every decision
+identical to the last bit.
+
+00:02:25.895 --> 00:02:29.556
+Zoom back out, and those quiet
+compute lanes roar to life.
+
+00:02:29.556 --> 00:02:33.217
+Whole bursts of words
+land on every memory trip,
+
+00:02:33.217 --> 00:02:36.825
+producing the exact same
+answer with zero shortcuts.
+
+00:02:37.545 --> 00:02:40.186
+Physics draws one clear
+boundary for speed.
+
+00:02:40.186 --> 00:02:45.678
+When a single user leaves lanes
+open, parallel drafting shines;
+
+00:02:45.678 --> 00:02:49.685
+when many users pack every lane
+full, no spare room remains.
+
+00:02:50.405 --> 00:02:53.167
+Speed never has to change the answer.
+
+00:02:53.167 --> 00:02:57.726
+Draft boldly with a nimble
+scout, verify in one
+
+00:02:57.726 --> 00:03:02.375
+parallel wave, and keep
+every single word exact.

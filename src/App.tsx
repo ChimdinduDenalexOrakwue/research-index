@@ -1,25 +1,49 @@
-import { useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { CatalogSection } from './components/CatalogSection.tsx';
-import { FlagshipCard } from './components/FlagshipCard.tsx';
+import { ConjecturesSection } from './components/ConjecturesSection.tsx';
+import { EfficientLearningSection } from './components/EfficientLearningSection.tsx';
+import { FeaturedCard } from './components/FeaturedCard.tsx';
 import { Footer } from './components/Footer.tsx';
-import { InfoTooltip } from './components/InfoTooltip.tsx';
+import { HistoryScriptsSection } from './components/HistoryScriptsSection.tsx';
 import { GitHubIcon, OrcidIcon } from './components/Marks.tsx';
 import { PackagesBar } from './components/PackagesBar.tsx';
+import { ProjectSwitcher } from './components/ProjectSwitcher.tsx';
 import { TechnicalNotesDrawer } from './components/TechnicalNotesDrawer.tsx';
+import { VideoLightbox, type LightboxVideo } from './components/VideoLightbox.tsx';
 import {
+  AI_EXPLORER_URL,
   AUTHOR_LEGAL_NAME,
   AUTHOR_NAME,
   EXTERNAL_PROFILES,
-  FLAGSHIP_PROJECTS,
-  HERO_STATS,
+  FEATURED_PROJECTS,
   type DomainId,
 } from './data/projects.ts';
 
-type ActiveNav = 'tools' | 'catalog' | 'code';
+type ActiveNav = 'tools' | 'efficient-ai' | 'catalog' | 'conjectures' | 'code';
 
 export function App() {
   const [activeNav, setActiveNav] = useState<ActiveNav>('tools');
   const [activeDomain, setActiveDomain] = useState<DomainId>('all');
+  const [activeVideo, setActiveVideo] = useState<LightboxVideo | null>(null);
+  const lightboxVideoRef = useRef<HTMLVideoElement | null>(null);
+
+  const handleOpenVideo = useCallback((video: LightboxVideo) => {
+    flushSync(() => {
+      setActiveVideo(video);
+    });
+    const el = lightboxVideoRef.current;
+    if (el) {
+      el.playsInline = true;
+      el.setAttribute('playsinline', '');
+      el.setAttribute('webkit-playsinline', 'true');
+      el.play().catch(() => {});
+    }
+  }, []);
+
+  const handleCloseVideo = useCallback(() => {
+    setActiveVideo(null);
+  }, []);
 
   return (
     <div className="page-shell">
@@ -46,11 +70,25 @@ export function App() {
                 Featured
               </a>
               <a
+                href="#efficient-ai"
+                className={`nav-link${activeNav === 'efficient-ai' ? ' active' : ''}`}
+                onClick={() => setActiveNav('efficient-ai')}
+              >
+                Efficient AI
+              </a>
+              <a
                 href="#catalog"
                 className={`nav-link${activeNav === 'catalog' ? ' active' : ''}`}
                 onClick={() => setActiveNav('catalog')}
               >
                 Catalog
+              </a>
+              <a
+                href="#conjectures"
+                className={`nav-link${activeNav === 'conjectures' ? ' active' : ''}`}
+                onClick={() => setActiveNav('conjectures')}
+              >
+                Biology Checks
               </a>
               <a
                 href="#code"
@@ -64,6 +102,15 @@ export function App() {
             <span className="header-vrule" aria-hidden="true" />
 
             <div className="header-profiles">
+              <ProjectSwitcher currentId="hub" />
+              <a
+                href={AI_EXPLORER_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="header-ext-link header-ai-link"
+              >
+                <span>AI Explorer ↗</span>
+              </a>
               <a
                 href={EXTERNAL_PROFILES.orcid}
                 target="_blank"
@@ -87,6 +134,7 @@ export function App() {
           </div>
 
           <div className="header-mobile-right">
+            <ProjectSwitcher currentId="hub" compact />
             <a
               href={EXTERNAL_PROFILES.orcid}
               target="_blank"
@@ -114,63 +162,50 @@ export function App() {
           <div className="container">
             <div className="hero-copy">
               <h1 className="hero-title">
-                Physics, formal proofs, and live tools
+                Open science, proofs, and live tools
               </h1>
               <p className="hero-subtitle">
-                11 open projects in biology, quantum codes, materials, and math.
+                Interactive physics models, checked math proofs, and open code across biology,
+                materials, quantum error correction, and machine learning.
               </p>
-            </div>
-
-            <div className="stat-strip" aria-label="Research portfolio summary">
-              {HERO_STATS.map((stat) => (
-                <div key={stat.label} className="stat-cell">
-                  <span
-                    className={`stat-value mono${stat.accent === 'pine' ? ' stat-accent-pine' : ''}`}
-                  >
-                    {stat.value}
-                  </span>
-                  <span className="stat-label-row">
-                    <span className="stat-label desktop-only-inline">{stat.label}</span>
-                    <span className="stat-label mobile-only-inline">
-                      {stat.mobileLabel ?? stat.label}
-                    </span>
-                    {stat.popover && (
-                      <InfoTooltip
-                        spec={stat.popover}
-                        ariaLabel="Verification and reproducibility standard"
-                        align="right"
-                      />
-                    )}
-                  </span>
-                </div>
-              ))}
             </div>
           </div>
         </section>
 
-        <section id="tools" className="flagship-section" aria-labelledby="flagship-heading">
+        <section id="tools" className="featured-section" aria-labelledby="featured-heading">
           <div className="container">
             <div className="section-head-row">
               <div className="section-head-copy">
-                <h2 id="flagship-heading" className="section-title">
+                <h2 id="featured-heading" className="section-title">
                   Featured
                 </h2>
               </div>
             </div>
 
-            <div className="flagship-grid">
-              {FLAGSHIP_PROJECTS.map((project) => (
-                <FlagshipCard
+            <div className="featured-grid">
+              {FEATURED_PROJECTS.map((project) => (
+                <FeaturedCard
                   key={project.id}
                   project={project}
                   activeDomain={activeDomain}
+                  onPlayVideo={handleOpenVideo}
                 />
               ))}
             </div>
           </div>
         </section>
 
-        <CatalogSection activeDomain={activeDomain} onSelectDomain={setActiveDomain} />
+        <EfficientLearningSection activeDomain={activeDomain} onPlayVideo={handleOpenVideo} />
+
+        <CatalogSection
+          activeDomain={activeDomain}
+          onSelectDomain={setActiveDomain}
+          onPlayVideo={handleOpenVideo}
+        />
+
+        <HistoryScriptsSection onPlayVideo={handleOpenVideo} />
+
+        <ConjecturesSection />
 
         <TechnicalNotesDrawer />
 
@@ -178,6 +213,12 @@ export function App() {
       </main>
 
       <Footer />
+
+      <VideoLightbox
+        video={activeVideo}
+        onClose={handleCloseVideo}
+        videoRef={lightboxVideoRef}
+      />
     </div>
   );
 }

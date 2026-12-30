@@ -1,0 +1,159 @@
+WEBVTT
+
+00:00:00.650 --> 00:00:04.411
+Every mathematical discovery
+begins as human intuition.
+
+00:00:04.411 --> 00:00:09.827
+Yet how can we know a proof
+has zero hidden cracks?
+
+00:00:09.827 --> 00:00:12.400
+Let's trace a classic Paul Erdős puzzle.
+
+00:00:13.150 --> 00:00:16.919
+Pick whole numbers from 1 up to any limit.
+
+00:00:16.919 --> 00:00:22.145
+Turn each into a glowing fraction bar —
+
+00:00:22.145 --> 00:00:26.560
+1/2, 1/3, 1/4 — shrinking as numbers grow.
+
+00:00:27.210 --> 00:00:32.118
+Collect as many numbers as
+possible with one strict rule.
+
+00:00:32.118 --> 00:00:37.131
+No bar may equal the combined
+length of other chosen bars.
+
+00:00:37.131 --> 00:00:41.230
+1/3 plus 1/6 matches 1/2 — clash!
+
+00:00:42.430 --> 00:00:46.175
+Keep only the top half of
+your numbers, and watch.
+
+00:00:46.175 --> 00:00:50.823
+Even the two smallest bars
+physically overflow the largest bar!
+
+00:00:50.823 --> 00:00:53.980
+So half the numbers come
+clash-free for free.
+
+00:00:55.230 --> 00:00:59.824
+Paul Erdős guessed you can
+never beat 50% in the long run.
+
+00:00:59.824 --> 00:01:06.542
+Mathematicians spent decades pushing
+the proven ceiling below 80%,
+
+00:01:06.542 --> 00:01:10.170
+leaving the gap open today.
+
+00:01:10.970 --> 00:01:13.747
+Now watch a flash of
+prime-number symmetry.
+
+00:01:13.747 --> 00:01:20.150
+Pick a large prime standing alone in
+your range, like 11 inside 1 to 20.
+
+00:01:20.850 --> 00:01:23.712
+No other number there divides by 11.
+
+00:01:23.712 --> 00:01:28.355
+Combine any other fractions,
+and 11 never appears underneath.
+
+00:01:28.355 --> 00:01:31.780
+1/11 can never cancel — completely immune!
+
+00:01:33.080 --> 00:01:35.701
+Even double a large prime stays shielded.
+
+00:01:35.701 --> 00:01:40.032
+Up to 30, only 11 and 22 carry 11.
+
+00:01:40.032 --> 00:01:46.625
+Any signed mix puts at most 3
+on top — never cancelling 11.
+
+00:01:47.425 --> 00:01:51.372
+Watch how sharply that shield
+breaks on composite numbers.
+
+00:01:51.372 --> 00:01:57.935
+When factors overlap, 1/30 + 1/50
++ 1/75 snaps cleanly onto 1/15!
+
+00:01:59.085 --> 00:02:02.390
+That prime proof fits on half a page.
+
+00:02:02.390 --> 00:02:09.823
+Yet modern proofs span hundreds of
+pages and thousands of branches.
+
+00:02:09.823 --> 00:02:14.875
+One missed edge case
+cracks the whole tower.
+
+00:02:15.675 --> 00:02:20.688
+That is why mathematicians built
+formal proof checkers like Lean.
+
+00:02:20.688 --> 00:02:23.837
+Every step becomes a crystal brick locked
+
+00:02:23.837 --> 00:02:27.365
+directly onto bedrock
+starting rules called axioms.
+
+00:02:28.165 --> 00:02:31.140
+The checker never trusts vague
+phrases like it is obvious.
+
+00:02:31.140 --> 00:02:33.564
+Slip in one unproven step —
+
+00:02:33.564 --> 00:02:38.745
+a blank placeholder named sorry — and
+the tiny kernel rejects everything.
+
+00:02:39.695 --> 00:02:44.057
+Replace that placeholder
+with exact logical steps.
+
+00:02:44.057 --> 00:02:48.448
+Instantly, a bright verification
+wave rises from bedrock
+
+00:02:48.448 --> 00:02:52.245
+axioms to the crown theorem,
+certifying every link.
+
+00:02:53.845 --> 00:02:57.351
+Now humans and AI can explore
+creative paths freely,
+
+00:02:57.351 --> 00:03:00.296
+chasing wild ideas and dead ends alike.
+
+00:03:00.296 --> 00:03:07.565
+One tiny incorruptible referee stands
+guard, certifying only airtight truth.
+
+00:03:08.615 --> 00:03:12.703
+From unit fractions to
+formal proof checkers,
+
+00:03:12.703 --> 00:03:17.793
+mathematics turns fragile
+intuition into crystal.
+
+00:03:17.793 --> 00:03:22.070
+Every brick gets verified
+down to the very last axiom.

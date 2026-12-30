@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "include": [
+    "/videos/*.mp4",
+    "/papers/DualFast_EfficientLearning_v1.pdf"
+  ],
+  "exclude": []
+}

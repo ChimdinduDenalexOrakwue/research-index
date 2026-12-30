@@ -1,0 +1,146 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.813
+An AI can write a
+thoughtful essay in seconds.
+
+00:00:04.813 --> 00:00:09.747
+So why does it stumble
+when you ask how many R's
+
+00:00:09.747 --> 00:00:14.105
+are in strawberry, or to
+spell a word backward?
+
+00:00:14.825 --> 00:00:19.337
+Because most language models never
+actually see individual letters.
+
+00:00:19.337 --> 00:00:23.938
+Before thinking even
+starts, a fixed codebook of
+
+00:00:23.938 --> 00:00:27.840
+puzzle tiles chops every
+word into numbered chunks.
+
+00:00:28.520 --> 00:00:32.870
+Those puzzle tiles were
+designed for everyday English.
+
+00:00:32.870 --> 00:00:37.405
+Hand them indented code, a
+long number, or one tiny typo,
+
+00:00:37.405 --> 00:00:41.650
+and familiar words shatter
+into clumsy, jagged shards.
+
+00:00:42.350 --> 00:00:47.920
+Storing 50,000 fixed pieces
+consumes a huge share of memory.
+
+00:00:47.920 --> 00:00:50.869
+Yet every character in every language on
+
+00:00:50.869 --> 00:00:54.240
+Earth fits inside just 256 raw bytes.
+
+00:00:54.960 --> 00:01:00.973
+So why not abandon the codebook
+and think once per byte?
+
+00:01:00.973 --> 00:01:04.462
+Because then 10 blank
+spaces demand the exact
+
+00:01:04.462 --> 00:01:08.210
+same heavy effort as a surprising twist.
+
+00:01:08.930 --> 00:01:11.899
+Imagine hiking along a
+winding mountain trail.
+
+00:01:11.899 --> 00:01:16.447
+You would not capture a
+photo every single step
+
+00:01:16.447 --> 00:01:20.810
+down a flat road, only
+whenever the scenery turns.
+
+00:01:21.990 --> 00:01:25.465
+Reading raw bytes follows
+that exact same principle.
+
+00:01:25.465 --> 00:01:30.133
+As a tiny scanner glides over
+text, predictable stretches stay
+
+00:01:30.133 --> 00:01:35.275
+flat while sudden symbols send
+up bright spikes of surprise.
+
+00:01:35.975 --> 00:01:39.912
+Now pour that surprise into
+a measuring cup as you read.
+
+00:01:39.912 --> 00:01:46.084
+Across predictable spaces,
+the cup fills slowly, letting
+
+00:01:46.084 --> 00:01:49.775
+the model glide over the
+whole stretch in one stride.
+
+00:01:50.955 --> 00:01:53.040
+Then the text hits
+sudden digits or symbols.
+
+00:01:53.040 --> 00:01:57.039
+Those tall spikes fill the exact
+same cup right away, triggering
+
+00:01:57.039 --> 00:02:02.075
+tight, careful checkpoints
+where thinking matters most.
+
+00:02:02.815 --> 00:02:06.337
+Notice what that does to the timeline.
+
+00:02:06.337 --> 00:02:11.626
+Instead of ticking by a stiff
+clock of letters or chunks, we
+
+00:02:11.626 --> 00:02:16.845
+stretch the ruler so every
+step carries equal information.
+
+00:02:18.295 --> 00:02:23.932
+In practice, a fast local scanner reads
+every single raw byte effortlessly.
+
+00:02:23.932 --> 00:02:28.310
+It wakes the deep thinking network only
+
+00:02:28.310 --> 00:02:32.035
+when a full cup of fresh surprise arrives.
+
+00:02:32.755 --> 00:02:37.891
+Fixed tiles stay blind inside words,
+while raw bytes waste effort on filler.
+
+00:02:37.891 --> 00:02:41.118
+Measuring time in equal bits of surprise
+
+00:02:41.118 --> 00:02:44.590
+gives exact letter
+vision at a natural pace.
+
+00:02:45.330 --> 00:02:52.100
+Language never flows at one uniform
+speed, so reading should not either.
+
+00:02:52.100 --> 00:02:56.850
+Pace every step by surprise,
+and raw bytes flow like water.

@@ -1,18 +1,5 @@
 import { useId, useState } from 'react';
-import { PROJECTS, type ProjectItem } from '../data/projects.ts';
-
-function renderDrawerTitle(project: ProjectItem) {
-  if (project.titleSubscript) {
-    return (
-      <>
-        {project.titleSubscript.prefix}
-        <sub className="chem-sub">{project.titleSubscript.sub}</sub>
-        {project.titleSubscript.suffix}
-      </>
-    );
-  }
-  return project.title;
-}
+import { PROJECTS } from '../data/projects.ts';
 
 export function TechnicalNotesDrawer() {
   const [open, setOpen] = useState(false);
@@ -56,28 +43,27 @@ export function TechnicalNotesDrawer() {
             <div id={panelId} className="tech-drawer-body" data-tech-drawer-panel="">
               <div className="tech-drawer-banner">
                 <p className="tech-drawer-intro">
-                  Every project keeps modeled estimates separate from wet-lab tests and links to
-                  runnable check scripts, dual certificates, or Lean 4 proofs. Blood-Brain Barrier
-                  (BBB K<sub className="chem-sub">p,uu</sub>) stays marked in progress until accuracy
-                  meets our target.
+                  Computer models are kept clearly separate from real lab tests. Every project links
+                  to runnable code, checkable math proofs, or open data. Blood-Brain Barrier Entry
+                  stays marked in progress while its paper is finished.
                 </p>
                 <div className="tech-drawer-licenses mono">
-                  <span className="license-tag">MIT · Core repos</span>
+                  <span className="license-tag">MIT · Open code</span>
                   <span className="license-tag">Apache-2.0 · LeftToSolve</span>
-                  <span className="license-tag">CC-BY 4.0 · 8 Zenodo Concept DOIs</span>
+                  <span className="license-tag">CC-BY 4.0 · Papers &amp; preprints</span>
                 </div>
               </div>
 
               <div className="tech-notes-grid">
                 {PROJECTS.map((project) => {
+                  const liveLink = project.links.find((l) => l.kind === 'live');
                   const paperLink = project.links.find((l) => l.kind === 'paper');
                   const releaseLink = project.links.find((l) => l.kind === 'release');
                   return (
                     <article key={project.id} className="tech-note-card">
                       <div className="tech-note-head">
                         <div className="tech-note-title-row">
-                          <span className="project-index mono">{project.index}</span>
-                          <h3 className="tech-note-title">{renderDrawerTitle(project)}</h3>
+                          <h3 className="tech-note-title">{project.title}</h3>
                         </div>
                         <div className="tech-note-tags">
                           <span className="license-tag mono">{project.licenseLabel}</span>
@@ -90,6 +76,16 @@ export function TechnicalNotesDrawer() {
                       <div className="tech-note-foot mono">
                         <span className="tech-note-meta">{project.popover.metaValue}</span>
                         <span className="tech-note-links">
+                          {liveLink && (
+                            <a
+                              href={liveLink.href}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="quiet-link"
+                            >
+                              Live ↗
+                            </a>
+                          )}
                           {paperLink && (
                             <a
                               href={paperLink.href}
@@ -97,7 +93,7 @@ export function TechnicalNotesDrawer() {
                               rel="noreferrer"
                               className="quiet-link"
                             >
-                              Concept DOI ↗
+                              {paperLink.href.includes('doi.org') ? 'Paper ↗' : 'PDF ↗'}
                             </a>
                           )}
                           {releaseLink && (

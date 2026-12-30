@@ -40,10 +40,10 @@ const INSTALL_OPTIONS: readonly InstallOption[] = [
 ];
 
 const PACKAGES_POPOVER = {
-  header: 'OPEN-SOURCE PACKAGES · PYPI & RUST',
-  body: 'Published on PyPI with ready-to-run native wheels for Linux, macOS, and Windows (no Rust compiler needed): thermoab, thermorna (+ thermorna-rs), thermoidp (+ thermoidp-rs), solid-electrolytes, and openadmet-physics.',
-  metaLabel: 'Packages',
-  metaValue: '7 live PyPI & Rust distributions',
+  header: 'OPEN-SOURCE PACKAGES',
+  body: 'Prebuilt Python and Rust tools for Mac, Windows, and Linux. Install them in one command with no extra compiler setup.',
+  metaLabel: 'Included',
+  metaValue: 'Python & Rust packages',
 };
 
 export function PackagesBar() {
@@ -88,6 +88,7 @@ export function PackagesBar() {
                 <span className="terminal-title mono">terminal</span>
                 <InfoTooltip
                   darkSurface
+                  icon="question"
                   spec={PACKAGES_POPOVER}
                   ariaLabel="Published Python and Rust packages"
                   align="left"
