@@ -67,6 +67,21 @@ export function HistoryScriptsSection({ onPlayVideo }: HistoryScriptsSectionProp
                     align="right"
                   />
                 </div>
+                {item.links && item.links.length > 0 && (
+                  <div className="history-card-links">
+                    {item.links.map((link) => (
+                      <a
+                        key={link.href}
+                        href={link.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="ai-paper-link"
+                      >
+                        {link.label}
+                      </a>
+                    ))}
+                  </div>
+                )}
               </div>
             </article>
           ))}

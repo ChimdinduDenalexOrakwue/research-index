@@ -59,6 +59,7 @@ export const AUTHOR_LEGAL_NAME = 'Chimdindu Denalex Orakwue';
 export const AI_EXPLORER_URL = 'https://denalex-efficient-learning.pages.dev';
 export const AI_EXPLORER_GITHUB_URL =
   'https://github.com/ChimdinduDenalexOrakwue/efficient-learning-lab';
+export const AI_PROGRAM_OVERVIEW_DOI_URL = 'https://doi.org/10.5281/zenodo.25373798';
 
 export const EXTERNAL_PROFILES = {
   aiExplorer: AI_EXPLORER_URL,
@@ -289,7 +290,7 @@ export const PROJECTS: readonly ProjectItem[] = [
     tier: 'catalog',
     domain: 'biology',
     domainLabel: 'Biology',
-    licenseLabel: 'MIT',
+    licenseLabel: 'MIT · CC-BY 4.0',
     statusBadge: 'Partial',
     summary:
       'Models how brain vessel walls and efflux pumps control which medicines reach brain tissue.',
@@ -305,12 +306,13 @@ export const PROJECTS: readonly ProjectItem[] = [
     },
     popover: {
       header: 'BLOOD-BRAIN BARRIER · FREE DRUG ENTRY',
-      body: 'Many brain medicines fail because tight vessel walls and active pumps push drugs back into the blood. This interactive model separates passive membrane crossing from active pump removal on a deduplicated rat dataset. Direct human translation remains limited and the write-up is in progress.',
-      metaLabel: 'Status · License',
-      metaValue: 'In progress · MIT',
+      body: 'Many brain medicines fail because tight vessel walls and active pumps push drugs back into the blood. This interactive model separates passive membrane crossing from active pump removal on a deduplicated rat dataset. Direct human translation remains limited.',
+      metaLabel: 'Paper · License',
+      metaValue: 'DOI 10.5281/zenodo.25245313 · MIT',
     },
     links: [
       { label: 'Explorer ↗', href: 'https://bbb-kpuu.pages.dev', kind: 'live' },
+      { label: 'Paper', href: 'https://doi.org/10.5281/zenodo.25245313', kind: 'paper' },
       {
         label: 'GitHub',
         href: 'https://github.com/ChimdinduDenalexOrakwue/alzh-unsolved-solutions/tree/main/bbb_kpuu_v2',
@@ -358,7 +360,7 @@ export const PROJECTS: readonly ProjectItem[] = [
     tier: 'catalog',
     domain: 'materials',
     domainLabel: 'Materials',
-    licenseLabel: 'MIT',
+    licenseLabel: 'MIT · CC-BY 4.0',
     summary: 'Explores memory-bound GPU arithmetic and exact parallel text tokenization.',
     focusLabel: 'Memory-bandwidth GPU kernels',
     video: {
@@ -373,11 +375,12 @@ export const PROJECTS: readonly ProjectItem[] = [
     popover: {
       header: 'GPU SERVING KERNELS · MEMORY-SPEED MATH',
       body: 'During single-stream text generation, modern GPUs spend far more time moving weights and attention history from memory than doing arithmetic. This explorer illustrates roofline bandwidth limits, fused decoding kernels, and exact parallel text splitting on NVIDIA and Apple GPUs.',
-      metaLabel: 'Code · License',
-      metaValue: 'exact-decode-kernels · MIT',
+      metaLabel: 'Paper · License',
+      metaValue: 'DOI 10.5281/zenodo.25245315 · MIT',
     },
     links: [
       { label: 'Explorer ↗', href: 'https://exact-decode-kernels.pages.dev', kind: 'live' },
+      { label: 'Paper', href: 'https://doi.org/10.5281/zenodo.25245315', kind: 'paper' },
       {
         label: 'GitHub',
         href: 'https://github.com/ChimdinduDenalexOrakwue/exact-decode-kernels',
@@ -430,7 +433,7 @@ export const PROJECTS: readonly ProjectItem[] = [
     tier: 'catalog',
     domain: 'quantum',
     domainLabel: 'Quantum & Math',
-    licenseLabel: 'Apache-2.0',
+    licenseLabel: 'Apache-2.0 · CC-BY 4.0',
     summary:
       'Complete formal proofs checked line by line in Lean 4 and re-verified with an independent Rust checker.',
     focusLabel: 'Lean 4 & independent Rust checking',
@@ -446,11 +449,12 @@ export const PROJECTS: readonly ProjectItem[] = [
     popover: {
       header: 'LEFTTOSOLVE · MACHINE-CHECKED PROOFS',
       body: 'Formal proofs and counterexamples in number theory, combinatorics, and geometry compiled from community math problem lists. Every proof is checked by Lean 4 under standard axioms and replayed through an independent Rust kernel checker. Most credited proofs formalize already-settled literature rather than open conjectures.',
-      metaLabel: 'Code · License',
-      metaValue: 'open-math-agents · Apache-2.0',
+      metaLabel: 'Paper · License',
+      metaValue: 'DOI 10.5281/zenodo.25245317 · Apache-2.0',
     },
     links: [
       { label: 'Explorer ↗', href: 'https://open-math-agents.pages.dev', kind: 'live' },
+      { label: 'Paper', href: 'https://doi.org/10.5281/zenodo.25245317', kind: 'paper' },
       {
         label: 'GitHub',
         href: 'https://github.com/ChimdinduDenalexOrakwue/open-math-agents',
@@ -473,17 +477,13 @@ export const PROJECTS: readonly ProjectItem[] = [
     popover: {
       header: 'EFFICIENT LEARNING · INTERACTIVE AI LAB',
       body: 'A browser workspace covering five efficient AI architectures and their measured failure walls. Explore 2-bit lattice weights (Tessera), subspace memory (Living Memory), and hybrid linear attention (DualFast). Compare them with adaptive byte pacing (IsoBit) and exact parallel decoding (Equinox).',
-      metaLabel: 'Explorer · License',
-      metaValue: 'denalex-efficient-learning.pages.dev · MIT',
+      metaLabel: 'Paper · License',
+      metaValue: 'DOI 10.5281/zenodo.25373798 · MIT',
     },
     links: [
       { label: 'Explorer ↗', href: AI_EXPLORER_URL, kind: 'live' },
+      { label: 'Paper', href: AI_PROGRAM_OVERVIEW_DOI_URL, kind: 'paper' },
       { label: '5 PDFs ↑', href: '#efficient-ai', kind: 'paper' },
-      {
-        label: 'Zenodo',
-        href: 'https://zenodo.org/search?q=metadata.creators.person_or_org.identifiers.identifier%3A0009-0003-9851-042X',
-        kind: 'release',
-      },
       {
         label: 'GitHub',
         href: 'https://github.com/ChimdinduDenalexOrakwue/efficient-learning-lab',

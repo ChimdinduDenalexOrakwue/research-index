@@ -1,6 +1,11 @@
 import type { LightboxVideo } from '../components/VideoLightbox.tsx';
 import type { PopoverSpec } from './projects.ts';
 
+export interface HistoryScriptLink {
+  label: string;
+  href: string;
+}
+
 export interface HistoryScriptVideoItem {
   id: string;
   tagLabel: string;
@@ -8,6 +13,7 @@ export interface HistoryScriptVideoItem {
   posterAlt: string;
   video: LightboxVideo;
   popover: PopoverSpec;
+  links?: readonly HistoryScriptLink[];
 }
 
 export const HISTORY_SCRIPT_VIDEOS: readonly HistoryScriptVideoItem[] = [
@@ -51,8 +57,12 @@ export const HISTORY_SCRIPT_VIDEOS: readonly HistoryScriptVideoItem[] = [
     popover: {
       header: 'KNOTTED STRINGS & ANCIENT MARKS · CONTROLS',
       body: "Statistical controls separate true spoken-language structure from craft patterns or visual repetition. Tests across Inca knotted strings point to workshop color traditions rather than phonetic words, fair language comparisons separate undeciphered Linear A from deciphered Linear B Greek, and sensitivity checks show how a single repeated mark drives James Hampton's notebook rhythm.",
-      metaLabel: 'Method',
-      metaValue: 'Control tests · Khipu, Linear A & Hampton',
+      metaLabel: 'Papers · Controls',
+      metaValue: 'DOI 10.5281/zenodo.25245328 · 24414036',
     },
+    links: [
+      { label: 'Khipu DOI ↗', href: 'https://doi.org/10.5281/zenodo.25245328' },
+      { label: 'Short Notes DOI ↗', href: 'https://doi.org/10.5281/zenodo.24414036' },
+    ],
   },
 ];

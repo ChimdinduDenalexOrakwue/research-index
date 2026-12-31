@@ -2,8 +2,9 @@ import {
   AI_EXPLORER_GITHUB_URL,
   AI_EXPLORER_SCOPE_POPOVER,
   AI_PAPER_MODULES,
+  AI_PROGRAM_OVERVIEW_DOI_URL,
 } from '../data/efficientLearning.ts';
-import { AI_EXPLORER_URL, EXTERNAL_PROFILES, type DomainId } from '../data/projects.ts';
+import { AI_EXPLORER_URL, type DomainId } from '../data/projects.ts';
 import { InfoTooltip } from './InfoTooltip.tsx';
 import { DualFastMark } from './Marks.tsx';
 import type { LightboxVideo } from './VideoLightbox.tsx';
@@ -52,10 +53,11 @@ export function EfficientLearningSection({
               Open AI Explorer ↗
             </a>
             <a
-              href={EXTERNAL_PROFILES.zenodo}
+              href={AI_PROGRAM_OVERVIEW_DOI_URL}
               target="_blank"
               rel="noreferrer"
               className="quiet-link"
+              title="Program Overview · DOI 10.5281/zenodo.25373798"
             >
               Zenodo
             </a>
@@ -142,6 +144,16 @@ export function EfficientLearningSection({
                     data-ai-paper-pdf={mod.id}
                   >
                     PDF ↗
+                  </a>
+                  <a
+                    href={mod.doiUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="ai-paper-link"
+                    data-ai-paper-doi={mod.id}
+                    title={`Zenodo Concept DOI for ${mod.name}`}
+                  >
+                    DOI ↗
                   </a>
                 </div>
               </div>

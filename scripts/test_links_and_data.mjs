@@ -117,7 +117,7 @@ assert.ok(
   'bbb-kpuu must carry honest Partial status badge',
 );
 
-// 6. Required live URLs check — ALL 8 Zenodo paper links MUST be Concept DOIs
+// 6. Required live URLs check — ALL 12 project Zenodo paper links MUST be Concept DOIs
 const requiredUrls = [
   'https://denalex-efficient-learning.pages.dev',
   'https://thermoab.dev',
@@ -147,18 +147,22 @@ const requiredUrls = [
   'https://github.com/ChimdinduDenalexOrakwue/openadmet-physics',
   'https://github.com/ChimdinduDenalexOrakwue/openadmet-physics/releases/tag/v0.1.0-tdc-5seed',
   'https://bbb-kpuu.pages.dev',
+  'https://doi.org/10.5281/zenodo.25245313',
   'https://github.com/ChimdinduDenalexOrakwue/alzh-unsolved-solutions/tree/main/bbb_kpuu_v2',
   'https://huntington-kinetics.pages.dev',
   'https://doi.org/10.5281/zenodo.24708715',
   'https://github.com/ChimdinduDenalexOrakwue/alzh-unsolved-solutions/tree/main/huntington-somatic-cag-kinetics',
   'https://exact-decode-kernels.pages.dev',
+  'https://doi.org/10.5281/zenodo.25245315',
   'https://github.com/ChimdinduDenalexOrakwue/exact-decode-kernels',
   'https://combinatorial-certificates.pages.dev',
   'https://doi.org/10.5281/zenodo.24711884',
   'https://github.com/ChimdinduDenalexOrakwue/alzh-unsolved-solutions',
   'https://github.com/ChimdinduDenalexOrakwue/alzh-unsolved-solutions/releases/tag/v0.2.0-comb-certificates',
   'https://open-math-agents.pages.dev',
+  'https://doi.org/10.5281/zenodo.25245317',
   'https://github.com/ChimdinduDenalexOrakwue/open-math-agents',
+  'https://doi.org/10.5281/zenodo.25373798',
   'https://github.com/ChimdinduDenalexOrakwue/efficient-learning-lab',
   'https://orcid.org/0009-0003-9851-042X',
   'https://github.com/ChimdinduDenalexOrakwue',
@@ -336,7 +340,19 @@ assert.deepEqual(
 for (const mod of AI_PAPER_MODULES) {
   assert.ok(mod.summary.length >= 30, `AI module ${mod.id} missing clear conceptual summary`);
   assert.ok(!marketingMultiplierRe.test(mod.summary), `AI module ${mod.id} summary leaked multiplier: ${mod.summary}`);
+  assert.match(mod.doiUrl, /^https:\/\/doi\.org\/10\.5281\/zenodo\.\d+$/, `AI module ${mod.id} missing Concept DOI URL`);
 }
+assert.deepEqual(
+  AI_PAPER_MODULES.map((m) => m.doiUrl),
+  [
+    'https://doi.org/10.5281/zenodo.25614221',
+    'https://doi.org/10.5281/zenodo.25614223',
+    'https://doi.org/10.5281/zenodo.25614225',
+    'https://doi.org/10.5281/zenodo.25614227',
+    'https://doi.org/10.5281/zenodo.25819791',
+  ],
+  'AI_PAPER_MODULES Concept DOIs must match all 5 live Zenodo records in exact order',
+);
 
 const expectedScienceProjectVideos = [
   ['thermoab', 'thermoab_antibodies', '3:05'],
@@ -378,6 +394,12 @@ for (const item of HISTORY_SCRIPT_VIDEOS) {
   const expectedSha8 = sha8File(path.join(scienceVideosSrcDir, `${item.video.slug}.mp4`));
   assert.equal(item.video.videoUrl, `/videos/${item.video.slug}.mp4?v=${expectedSha8}`);
 }
+const khipuHistory = HISTORY_SCRIPT_VIDEOS.find((h) => h.id === 'ancient-scripts-khipu');
+assert.deepEqual(
+  (khipuHistory?.links ?? []).map((l) => l.href),
+  ['https://doi.org/10.5281/zenodo.25245328', 'https://doi.org/10.5281/zenodo.24414036'],
+  'ancient-scripts-khipu must link Inka Khipu and Four Short Notes Concept DOIs',
+);
 
 const publicVideosDir = path.join(ROOT, 'public/videos');
 assert.ok(fs.existsSync(publicVideosDir), 'public/videos/ directory must exist');

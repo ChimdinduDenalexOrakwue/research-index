@@ -1,6 +1,11 @@
-import { AI_EXPLORER_GITHUB_URL, AI_EXPLORER_URL, type PopoverSpec } from './projects.ts';
+import {
+  AI_EXPLORER_GITHUB_URL,
+  AI_EXPLORER_URL,
+  AI_PROGRAM_OVERVIEW_DOI_URL,
+  type PopoverSpec,
+} from './projects.ts';
 
-export { AI_EXPLORER_GITHUB_URL };
+export { AI_EXPLORER_GITHUB_URL, AI_PROGRAM_OVERVIEW_DOI_URL };
 
 export interface AiPaperVideo {
   slug: string;
@@ -18,6 +23,7 @@ export interface AiPaperModule {
   summary: string;
   sandboxUrl: string;
   pdfUrl: string;
+  doiUrl: string;
   video: AiPaperVideo;
   popover: PopoverSpec;
 }
@@ -25,8 +31,8 @@ export interface AiPaperModule {
 export const AI_EXPLORER_SCOPE_POPOVER: PopoverSpec = {
   header: 'EFFICIENT LEARNING · INTERACTIVE LAB',
   body: 'An interactive browser workspace covering five machine-learning architectures: Tessera, Living Memory, DualFast, IsoBit, and Equinox. Each card plays a short conceptual explainer video and links directly to its interactive sandbox.',
-  metaLabel: 'Explorer · License',
-  metaValue: 'denalex-efficient-learning.pages.dev · MIT',
+  metaLabel: 'Overview · License',
+  metaValue: 'DOI 10.5281/zenodo.25373798 · MIT',
 };
 
 export const AI_PAPER_MODULES: readonly AiPaperModule[] = [
@@ -37,6 +43,7 @@ export const AI_PAPER_MODULES: readonly AiPaperModule[] = [
       'Packs eight weights onto a 2-bit lattice with exact Hadamard smoothing and fixed-point training.',
     sandboxUrl: `${AI_EXPLORER_URL}/#tessera`,
     pdfUrl: '/papers/Tessera_2Bit_Lattices_v1.pdf',
+    doiUrl: 'https://doi.org/10.5281/zenodo.25614221',
     video: {
       slug: 'tessera_2bit_lattices',
       title: 'How Sphere Packing Shrinks an AI to 2 Bits',
@@ -60,6 +67,7 @@ export const AI_PAPER_MODULES: readonly AiPaperModule[] = [
       'Tests protected weight updates and compact algebraic storage for adding new facts, with honest open-domain limits.',
     sandboxUrl: `${AI_EXPLORER_URL}/#living-memory`,
     pdfUrl: '/papers/LivingMemory_WakeSleep_v1.pdf',
+    doiUrl: 'https://doi.org/10.5281/zenodo.25614223',
     video: {
       slug: 'living_memory',
       title: 'How an AI Learns New Facts Without Forgetting',
@@ -83,6 +91,7 @@ export const AI_PAPER_MODULES: readonly AiPaperModule[] = [
       'Combines linear recurrence with sparse attention layers and key centering to cut long-context memory.',
     sandboxUrl: `${AI_EXPLORER_URL}/#dualfast`,
     pdfUrl: '/papers/DualFast_HybridBackbone_v1.pdf',
+    doiUrl: 'https://doi.org/10.5281/zenodo.25614225',
     video: {
       slug: 'dualfast_attention',
       title: 'Breaking the Attention Bottleneck With a 7-to-1 Highway',
@@ -106,6 +115,7 @@ export const AI_PAPER_MODULES: readonly AiPaperModule[] = [
       'Reads raw bytes on an adaptive surprise clock with lattice pattern lookups and explicit wall-clock trade-offs.',
     sandboxUrl: `${AI_EXPLORER_URL}/#isobit`,
     pdfUrl: '/papers/IsoBit_ProperInformationTime_v1.pdf',
+    doiUrl: 'https://doi.org/10.5281/zenodo.25614227',
     video: {
       slug: 'isobit_proper_time',
       title: 'Why AI Should Measure Time in Surprise, Not Words',
@@ -129,6 +139,7 @@ export const AI_PAPER_MODULES: readonly AiPaperModule[] = [
       'Verifies drafted token blocks in parallel using coupled sampling and fixed addition order so answers stay exact.',
     sandboxUrl: `${AI_EXPLORER_URL}/#equinox`,
     pdfUrl: '/papers/Equinox_ExactDecode_v1.pdf',
+    doiUrl: 'https://doi.org/10.5281/zenodo.25819791',
     video: {
       slug: 'equinox_parallel_decoding',
       title: 'How an AI Writes Many Words at Once Without Changing a Single Answer',

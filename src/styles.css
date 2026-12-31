@@ -1870,6 +1870,16 @@ main {
   white-space: nowrap;
 }
 
+.history-card-links {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 2px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
 /* ---------- Biology Checks Visual Figure Gallery ---------- */
 .conjectures-section {
   padding-top: 38px;
