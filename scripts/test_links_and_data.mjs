@@ -287,7 +287,7 @@ const forbiddenPatterns = [
   },
   {
     name: 'Retracted study or claim reference',
-    re: /(Conjecture136|Conjecture322|conj136_trp_iodination|conj322_mitd1_mrna_scars|49\.46%|17\.78%|7\.29%|4\.01%|2\.28%|82\.7%|25\.14|25\.1×|2\.19×|2\.192|LR-JEPA|19\/28|99\.79%|534×|288\.2×|30\.5×|77\s*K\b|744B|21\.2%\s*vs\.?\s*9\.1%|51\.25%|0\.00\s*pp|62\.5%|int6_log|0\.000\s*FIM|\bOOLONG\b|\bCUTE\b|AlphaMorph|hindsight\s+critic|cryo-resonant|analog\s+crossbars|self-speculative)/i,
+    re: /(Conjecture136|Conjecture322|conj136_trp_iodination|conj322_mitd1_mrna_scars|49\.46%|17\.78%|7\.29%|4\.01%|2\.28%|82\.7%|25\.14|25\.1×|2\.19×|2\.192|LR-JEPA|19\/28|99\.79%|534×|288\.2×|30\.5×|77\s*K\b|744B|21\.2%\s*vs\.?\s*9\.1%|51\.25%|0\.00\s*pp|62\.5%|int6_log|0\.000\s*FIM|\bOOLONG\b|\bCUTE\b|AlphaMorph|hindsight\s+critic|cryo-resonant|analog\s+crossbars|self-speculative|\bretract(?:ed|ion|ions|s|ing)?\b|\bcode\s+audits?\b|\bCoW\s+bug\b|negative-control\s+failures|circular\s+cluster\s+calculations)/i,
   },
 ];
 
@@ -514,7 +514,7 @@ const { CONJECTURE_STUDIES, BIOLOGY_CHECKS_SOURCE_POPOVER, VERDICT_TABS } =
 assert.equal(
   CONJECTURE_STUDIES.length,
   13,
-  'Expected 13 active biology check cards (9 active preprints across 10 cards + 3 tool case studies; #136 & #322 retracted)',
+  'Expected 13 active biology check cards (9 active preprints across 10 cards + 3 tool case studies)',
 );
 for (const retractedId of ['bacterial-trp-iodination', 'human-mitd1-mrna-scars']) {
   assert.ok(

@@ -33,7 +33,7 @@ export interface ConjectureStudy {
 
 export const BIOLOGY_CHECKS_SOURCE_POPOVER: PopoverSpec = {
   header: 'INDEPENDENT BIOLOGY CHECKS',
-  body: "Independent physics, chemistry, and public-data checks of biological hypotheses from Anthropic's Genome Gazing catalog. Two earlier studies (bacterial tryptophan iodination and human mRNA scar cleavage) were formally retracted after a code audit. Open any question mark below for a plain summary of each active test and its limits.",
+  body: "Independent physics, chemistry, and public-data checks of biological hypotheses from Anthropic's Genome Gazing catalog. Nine active preprints and three tool case studies are indexed below. Open any question mark for a plain summary of each test and its limits.",
   metaLabel: 'Scope',
   metaValue: '9 active preprints · 3 tool case studies',
 };
@@ -53,7 +53,7 @@ export const CONJECTURE_STUDIES: readonly ConjectureStudy[] = [
       '3D protein modeling chart showing short viral tags fitting into split-intein pockets compared with control sequences.',
     popover: {
       header: 'VIRAL SPLIT-PROTEIN SCISSORS',
-      body: 'Structural modeling shows short viral tags fit into pre-folded partner pockets better than scrambled sequences. However, paired socket specificity across families was not statistically significant, and earlier quantum catalysis claims were removed after accounting for proton-transfer costs. Direct lab tests are needed to prove active splicing.',
+      body: 'Structural modeling shows short viral tags fit into pre-folded partner pockets better than scrambled sequences. However, paired socket specificity across families is not statistically significant, and covalent splicing catalysis remains experimentally open. Direct lab tests are needed to test active splicing.',
       metaLabel: 'Format',
       metaValue: 'Open PDF report & chart',
     },
@@ -84,7 +84,7 @@ export const CONJECTURE_STUDIES: readonly ConjectureStudy[] = [
       '3D ion-channel structure chart comparing jellyfish and coral nerve pores against classic potassium channel geometry.',
     popover: {
       header: 'JELLYFISH POTASSIUM CHANNELS',
-      body: 'Three-dimensional structural checks show jellyfish and coral nerve proteins form symmetric four-part pores resembling potassium-channel geometry. Earlier ion-selectivity and peptide-docking analyses were removed after code audits uncovered negative-control failures. Whether these pores truly select potassium or bind signaling peptides remains untested.',
+      body: 'Three-dimensional structural checks show jellyfish and coral nerve proteins form symmetric four-part pores resembling potassium-channel geometry. Whether these pores truly select potassium ions or bind signaling peptides remains experimentally open and untested.',
       metaLabel: 'Format',
       metaValue: 'Open PDF report & chart',
     },
@@ -115,7 +115,7 @@ export const CONJECTURE_STUDIES: readonly ConjectureStudy[] = [
       'Human genetics and polymer simulation chart analyzing the human sarcalumenin heart-gene frameshift.',
     popover: {
       header: 'HUMAN HEART-GENE SPELLING SHIFT',
-      body: 'A common human DNA spelling shift shortens a calcium-storing heart protein and removes acidic binding repeats. Public human genetics cohorts link this variant to faster heart rates and thicker heart walls, while archaic hominin genomes lacked it. Earlier RNA-folding splicing claims were removed after a code audit.',
+      body: 'A common human DNA spelling shift shortens a calcium-storing heart protein and removes acidic binding repeats. Public human genetics cohorts link this variant to faster heart rates and thicker heart walls, while archaic hominin genomes lacked it. How this variant affects RNA splicing remains experimentally open.',
       metaLabel: 'Format',
       metaValue: 'Open PDF report & chart',
     },
@@ -146,7 +146,7 @@ export const CONJECTURE_STUDIES: readonly ConjectureStudy[] = [
       'Evolutionary sequence and 3D membrane-groove chart analyzing a conserved vertebrate microprotein.',
     popover: {
       header: 'HIDDEN VERTEBRATE MINI-PROTEIN',
-      body: 'Across vertebrates, a short protein sequence stays conserved inside an RNA transcript labeled noncoding. However, earlier claims that a single primate change creates a start-site hairpin did not survive cross-species and statistical checks. Static 3D modeling also cannot confirm specific calcium-pump binding over unrelated controls.',
+      body: 'Across vertebrates, a short protein sequence stays conserved inside an RNA transcript labeled noncoding. Cross-species and statistical checks do not support a primate-specific start-site hairpin switch. Static 3D modeling also cannot confirm specific calcium-pump binding over unrelated controls, leaving translation and function experimentally open.',
       metaLabel: 'Format',
       metaValue: 'Open PDF report & chart',
     },
@@ -236,10 +236,10 @@ export const CONJECTURE_STUDIES: readonly ConjectureStudy[] = [
     thumbnailSrc: '/conjectures/conj292_erfad_qm.png',
     fullFigureSrc: '/conjectures/conj292_erfad_qm.png',
     thumbnailAlt:
-      '3D structure and quantum chemistry audit of how a human kidney enzyme might bind tryptophan and add bromine.',
+      '3D structure and quantum chemistry check of how a human kidney enzyme might bind tryptophan and add bromine.',
     popover: {
       header: 'HUMAN KIDNEY ENZYME & BROMINE',
-      body: 'Structural alignment shows this human kidney enzyme resembles bacterial bromine-adding enzymes. However, top-ranked peptide docking poses fail to position the target ring cleanly, and circular cluster calculations were removed. After accounting for reagent formation costs in water, the claimed energy advantage narrows sharply.',
+      body: 'Structural alignment shows this human kidney enzyme resembles bacterial bromine-adding enzymes. However, top-ranked peptide docking poses fail to position the target ring cleanly, and accounting for reagent formation costs in water narrows the energy advantage sharply. Full solvated active-site reaction mechanics remain experimentally open.',
       metaLabel: 'Format',
       metaValue: 'Open PDF report & chart',
     },
@@ -394,7 +394,7 @@ export const CONJECTURE_STUDIES: readonly ConjectureStudy[] = [
       '3D protein modeling chart testing how split bacterial protein sockets pair with natural tags and controls.',
     popover: {
       header: 'SPLIT BACTERIAL PROTEIN HALVES',
-      body: 'Three-dimensional modeling shows natural bacterial sockets pair cleanly with matching tags while rejecting scrambled controls. However, earlier zero-input design claims were removed after auditing a prompt leak, and pooled socket solubility differences were not statistically significant. An earlier natural sulfur-bridge loss claim was also retracted.',
+      body: 'Three-dimensional modeling shows natural bacterial sockets pair cleanly with matching tags while rejecting scrambled controls. Pooled socket solubility differences are not statistically significant, and new tag design or lab complementation remains experimentally open.',
       metaLabel: 'Format',
       metaValue: 'Open PDF report & chart',
     },

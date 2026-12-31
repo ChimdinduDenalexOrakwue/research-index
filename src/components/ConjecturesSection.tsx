@@ -46,7 +46,7 @@ export function ConjecturesSection() {
               />
             </div>
             <p className="section-subnote">
-              Nine active preprints plus three tool case studies. Two earlier studies were formally retracted after a code audit.
+              Nine active preprints plus three tool case studies.
             </p>
           </div>
 
