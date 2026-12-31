@@ -34,7 +34,7 @@ export const AI_PAPER_MODULES: readonly AiPaperModule[] = [
     id: 'tessera',
     name: 'Tessera',
     summary:
-      'Packs eight weights onto a 2-bit geometric grid with master-free training and a 3D silicon blueprint.',
+      'Packs eight weights onto a 2-bit lattice with exact Hadamard smoothing and fixed-point training.',
     sandboxUrl: `${AI_EXPLORER_URL}/#tessera`,
     pdfUrl: '/papers/Tessera_2Bit_Lattices_v1.pdf',
     video: {
@@ -48,16 +48,16 @@ export const AI_PAPER_MODULES: readonly AiPaperModule[] = [
     },
     popover: {
       header: 'TESSERA · 2-BIT LATTICE WEIGHTS',
-      body: 'Instead of rounding every weight separately, Tessera packs blocks of eight onto an eight-dimensional lattice with double-Hadamard smoothing, compact 6-bit logarithmic scales, and master-free training. Its hardware explorer compares the Landauer limit against room-temperature 3D stacked silicon, cryo-resonant chips, and why analog crossbars struggle on lattice levels.',
+      body: 'Instead of rounding each weight alone, Tessera packs blocks of eight onto an eight-dimensional lattice with double-Hadamard smoothing. Exact trunk rounding avoids quality loss and removes floating-point master weights, though training still stores an integer phase state. Analytical bounds compare matched HBM4 memory limits without assuming custom chip RTL or cryo cooling.',
       metaLabel: 'Focus',
-      metaValue: 'Lattice weights · 3D silicon blueprint',
+      metaValue: 'E8 lattice weights · Fixed-point training',
     },
   },
   {
     id: 'living-memory',
     name: 'Living Memory',
     summary:
-      'Folds new facts into protected weight directions using multi-skill filtering and a causal memory gate.',
+      'Tests protected weight updates and compact algebraic storage for adding new facts, with honest open-domain limits.',
     sandboxUrl: `${AI_EXPLORER_URL}/#living-memory`,
     pdfUrl: '/papers/LivingMemory_WakeSleep_v1.pdf',
     video: {
@@ -70,17 +70,17 @@ export const AI_PAPER_MODULES: readonly AiPaperModule[] = [
       posterAlt: 'Perpendicular subspace update vectors rising above the knowledge plane for Living Memory',
     },
     popover: {
-      header: 'LIVING MEMORY · LEARN WITHOUT FORGETTING',
-      body: 'Standard neural updates overwrite old skills when learning new documents, and calibrating protection on plain prose alone still leaves a math and trivia blind spot. Living Memory pairs balanced two-sided curvature filtering across multiple skills with a causal Atlas gate so new facts stick while unrelated math and knowledge stay undisturbed.',
+      header: 'LIVING MEMORY · SUBSPACE WEIGHT UPDATES',
+      body: 'Standard weight updates overwrite older skills when learning new facts. Living Memory tests compact algebraic addressing and two-sided curvature updates that lift controlled clinical recall on 1.5B models. At 3B open-domain scale, out-of-domain false triggers reach 36.5% to 39.1% and general knowledge drops, marking clear unsolved limits.',
       metaLabel: 'Focus',
-      metaValue: 'Protected updates · Causal memory gate',
+      metaValue: 'Subspace updates · Open-domain limits',
     },
   },
   {
     id: 'dualfast',
     name: 'DualFast',
     summary:
-      'Replaces quadratic attention with pure linear-time layers, fused depth recurrence, and 8.7× smaller asymmetric memory caching.',
+      'Combines linear recurrence with sparse attention layers and key centering to cut long-context memory.',
     sandboxUrl: `${AI_EXPLORER_URL}/#dualfast`,
     pdfUrl: '/papers/DualFast_HybridBackbone_v1.pdf',
     video: {
@@ -93,17 +93,17 @@ export const AI_PAPER_MODULES: readonly AiPaperModule[] = [
       posterAlt: 'Seven linear conveyor layers and one sharp spotlight diagram for DualFast',
     },
     popover: {
-      header: 'DUALFAST · LINEAR BACKBONE & COMPACT CACHE',
-      body: 'Full attention compares every word with every earlier word, making long text costly. DualFast scales to pure linear-time layers with fused copy-paste recall and fused two-dimensional depth recurrence, cutting long-context error sharply over rotary Transformers. On position-free attention, smoothing keys with Hadamard mixing enables an asymmetric 1.5-bit key and 2-bit value cache that cuts memory 8.7× while holding 100% exact recall.',
+      header: 'DUALFAST · HYBRID LINEAR-ATTENTION BACKBONE',
+      body: 'Full attention compares every token with every earlier token, making long contexts expensive. DualFast mixes linear recurrent layers with sparse global attention and zero-mean key centering to compress total recurrent and attention cache state. Benchmarks also document where pure linear layers regress and why position-free attention did not beat rotary key stability.',
       metaLabel: 'Focus',
-      metaValue: 'Linear layers · Asymmetric compact cache',
+      metaValue: 'Hybrid attention · State compression',
     },
   },
   {
     id: 'isobit',
     name: 'IsoBit',
     summary:
-      'Reads raw bytes on an adaptive surprise clock with cached lattice lookups, beating fixed word tables with lower memory.',
+      'Reads raw bytes on an adaptive surprise clock with lattice pattern lookups and explicit wall-clock trade-offs.',
     sandboxUrl: `${AI_EXPLORER_URL}/#isobit`,
     pdfUrl: '/papers/IsoBit_ProperInformationTime_v1.pdf',
     video: {
@@ -116,17 +116,17 @@ export const AI_PAPER_MODULES: readonly AiPaperModule[] = [
       posterAlt: 'Raw bytes mapped onto constant-surprise proper information time for IsoBit',
     },
     popover: {
-      header: 'ISOBIT · ADAPTIVE BYTE PACING & ENGRAM',
-      body: 'Fixed word dictionaries split rare spellings and math digits awkwardly. IsoBit reads raw bytes directly, gliding over predictable text while slowing down for surprising symbols, paired with a single-launch Layer-2 lattice memory lookup. In unified scaling checks, it beats matched word-table models by 0.21 bits per byte with zero fill-in-the-middle cursor penalty and lower memory use.',
+      header: 'ISOBIT · ADAPTIVE BYTE PACING & LOOKUPS',
+      body: 'Fixed word dictionaries split rare spellings and arithmetic digits awkwardly. IsoBit reads raw bytes directly using a causal prefix-sum clock paired with fast lattice table lookups, improving carry arithmetic and character-level tasks. Benchmarks also report the real trade-offs: longer wall-clock training times and slower English prose decoding than standard word-table baselines.',
       metaLabel: 'Focus',
-      metaValue: 'Adaptive byte clock · Lattice pattern lookup',
+      metaValue: 'Adaptive byte clock · Lattice lookups',
     },
   },
   {
     id: 'equinox',
     name: 'Equinox',
     summary:
-      'Verifies drafted word blocks in parallel with bit-exact answers and norm-damped training that doubles long-context retrieval.',
+      'Verifies drafted token blocks in parallel using coupled sampling and fixed addition order so answers stay exact.',
     sandboxUrl: `${AI_EXPLORER_URL}/#equinox`,
     pdfUrl: '/papers/Equinox_ExactDecode_v1.pdf',
     video: {
@@ -140,9 +140,9 @@ export const AI_PAPER_MODULES: readonly AiPaperModule[] = [
     },
     popover: {
       header: 'EQUINOX · EXACT PARALLEL DECODING',
-      body: 'Language models normally generate one token per step while GPU compute waits on memory. Equinox verifies drafted blocks in parallel—including self-speculative drafting from an early reasoning loop—with locked addition order so zero answers drift. Pairing this with norm-damped polar updates keeps narrow reasoning circuits stable and more than doubles zero-shot 4K needle retrieval (21.2% vs. 9.1%) at negligible training cost.',
+      body: 'Standard language models decode one token at a time while GPU compute waits on memory. Equinox proves causal coupled Gumbel-Max sampling exactness and pairs it with row-independent Metal and CUDA kernels so parallel checks match sequential outputs. The paper also reports measured limits on trained long-context retrieval and cone collapse.',
       metaLabel: 'Focus',
-      metaValue: 'Exact parallel decode · Basin-safe training',
+      metaValue: 'Coupled sampling · Exact parallel decode',
     },
   },
 ];

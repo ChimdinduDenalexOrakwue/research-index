@@ -285,6 +285,10 @@ const forbiddenPatterns = [
     name: 'Superfluous meta-copy fluff (verified logs)',
     re: /\bverified\s+logs\b/i,
   },
+  {
+    name: 'Retracted study or claim reference',
+    re: /(Conjecture136|Conjecture322|conj136_trp_iodination|conj322_mitd1_mrna_scars|49\.46%|17\.78%|7\.29%|4\.01%|2\.28%|82\.7%|25\.14|25\.1×|2\.19×|2\.192|LR-JEPA|19\/28|99\.79%|534×|288\.2×|30\.5×|77\s*K\b|744B|21\.2%\s*vs\.?\s*9\.1%|51\.25%|0\.00\s*pp|62\.5%|int6_log|0\.000\s*FIM|\bOOLONG\b|\bCUTE\b|AlphaMorph|hindsight\s+critic|cryo-resonant|analog\s+crossbars|self-speculative)/i,
+  },
 ];
 
 for (const file of sourceFiles) {
@@ -351,30 +355,13 @@ const expectedScienceProjectVideos = [
 const scienceVideosSrcDir = path.resolve(ROOT, '..', 'videos');
 const aiVideosSrcDir = path.resolve(ROOT, '..', '..', 'efficient_learning_lab', 'videos');
 
-const videoSizesTs = fs.readFileSync(path.join(ROOT, 'functions/videos/videoSizes.ts'), 'utf8');
-const etagSha8ByFile = Object.fromEntries(
-  [...videoSizesTs.matchAll(/"([^"]+\.mp4)":\s*"\\"([0-9a-f]{16})\\""/g)].map((m) => [
-    m[1],
-    m[2].slice(0, 8),
-  ]),
-);
-
-function expectedVideoSha8(mp4Path, slug) {
-  if (fs.existsSync(mp4Path)) {
-    return sha8File(mp4Path);
-  }
-  const fromEtag = etagSha8ByFile[`${slug}.mp4`];
-  assert.ok(fromEtag, `Missing fallback ETag for ${slug}.mp4 in functions/videos/videoSizes.ts`);
-  return fromEtag;
-}
-
 for (const [id, slug, duration] of expectedScienceProjectVideos) {
   const proj = PROJECTS.find((p) => p.id === id);
   assert.ok(proj?.video, `Missing video metadata on project ${id}`);
   assert.equal(proj.video.slug, slug, `Unexpected video slug for ${id}`);
   assert.equal(proj.video.duration, duration, `Unexpected video duration for ${id}`);
   assert.equal(proj.video.posterSrc, `/videos/${slug}.jpg`);
-  const expectedSha8 = expectedVideoSha8(path.join(scienceVideosSrcDir, `${slug}.mp4`), slug);
+  const expectedSha8 = sha8File(path.join(scienceVideosSrcDir, `${slug}.mp4`));
   assert.equal(proj.video.videoUrl, `/videos/${slug}.mp4?v=${expectedSha8}`);
   assert.equal(proj.video.captionsSrc, `/videos/${slug}.vtt`);
 }
@@ -388,10 +375,7 @@ assert.deepEqual(
   'HISTORY_SCRIPT_VIDEOS must contain both history/ancient scripts videos with exact durations',
 );
 for (const item of HISTORY_SCRIPT_VIDEOS) {
-  const expectedSha8 = expectedVideoSha8(
-    path.join(scienceVideosSrcDir, `${item.video.slug}.mp4`),
-    item.video.slug,
-  );
+  const expectedSha8 = sha8File(path.join(scienceVideosSrcDir, `${item.video.slug}.mp4`));
   assert.equal(item.video.videoUrl, `/videos/${item.video.slug}.mp4?v=${expectedSha8}`);
 }
 
@@ -426,10 +410,7 @@ for (const slug of all18Slugs) {
 }
 
 for (const mod of AI_PAPER_MODULES) {
-  const expectedAiSha8 = expectedVideoSha8(
-    path.join(aiVideosSrcDir, `${mod.video.slug}.mp4`),
-    mod.video.slug,
-  );
+  const expectedAiSha8 = sha8File(path.join(aiVideosSrcDir, `${mod.video.slug}.mp4`));
   assert.equal(
     mod.video.videoUrl,
     `/videos/${mod.video.slug}.mp4?v=${expectedAiSha8}`,
@@ -530,7 +511,17 @@ assert.ok(appTsx.includes('AI_EXPLORER_URL'), 'App.tsx must link to AI_EXPLORER_
 // 12. Strict 11th-grade readability & asset verification for Biology Checks
 const { CONJECTURE_STUDIES, BIOLOGY_CHECKS_SOURCE_POPOVER, VERDICT_TABS } =
   await import('../src/data/conjectures.ts');
-assert.equal(CONJECTURE_STUDIES.length, 15, 'Expected 15 biology check study cards');
+assert.equal(
+  CONJECTURE_STUDIES.length,
+  13,
+  'Expected 13 active biology check cards (9 active preprints across 10 cards + 3 tool case studies; #136 & #322 retracted)',
+);
+for (const retractedId of ['bacterial-trp-iodination', 'human-mitd1-mrna-scars']) {
+  assert.ok(
+    !CONJECTURE_STUDIES.some((s) => s.id === retractedId),
+    `Retracted study must not appear in CONJECTURE_STUDIES: ${retractedId}`,
+  );
+}
 assert.deepEqual(
   VERDICT_TABS.map((t) => t.label),
   ['All', 'Confirmed', 'Narrowed', 'Ruled out'],

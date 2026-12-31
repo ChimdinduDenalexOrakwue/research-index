@@ -518,6 +518,13 @@ main {
   margin-top: 2px;
 }
 
+.section-subnote {
+  margin: 5px 0 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--color-ink-secondary);
+}
+
 .short-label-tag {
   display: inline-flex;
   align-items: center;

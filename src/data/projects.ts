@@ -81,8 +81,8 @@ export const PROJECTS: readonly ProjectItem[] = [
     domainLabel: 'Biology',
     licenseLabel: 'MIT · CC-BY 4.0',
     summary:
-      'Models why antibody medicines stay dissolved or clump using 3D water physics and per-antibody uncertainty blending.',
-    focusLabel: '3D water physics & uncertainty fusion',
+      'Models why antibody medicines stay dissolved or clump using 3D surface charge and water physics.',
+    focusLabel: '3D water & charge physics',
     video: {
       slug: 'thermoab_antibodies',
       title: 'Why Antibodies Clump — and How Physics Keeps Them Separate',
@@ -94,7 +94,7 @@ export const PROJECTS: readonly ProjectItem[] = [
     },
     popover: {
       header: 'THERMOAB · ANTIBODY STABILITY & CLUMPING',
-      body: 'Antibody medicines fail when molecules stick to each other or unfold during storage. ThermoAb pairs three-dimensional surface charge and water-repelling patch physics with per-antibody uncertainty-weighted blending of physics and machine learning to improve accuracy on unfamiliar sequences while letting you inspect how sequence edits shift stability.',
+      body: 'Antibody medicines fail when molecules stick together or unfold in storage. ThermoAb scores three-dimensional surface charge, axial dipoles, and water-repelling patches across clinical antibody datasets. You can test how sequence edits shift stability and self-association risk.',
       metaLabel: 'Paper · License',
       metaValue: 'DOI 10.5281/zenodo.24727880 · MIT',
     },
@@ -128,7 +128,7 @@ export const PROJECTS: readonly ProjectItem[] = [
     },
     popover: {
       header: 'QUANTUM ERROR CODES · TWO-LAYER DESIGNS',
-      body: 'Quantum bits lose information easily, so error codes spread data across many physical qubits using parity checks. This tool explores compact codes on two crossing-free flat layers, cyclic Floquet measurement loops generating 112,102 certified non-commuting logical gate pairs across all 10 non-Abelian codes, and link-aware optical decoding that cuts errors 2.19× on average (up to 25.1×).',
+      body: 'Quantum bits lose data fast, so error codes spread states across many physical qubits using parity checks. This tool explores compact codes on two flat crossing-free layers, four-tile hardware routing, and cyclic measurement loops. On optical links, link-aware decoding cuts X-type errors 2.10× on average (up to 4.41× across 20,000 shots).',
       metaLabel: 'Paper · License',
       metaValue: 'DOI 10.5281/zenodo.24727878 · MIT',
     },
@@ -223,8 +223,8 @@ export const PROJECTS: readonly ProjectItem[] = [
     domainLabel: 'Materials',
     licenseLabel: 'MIT · CC-BY 4.0',
     summary:
-      'Maps how lithium ions hop through solid crystals and shifts trust toward physics on unseen crystal families.',
-    focusLabel: 'Ion-hopping physics & uncertainty fusion',
+      'Maps how lithium ions hop through solid battery crystals using periodic 3D percolation physics.',
+    focusLabel: '3D ion-hopping & percolation physics',
     video: {
       slug: 'solid_electrolytes',
       title: 'How Lithium Ions Hop Through Solid Battery Crystals',
@@ -236,7 +236,7 @@ export const PROJECTS: readonly ProjectItem[] = [
     },
     popover: {
       header: 'SOLID-STATE BATTERIES · ION FLOW & DOPING',
-      body: 'Solid-state batteries replace liquid electrolytes with solid crystals that let lithium ions hop between empty atomic seats. This atlas compares crystal vibrations, doorway spacing, and element substitutions, pairing physical transport priors with uncertainty-weighted blending that automatically falls back to physics on unfamiliar crystal chemistries.',
+      body: 'Solid-state batteries replace flammable liquids with solid crystals that let lithium ions hop between empty sites. This atlas computes exact three-dimensional periodic percolation paths, doorway spacing, and phase stability. Static rankings act as an initial filter before costly dynamic simulations.',
       metaLabel: 'Paper · PyPI',
       metaValue: 'DOI 10.5281/zenodo.24733471 · solid-electrolytes',
     },
@@ -267,7 +267,7 @@ export const PROJECTS: readonly ProjectItem[] = [
     },
     popover: {
       header: 'OPENADMET · DRUG SAFETY & ONE-ATOM CLIFFS',
-      body: 'Changing a single atom or flipping a molecule into its mirror image can abruptly change how the body absorbs, clears, or reacts to a medicine. OpenADMET pairs physical 3D shape, mirror-image handedness scores, and deduplicated splits to map chemical safety cliffs while showing honestly where liver-clearance modeling still faces limits.',
+      body: 'Changing a single atom can abruptly alter how the body absorbs, clears, or reacts to a medicine. OpenADMET pairs 3D physical descriptors, enzyme calibration, and deduplicated splits across 29 drug-safety tasks. It also maps where liver-clearance models still hit noise floors.',
       metaLabel: 'Paper · PyPI',
       metaValue: 'DOI 10.5281/zenodo.24733473 · openadmet-physics',
     },
@@ -292,8 +292,8 @@ export const PROJECTS: readonly ProjectItem[] = [
     licenseLabel: 'MIT',
     statusBadge: 'Partial',
     summary:
-      'Models how brain vessel walls and pumps filter medicines, shifting trust toward physics on unfamiliar drugs.',
-    focusLabel: 'Membrane physics & uncertainty fusion',
+      'Models how brain vessel walls and efflux pumps control which medicines reach brain tissue.',
+    focusLabel: 'Membrane crossing & efflux pumps',
     video: {
       slug: 'bbb_brain_entry',
       title: "How Medicines Cross the Brain's Gatekeepers",
@@ -305,7 +305,7 @@ export const PROJECTS: readonly ProjectItem[] = [
     },
     popover: {
       header: 'BLOOD-BRAIN BARRIER · FREE DRUG ENTRY',
-      body: 'Many brain medicines fail because tightly packed vessel walls and active efflux pumps push drugs right back into the bloodstream. This interactive model separates passive membrane crossing from active pump removal and uses uncertainty-weighted physics blending to stay reliable on unfamiliar polar molecules while the full write-up is in progress.',
+      body: 'Many brain medicines fail because tight vessel walls and active pumps push drugs back into the blood. This interactive model separates passive membrane crossing from active pump removal on a deduplicated rat dataset. Direct human translation remains limited and the write-up is in progress.',
       metaLabel: 'Status · License',
       metaValue: 'In progress · MIT',
     },
@@ -432,8 +432,8 @@ export const PROJECTS: readonly ProjectItem[] = [
     domainLabel: 'Quantum & Math',
     licenseLabel: 'Apache-2.0',
     summary:
-      'Complete formal proofs checked line by line in Lean 4, paired with one-step hindsight proof-step guidance.',
-    focusLabel: 'Lean 4 proofs & hindsight search',
+      'Complete formal proofs checked line by line in Lean 4 and re-verified with an independent Rust checker.',
+    focusLabel: 'Lean 4 & independent Rust checking',
     video: {
       slug: 'erdos_and_lean_proofs',
       title: 'An Ancient Fraction Puzzle and How Computers Check Proofs',
@@ -445,7 +445,7 @@ export const PROJECTS: readonly ProjectItem[] = [
     },
     popover: {
       header: 'LEFTTOSOLVE · MACHINE-CHECKED PROOFS',
-      body: 'Formal proofs and counterexamples in number theory, combinatorics, and geometry from open math problem lists. Every logical step is checked automatically by the Lean 4 proof assistant under standard axioms, alongside a one-step hindsight critic that ranks next proof moves more reliably than multi-step guesswork on deeper theorems.',
+      body: 'Formal proofs and counterexamples in number theory, combinatorics, and geometry compiled from community math problem lists. Every proof is checked by Lean 4 under standard axioms and replayed through an independent Rust kernel checker. Most credited proofs formalize already-settled literature rather than open conjectures.',
       metaLabel: 'Code · License',
       metaValue: 'open-math-agents · Apache-2.0',
     },
@@ -468,11 +468,11 @@ export const PROJECTS: readonly ProjectItem[] = [
     domainLabel: 'AI & Systems',
     licenseLabel: 'MIT · CC-BY 4.0',
     summary:
-      'Interactive browser lab for 2-bit lattice AI, interference-free memory, linear backbones, raw bytes, and exact parallel decoding.',
+      'Interactive browser lab for 2-bit lattice weights, subspace memory, hybrid attention, raw bytes, and exact decoding.',
     focusLabel: 'Compact & continual AI',
     popover: {
       header: 'EFFICIENT LEARNING · INTERACTIVE AI LAB',
-      body: 'A unified browser workspace covering 2-bit lattice weights and 3D hardware blueprints (Tessera), gated interference-free memory (Living Memory), pure linear-time backbones with fused depth recurrence (DualFast), adaptive byte pacing with lattice pattern lookup (IsoBit), and exact parallel decoding with basin-safe training (Equinox).',
+      body: 'A browser workspace covering five efficient AI architectures and their measured failure walls. Explore 2-bit lattice weights (Tessera), subspace memory (Living Memory), and hybrid linear attention (DualFast). Compare them with adaptive byte pacing (IsoBit) and exact parallel decoding (Equinox).',
       metaLabel: 'Explorer · License',
       metaValue: 'denalex-efficient-learning.pages.dev · MIT',
     },
