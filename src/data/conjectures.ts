@@ -13,7 +13,7 @@ export interface VerdictBadge {
 export interface ConjectureLink {
   label: string;
   href: string;
-  kind: 'pdf' | 'tool' | 'figure';
+  kind: 'pdf' | 'tool';
 }
 
 export interface ConjectureStudy {
@@ -32,8 +32,8 @@ export interface ConjectureStudy {
 }
 
 export const BIOLOGY_CHECKS_SOURCE_POPOVER: PopoverSpec = {
-  header: 'INDEPENDENT BIOLOGY CHECKS',
-  body: "Independent physics, chemistry, and public-data checks of biological hypotheses from Anthropic's Genome Gazing catalog. Nine active preprints and three tool case studies are indexed below. Open any question mark for a plain summary of each test and its limits.",
+  header: 'INDEPENDENT HYPOTHESIS TESTS',
+  body: "Independent physics, chemistry, and public-data checks of biological hypotheses from Anthropic's Genome Gazing catalog. Nine active preprints and three tool case studies are indexed below. Open any lightbulb icon for a plain summary of each test and its limits.",
   metaLabel: 'Scope',
   metaValue: '9 active preprints · 3 tool case studies',
 };
@@ -45,7 +45,8 @@ export const CONJECTURE_STUDIES: readonly ConjectureStudy[] = [
     title: 'Viral tags snap protein scissors?',
     verdicts: [{ key: 'phage-split-inteins', label: 'Narrowed', tone: 'constrained' }],
     filterBuckets: ['constrained'],
-    summaryNote: 'Tags fit pockets; catalysis unproven',
+    summaryNote:
+      'Short viral tags fit their partner pockets in 3D, but real splicing still needs lab proof.',
     metricTone: 'constrained',
     thumbnailSrc: '/conjectures/thumb_phage_split_inteins.png',
     fullFigureSrc: '/conjectures/conj306_split_inteins.png',
@@ -59,14 +60,9 @@ export const CONJECTURE_STUDIES: readonly ConjectureStudy[] = [
     },
     links: [
       {
-        label: 'PDF ↗',
+        label: 'Paper',
         href: '/conjectures/Conjecture306_Phage_12aa_SplitInteins.pdf',
         kind: 'pdf',
-      },
-      {
-        label: 'Chart ↗',
-        href: '/conjectures/conj306_split_inteins.png',
-        kind: 'figure',
       },
     ],
   },
@@ -76,7 +72,8 @@ export const CONJECTURE_STUDIES: readonly ConjectureStudy[] = [
     title: 'Jellyfish inverted potassium channels?',
     verdicts: [{ key: 'cnidarian-k-channels', label: 'Narrowed', tone: 'constrained' }],
     filterBuckets: ['constrained'],
-    summaryNote: 'Pore shape matches; selectivity untested',
+    summaryNote:
+      'The four-part pore shape matches potassium channels, but ion flow and triggers are still untested.',
     metricTone: 'constrained',
     thumbnailSrc: '/conjectures/thumb_cnidarian_k_channels.png',
     fullFigureSrc: '/conjectures/conj271_cnidarian_kglur.png',
@@ -84,20 +81,15 @@ export const CONJECTURE_STUDIES: readonly ConjectureStudy[] = [
       '3D ion-channel structure chart comparing jellyfish and coral nerve pores against classic potassium channel geometry.',
     popover: {
       header: 'JELLYFISH POTASSIUM CHANNELS',
-      body: 'Three-dimensional structural checks show jellyfish and coral nerve proteins form symmetric four-part pores resembling potassium-channel geometry. Whether these pores truly select potassium ions or bind signaling peptides remains experimentally open and untested.',
+      body: 'Three-dimensional structural checks show jellyfish and coral nerve proteins form symmetric four-part pores resembling potassium-channel geometry. Whether these pores truly select potassium ions or bind natural chemical triggers remains experimentally open and untested.',
       metaLabel: 'Format',
       metaValue: 'Open PDF report & chart',
     },
     links: [
       {
-        label: 'PDF ↗',
+        label: 'Paper',
         href: '/conjectures/Conjecture271_Cnidarian_LigandGated_K_Channels.pdf',
         kind: 'pdf',
-      },
-      {
-        label: 'Chart ↗',
-        href: '/conjectures/conj271_cnidarian_kglur.png',
-        kind: 'figure',
       },
     ],
   },
@@ -107,7 +99,8 @@ export const CONJECTURE_STUDIES: readonly ConjectureStudy[] = [
     title: 'Heart-gene shift cuts calcium storage?',
     verdicts: [{ key: 'srl-frameshift', label: 'Narrowed', tone: 'constrained' }],
     filterBuckets: ['constrained'],
-    summaryNote: 'Truncated calcium-binding heart protein',
+    summaryNote:
+      'The shortened protein stays mostly intact, but cells make far less of it, lowering heart calcium storage.',
     metricTone: 'constrained',
     thumbnailSrc: '/conjectures/thumb_human_srl_frameshift.png',
     fullFigureSrc: '/conjectures/conj281_srl_biophysics.png',
@@ -115,20 +108,15 @@ export const CONJECTURE_STUDIES: readonly ConjectureStudy[] = [
       'Human genetics and polymer simulation chart analyzing the human sarcalumenin heart-gene frameshift.',
     popover: {
       header: 'HUMAN HEART-GENE SPELLING SHIFT',
-      body: 'A common human DNA spelling shift shortens a calcium-storing heart protein and removes acidic binding repeats. Public human genetics cohorts link this variant to faster heart rates and thicker heart walls, while archaic hominin genomes lacked it. How this variant affects RNA splicing remains experimentally open.',
+      body: 'A common human DNA spelling shift trims a neutral tail from a calcium-storing heart protein, leaving 87.5% of its net charge and 96.2% of its size intact. Cellular calcium buffering drops 64.5% to 67.2% mainly because heart cells make roughly 60% less long-form mRNA while boosting a shorter isoform. Public human genetics cohorts link this variant to faster heart rates and higher risk of thickened heart-muscle disease, while archaic hominin genomes lacked it.',
       metaLabel: 'Format',
       metaValue: 'Open PDF report & chart',
     },
     links: [
       {
-        label: 'PDF ↗',
+        label: 'Paper',
         href: '/conjectures/Conjecture281_Human_SRL_Cardiac_Frameshift.pdf',
         kind: 'pdf',
-      },
-      {
-        label: 'Chart ↗',
-        href: '/conjectures/conj281_srl_biophysics.png',
-        kind: 'figure',
       },
     ],
   },
@@ -138,7 +126,8 @@ export const CONJECTURE_STUDIES: readonly ConjectureStudy[] = [
     title: 'Noncoding RNA hides a mini-protein?',
     verdicts: [{ key: 'linc03112-microprotein', label: 'Narrowed', tone: 'constrained' }],
     filterBuckets: ['constrained'],
-    summaryNote: 'Conserved short gene; pump fit unproven',
+    summaryNote:
+      'Evolution strongly protects this tiny hidden protein, but its claimed calcium-pump role is unproven.',
     metricTone: 'constrained',
     thumbnailSrc: '/conjectures/thumb_linc03112_microprotein.png',
     fullFigureSrc: '/conjectures/conj25_linc03112_serca2.png',
@@ -152,14 +141,9 @@ export const CONJECTURE_STUDIES: readonly ConjectureStudy[] = [
     },
     links: [
       {
-        label: 'PDF ↗',
+        label: 'Paper',
         href: '/conjectures/Conjecture25_Human_LINC03112_SERCA2_Microprotein.pdf',
         kind: 'pdf',
-      },
-      {
-        label: 'Chart ↗',
-        href: '/conjectures/conj25_linc03112_serca2.png',
-        kind: 'figure',
       },
     ],
   },
@@ -169,28 +153,24 @@ export const CONJECTURE_STUDIES: readonly ConjectureStudy[] = [
     title: 'Can sleep MRI catch brain waves?',
     verdicts: [{ key: 'sleep-mri', label: 'Ruled out', tone: 'falsified' }],
     filterBuckets: ['falsified'],
-    summaryNote: 'Scanner drift wipes out claimed signal',
+    summaryNote:
+      'Once slice-by-slice magnetic field noise is removed, the claimed brain-wave signal disappears.',
     metricTone: 'falsified',
     thumbnailSrc: '/conjectures/thumb_sleep_mri.png',
     fullFigureSrc: '/conjectures/conj233_152_audit.png',
     thumbnailAlt:
-      'Chart testing sleep MRI brain-wave signals after removing slice-by-slice magnetic drift.',
+      'Chart testing sleep MRI brain-wave signals after removing slice-by-slice magnetic field shifts.',
     popover: {
       header: 'SLEEP MRI BRAIN-WAVE CHECK',
-      body: 'In public sleep brain scans, removing slice-by-slice magnetic scanner drift removes the claimed brain-wave phase signal. Stronger raw signal also appears in fluid spaces and outer scalp, though normalizing by noise changes that ordering. Standard cortical models remain too noisy to prove direct neural-wave detection.',
+      body: 'In public sleep brain scans, removing fast breathing and head-motion magnetic field shifts aliased across alternating MRI slices wipes out the claimed brain-wave phase signal. Even after noise normalization, neuron-free brain fluid shows the highest signal. Standard cortical models remain too noisy to prove direct neural-wave detection.',
       metaLabel: 'Format',
       metaValue: 'Open PDF report & chart',
     },
     links: [
       {
-        label: 'PDF ↗',
+        label: 'Paper',
         href: '/conjectures/Conjecture233_152_MRI_and_MaternalDuplications.pdf',
         kind: 'pdf',
-      },
-      {
-        label: 'Chart ↗',
-        href: '/conjectures/conj233_152_audit.png',
-        kind: 'figure',
       },
     ],
   },
@@ -200,7 +180,8 @@ export const CONJECTURE_STUDIES: readonly ConjectureStudy[] = [
     title: 'Maternal DNA duplication hotspots?',
     verdicts: [{ key: 'maternal-dna', label: 'Confirmed', tone: 'corroborated' }],
     filterBuckets: ['corroborated'],
-    summaryNote: 'Strongly maternal repeat hotspots',
+    summaryNote:
+      'Short DNA copy hotspots come overwhelmingly from mothers and cluster where gene ends meet.',
     metricTone: 'corroborated',
     thumbnailSrc: '/conjectures/thumb_maternal_dna.png',
     fullFigureSrc: '/conjectures/conj233_152_audit.png',
@@ -208,20 +189,15 @@ export const CONJECTURE_STUDIES: readonly ConjectureStudy[] = [
       'Human genetics chart showing maternal share of short DNA duplication hotspots and clustering at gene ends.',
     popover: {
       header: 'MATERNAL DNA DUPLICATION HOTSPOTS',
-      body: 'In large family mutation records, short DNA duplication hotspots trace strongly to mothers. These clusters gather tightly where neighboring gene tails meet. Because parental ages track closely together, primary tests cannot cleanly separate a maternal-age effect alone.',
+      body: 'In large family mutation records, non-periodic 3-to-4-letter short DNA duplication hotspots trace overwhelmingly to mothers. These clusters gather tightly where neighboring gene tails meet. Because parental ages track closely together, primary tests cannot cleanly separate a maternal-age effect alone.',
       metaLabel: 'Format',
       metaValue: 'Open PDF report & chart',
     },
     links: [
       {
-        label: 'PDF ↗',
+        label: 'Paper',
         href: '/conjectures/Conjecture233_152_MRI_and_MaternalDuplications.pdf',
         kind: 'pdf',
-      },
-      {
-        label: 'Chart ↗',
-        href: '/conjectures/conj233_152_audit.png',
-        kind: 'figure',
       },
     ],
   },
@@ -231,7 +207,8 @@ export const CONJECTURE_STUDIES: readonly ConjectureStudy[] = [
     title: 'How a kidney enzyme adds bromine?',
     verdicts: [{ key: 'erfad-enzyme', label: 'Narrowed', tone: 'constrained' }],
     filterBuckets: ['constrained'],
-    summaryNote: 'Active-site fold matches; docking weak',
+    summaryNote:
+      "The enzyme's shape matches bacterial bromine enzymes, but it lacks their key helper site and docking fails.",
     metricTone: 'constrained',
     thumbnailSrc: '/conjectures/conj292_erfad_qm.png',
     fullFigureSrc: '/conjectures/conj292_erfad_qm.png',
@@ -239,20 +216,15 @@ export const CONJECTURE_STUDIES: readonly ConjectureStudy[] = [
       '3D structure and quantum chemistry check of how a human kidney enzyme might bind tryptophan and add bromine.',
     popover: {
       header: 'HUMAN KIDNEY ENZYME & BROMINE',
-      body: 'Structural alignment shows this human kidney enzyme resembles bacterial bromine-adding enzymes. However, top-ranked peptide docking poses fail to position the target ring cleanly, and accounting for reagent formation costs in water narrows the energy advantage sharply. Full solvated active-site reaction mechanics remain experimentally open.',
+      body: 'Structural alignment shows this human kidney enzyme closely matches bacterial bromine-adding enzymes. However, it lacks their key catalytic lysine site, its pocket is blocked by a bound cofactor, and top-ranked peptide docking poses all fail to position the target ring cleanly. Accounting for reagent formation costs in water also narrows the canonical helper advantage, leaving full active-site reaction mechanics experimentally open.',
       metaLabel: 'Format',
       metaValue: 'Open PDF report & chart',
     },
     links: [
       {
-        label: 'PDF ↗',
+        label: 'Paper',
         href: '/conjectures/Conjecture292_HumanERFAD_Trp6Bromination_QM.pdf',
         kind: 'pdf',
-      },
-      {
-        label: 'Chart ↗',
-        href: '/conjectures/conj292_erfad_qm.png',
-        kind: 'figure',
       },
     ],
   },
@@ -262,7 +234,8 @@ export const CONJECTURE_STUDIES: readonly ConjectureStudy[] = [
     title: 'Do hippos make mini-antibodies?',
     verdicts: [{ key: 'hippo-antibodies', label: 'Narrowed', tone: 'constrained' }],
     filterBuckets: ['constrained'],
-    summaryNote: 'Partway toward mini-antibodies',
+    summaryNote:
+      'Hippo immune chains sit halfway to llama mini-antibodies, trading core stability to stay water-friendly.',
     metricTone: 'constrained',
     thumbnailSrc: '/conjectures/conj111_biophysics.png',
     fullFigureSrc: '/conjectures/conj111_biophysics.png',
@@ -276,14 +249,9 @@ export const CONJECTURE_STUDIES: readonly ConjectureStudy[] = [
     },
     links: [
       {
-        label: 'ThermoAb ↗',
-        href: 'https://thermoab.dev',
+        label: 'ThermoAb case study',
+        href: 'https://thermoab.dev/#case-study',
         kind: 'tool',
-      },
-      {
-        label: 'Chart ↗',
-        href: '/conjectures/conj111_biophysics.png',
-        kind: 'figure',
       },
     ],
   },
@@ -293,7 +261,8 @@ export const CONJECTURE_STUDIES: readonly ConjectureStudy[] = [
     title: 'Where cells stitch broken mRNA?',
     verdicts: [{ key: 'mrna-stitching', label: 'Confirmed', tone: 'corroborated' }],
     filterBuckets: ['corroborated'],
-    summaryNote: 'Real cellular cuts on RNA stems',
+    summaryNote:
+      'Defense enzymes cut open RNA loops, and nearby folded stems hold about one in five broken pairs close for repair.',
     metricTone: 'corroborated',
     thumbnailSrc: '/conjectures/thumb_mrna_stitching.png',
     fullFigureSrc: '/conjectures/conj288_26_rna_physics.png',
@@ -301,20 +270,15 @@ export const CONJECTURE_STUDIES: readonly ConjectureStudy[] = [
       'RNA folding chart showing cellular cut signals and stem-tethered human messenger RNA stitching sites.',
     popover: {
       header: 'CELLULAR MRNA STITCHING SITES',
-      body: 'Direct-RNA sequencing that avoids lab copying enzymes confirms genuine cellular cleavage at active human junctions, ruling out copying artifacts. Stitched junctions also cluster strongly on paired RNA stems that hold both broken ends close together for repair.',
+      body: 'Direct-RNA sequencing that skips lab copying enzymes confirms genuine cellular cleavage at exposed single-stranded RNA loops, ruling out copying artifacts. About one in five broken junctions sits next to a nearby folded RNA stem that holds both cut ends close together for accidental repair, with no reading-frame preservation. Zero-copying statistical power comes mostly from RNA-decay knockout cells, and the repair-enzyme knockout remains untested.',
       metaLabel: 'Tool',
       metaValue: 'ThermoRNA case study',
     },
     links: [
       {
-        label: 'ThermoRNA ↗',
+        label: 'ThermoRNA case study',
         href: 'https://thermorna.com',
         kind: 'tool',
-      },
-      {
-        label: 'Chart ↗',
-        href: '/conjectures/conj288_26_rna_physics.png',
-        kind: 'figure',
       },
     ],
   },
@@ -324,7 +288,8 @@ export const CONJECTURE_STUDIES: readonly ConjectureStudy[] = [
     title: 'Does ancient RNA flip its own switch?',
     verdicts: [{ key: 'ancient-rna-switch', label: 'Ruled out', tone: 'falsified' }],
     filterBuckets: ['falsified'],
-    summaryNote: 'Needs helper proteins to switch',
+    summaryNote:
+      'The chemical edit cannot flip the RNA shape on its own, so helper proteins must run the switch.',
     metricTone: 'falsified',
     thumbnailSrc: '/conjectures/thumb_ancient_rna.png',
     fullFigureSrc: '/conjectures/conj288_26_rna_physics.png',
@@ -338,14 +303,9 @@ export const CONJECTURE_STUDIES: readonly ConjectureStudy[] = [
     },
     links: [
       {
-        label: 'PDF ↗',
+        label: 'Paper',
         href: '/conjectures/Conjecture288_Archaeal_tRNATyr_Psi35_Switch.pdf',
         kind: 'pdf',
-      },
-      {
-        label: 'Chart ↗',
-        href: '/conjectures/conj288_26_rna_physics.png',
-        kind: 'figure',
       },
     ],
   },
@@ -354,8 +314,9 @@ export const CONJECTURE_STUDIES: readonly ConjectureStudy[] = [
     topicLabel: 'Microbial Proteins',
     title: 'Do microbial proteins zip like DNA?',
     verdicts: [{ key: 'microbial-zippers', label: 'Ruled out', tone: 'falsified' }],
-    filterBuckets: ['constrained', 'falsified'],
-    summaryNote: 'Too weak for standalone pairing',
+    filterBuckets: ['falsified'],
+    summaryNote:
+      'None of the 13 pairs zip independently like DNA—virus strands clump and gut strands slip apart.',
     metricTone: 'falsified',
     thumbnailSrc: '/conjectures/conj45_188_thermodynamics.png',
     fullFigureSrc: '/conjectures/conj45_188_thermodynamics.png',
@@ -369,14 +330,9 @@ export const CONJECTURE_STUDIES: readonly ConjectureStudy[] = [
     },
     links: [
       {
-        label: 'ThermoIDP ↗',
-        href: 'https://thermoidp.com',
+        label: 'ThermoIDP case study',
+        href: 'https://thermoidp.com/#case-study',
         kind: 'tool',
-      },
-      {
-        label: 'Chart ↗',
-        href: '/conjectures/conj45_188_thermodynamics.png',
-        kind: 'figure',
       },
     ],
   },
@@ -386,7 +342,8 @@ export const CONJECTURE_STUDIES: readonly ConjectureStudy[] = [
     title: 'Bacterial proteins snap like Lego?',
     verdicts: [{ key: 'split-proteins', label: 'Narrowed', tone: 'constrained' }],
     filterBuckets: ['constrained'],
-    summaryNote: 'Partner sockets fit; solubility neutral',
+    summaryNote:
+      'Natural bacterial sockets snap cleanly onto matching tags in 3D, though pooled solubility gains are flat.',
     metricTone: 'constrained',
     thumbnailSrc: '/conjectures/conj170_complementation.png',
     fullFigureSrc: '/conjectures/conj170_complementation.png',
@@ -400,14 +357,9 @@ export const CONJECTURE_STUDIES: readonly ConjectureStudy[] = [
     },
     links: [
       {
-        label: 'PDF ↗',
+        label: 'Paper',
         href: '/conjectures/Conjecture170_Bacterial_SplitJellyRoll_Complementation.pdf',
         kind: 'pdf',
-      },
-      {
-        label: 'Chart ↗',
-        href: '/conjectures/conj170_complementation.png',
-        kind: 'figure',
       },
     ],
   },
@@ -417,7 +369,8 @@ export const CONJECTURE_STUDIES: readonly ConjectureStudy[] = [
     title: 'Hidden lineages in lab tumor samples?',
     verdicts: [{ key: 'mc38-identity', label: 'Confirmed', tone: 'corroborated' }],
     filterBuckets: ['corroborated'],
-    summaryNote: 'Mixed tumor lineages detected',
+    summaryNote:
+      'Public mouse "colon cancer" samples actually split into five distinct tumor groups, including swapped lines.',
     metricTone: 'corroborated',
     thumbnailSrc: '/conjectures/conj290_mc38_audit.png',
     fullFigureSrc: '/conjectures/conj290_mc38_audit.png',
@@ -425,20 +378,15 @@ export const CONJECTURE_STUDIES: readonly ConjectureStudy[] = [
       'Cancer genetics chart separating public mouse tumor samples into distinct groups and tracing DNA scars to connective tissue.',
     popover: {
       header: 'PUBLIC MOUSE TUMOR IDENTITY AUDIT',
-      body: 'Cross-checking public gene-expression and DNA sequencing archives shows samples sharing one standard mouse colon-cancer label split into multiple distinct tumor lineages, including mislabeled breast and unrelated lines. DNA repair signatures also point the main line toward connective tissue rather than colon lining.',
+      body: 'Cross-checking public gene-expression and DNA sequencing archives shows samples sharing one standard mouse colon-cancer label split into five distinct tumor lineages, including mislabeled breast and unrelated lines. DNA repair signatures rule out normal gut lining, while chromatin patterns point the main line toward connective tissue, with full whole-genome sequencing still needed.',
       metaLabel: 'Format',
       metaValue: 'Open PDF report & chart',
     },
     links: [
       {
-        label: 'PDF ↗',
+        label: 'Paper',
         href: '/conjectures/Conjecture290_Mouse_MC38_TumorIdentity_Audit.pdf',
         kind: 'pdf',
-      },
-      {
-        label: 'Chart ↗',
-        href: '/conjectures/conj290_mc38_audit.png',
-        kind: 'figure',
       },
     ],
   },

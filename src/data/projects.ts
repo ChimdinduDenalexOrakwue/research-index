@@ -1,6 +1,6 @@
 import type { LightboxVideo } from '../components/VideoLightbox.tsx';
 
-export type DomainId = 'all' | 'biology' | 'quantum' | 'materials';
+export type DomainId = 'all' | 'biology' | 'quantum' | 'ai' | 'materials';
 
 export type ProjectDomain = Exclude<DomainId, 'all'>;
 
@@ -96,8 +96,8 @@ export const PROJECTS: readonly ProjectItem[] = [
     popover: {
       header: 'THERMOAB · ANTIBODY STABILITY & CLUMPING',
       body: 'Antibody medicines fail when molecules stick together or unfold in storage. ThermoAb scores three-dimensional surface charge, axial dipoles, and water-repelling patches across clinical antibody datasets. You can test how sequence edits shift stability and self-association risk.',
-      metaLabel: 'Paper · License',
-      metaValue: 'DOI 10.5281/zenodo.24727880 · MIT',
+      metaLabel: 'Paper · PyPI · License',
+      metaValue: 'DOI 10.5281/zenodo.24727880 · thermoab · MIT',
     },
     links: [
       { label: 'Open ↗', href: 'https://thermoab.dev', kind: 'live' },
@@ -162,8 +162,8 @@ export const PROJECTS: readonly ProjectItem[] = [
     popover: {
       header: 'THERMORNA · RNA FOLDING & CIRCULAR RNA',
       body: 'RNA strands fold into paired stems and open loops that control how long genetic messages last inside a cell. ThermoRNA calculates folding energies across temperature changes for both linear strands and closed circular RNAs using exact partition physics.',
-      metaLabel: 'Paper · License',
-      metaValue: 'DOI 10.5281/zenodo.24733469 · MIT',
+      metaLabel: 'Paper · PyPI · License',
+      metaValue: 'DOI 10.5281/zenodo.24733469 · thermorna · MIT',
     },
     links: [
       { label: 'Open ↗', href: 'https://thermorna.com', kind: 'live' },
@@ -200,8 +200,8 @@ export const PROJECTS: readonly ProjectItem[] = [
     popover: {
       header: 'THERMOIDP · FLEXIBLE PROTEINS & DROPLETS',
       body: 'Unlike rigid folded proteins, flexible proteins stay loose like strands of yarn in water. Depending on electric charge patterns and sticky patches, those chains either gather into reversible liquid droplets or lock into harmful tangles. ThermoIDP simulates how mutations shift that balance.',
-      metaLabel: 'Paper · License',
-      metaValue: 'DOI 10.5281/zenodo.24708774 · MIT',
+      metaLabel: 'Paper · PyPI · License',
+      metaValue: 'DOI 10.5281/zenodo.24708774 · thermoidp · MIT',
     },
     links: [
       { label: 'Open ↗', href: 'https://thermoidp.com', kind: 'live' },
@@ -242,7 +242,7 @@ export const PROJECTS: readonly ProjectItem[] = [
       metaValue: 'DOI 10.5281/zenodo.24733471 · solid-electrolytes',
     },
     links: [
-      { label: 'Atlas ↗', href: 'https://solid-electrolytes.pages.dev', kind: 'live' },
+      { label: 'Open ↗', href: 'https://solid-electrolytes.pages.dev', kind: 'live' },
       { label: 'Paper', href: 'https://doi.org/10.5281/zenodo.24733471', kind: 'paper' },
       { label: 'PyPI', href: 'https://pypi.org/project/solid-electrolytes/', kind: 'pypi' },
       { label: 'GitHub', href: 'https://github.com/ChimdinduDenalexOrakwue/solid-electrolytes', kind: 'github' },
@@ -273,7 +273,7 @@ export const PROJECTS: readonly ProjectItem[] = [
       metaValue: 'DOI 10.5281/zenodo.24733473 · openadmet-physics',
     },
     links: [
-      { label: 'Explorer ↗', href: 'https://openadmet-physics.pages.dev', kind: 'live' },
+      { label: 'Open ↗', href: 'https://openadmet-physics.pages.dev', kind: 'live' },
       { label: 'Paper', href: 'https://doi.org/10.5281/zenodo.24733473', kind: 'paper' },
       { label: 'PyPI', href: 'https://pypi.org/project/openadmet-physics/', kind: 'pypi' },
       { label: 'GitHub', href: 'https://github.com/ChimdinduDenalexOrakwue/openadmet-physics', kind: 'github' },
@@ -311,7 +311,7 @@ export const PROJECTS: readonly ProjectItem[] = [
       metaValue: 'DOI 10.5281/zenodo.25245313 · MIT',
     },
     links: [
-      { label: 'Explorer ↗', href: 'https://bbb-kpuu.pages.dev', kind: 'live' },
+      { label: 'Open ↗', href: 'https://bbb-kpuu.pages.dev', kind: 'live' },
       { label: 'Paper', href: 'https://doi.org/10.5281/zenodo.25245313', kind: 'paper' },
       {
         label: 'GitHub',
@@ -345,7 +345,7 @@ export const PROJECTS: readonly ProjectItem[] = [
       metaValue: 'DOI 10.5281/zenodo.24708715 · MIT',
     },
     links: [
-      { label: 'Simulator ↗', href: 'https://huntington-kinetics.pages.dev', kind: 'live' },
+      { label: 'Open ↗', href: 'https://huntington-kinetics.pages.dev', kind: 'live' },
       { label: 'Paper', href: 'https://doi.org/10.5281/zenodo.24708715', kind: 'paper' },
       {
         label: 'GitHub',
@@ -358,8 +358,8 @@ export const PROJECTS: readonly ProjectItem[] = [
     id: 'exact-decode-kernels',
     title: 'GPU AI Serving Kernels',
     tier: 'catalog',
-    domain: 'materials',
-    domainLabel: 'Materials',
+    domain: 'ai',
+    domainLabel: 'AI & Systems',
     licenseLabel: 'MIT · CC-BY 4.0',
     summary: 'Explores memory-bound GPU arithmetic and exact parallel text tokenization.',
     focusLabel: 'Memory-bandwidth GPU kernels',
@@ -379,7 +379,7 @@ export const PROJECTS: readonly ProjectItem[] = [
       metaValue: 'DOI 10.5281/zenodo.25245315 · MIT',
     },
     links: [
-      { label: 'Explorer ↗', href: 'https://exact-decode-kernels.pages.dev', kind: 'live' },
+      { label: 'Open ↗', href: 'https://exact-decode-kernels.pages.dev', kind: 'live' },
       { label: 'Paper', href: 'https://doi.org/10.5281/zenodo.25245315', kind: 'paper' },
       {
         label: 'GitHub',
@@ -413,7 +413,7 @@ export const PROJECTS: readonly ProjectItem[] = [
       metaValue: 'DOI 10.5281/zenodo.24711884 · MIT',
     },
     links: [
-      { label: 'Explorer ↗', href: 'https://combinatorial-certificates.pages.dev', kind: 'live' },
+      { label: 'Open ↗', href: 'https://combinatorial-certificates.pages.dev', kind: 'live' },
       { label: 'Paper', href: 'https://doi.org/10.5281/zenodo.24711884', kind: 'paper' },
       {
         label: 'GitHub',
@@ -453,7 +453,7 @@ export const PROJECTS: readonly ProjectItem[] = [
       metaValue: 'DOI 10.5281/zenodo.25245317 · Apache-2.0',
     },
     links: [
-      { label: 'Explorer ↗', href: 'https://open-math-agents.pages.dev', kind: 'live' },
+      { label: 'Open ↗', href: 'https://open-math-agents.pages.dev', kind: 'live' },
       { label: 'Paper', href: 'https://doi.org/10.5281/zenodo.25245317', kind: 'paper' },
       {
         label: 'GitHub',
@@ -468,7 +468,7 @@ export const PROJECTS: readonly ProjectItem[] = [
     shortLabel: 'AI Explorer',
     tier: 'catalog',
     mark: 'dualfast',
-    domain: 'materials',
+    domain: 'ai',
     domainLabel: 'AI & Systems',
     licenseLabel: 'MIT · CC-BY 4.0',
     summary:
@@ -481,9 +481,8 @@ export const PROJECTS: readonly ProjectItem[] = [
       metaValue: 'DOI 10.5281/zenodo.25373798 · MIT',
     },
     links: [
-      { label: 'Explorer ↗', href: AI_EXPLORER_URL, kind: 'live' },
+      { label: 'Open ↗', href: AI_EXPLORER_URL, kind: 'live' },
       { label: 'Paper', href: AI_PROGRAM_OVERVIEW_DOI_URL, kind: 'paper' },
-      { label: '5 PDFs ↑', href: '#efficient-ai', kind: 'paper' },
       {
         label: 'GitHub',
         href: 'https://github.com/ChimdinduDenalexOrakwue/efficient-learning-lab',
@@ -499,8 +498,16 @@ export const DOMAIN_TABS: readonly DomainTabSpec[] = [
   { id: 'all', label: 'All' },
   { id: 'biology', label: 'Biology' },
   { id: 'quantum', label: 'Quantum & Math' },
-  { id: 'materials', label: 'Materials & AI' },
+  { id: 'ai', label: 'AI & Systems' },
+  { id: 'materials', label: 'Materials' },
 ];
+
+export function filterFeaturedProjects(domain: DomainId): readonly ProjectItem[] {
+  if (domain === 'all') {
+    return FEATURED_PROJECTS;
+  }
+  return PROJECTS.filter((p) => p.domain === domain);
+}
 
 export function filterCatalogProjects(domain: DomainId): readonly ProjectItem[] {
   if (domain === 'all') {

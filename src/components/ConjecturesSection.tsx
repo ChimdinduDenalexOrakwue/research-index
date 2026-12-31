@@ -6,6 +6,7 @@ import {
   type ConjectureStudy,
   type VerdictFilter,
 } from '../data/conjectures.ts';
+import { IconLink } from './IconLink.tsx';
 import { InfoTooltip } from './InfoTooltip.tsx';
 
 export function ConjecturesSection() {
@@ -36,24 +37,20 @@ export function ConjecturesSection() {
           <div className="section-head-copy">
             <div className="section-title-inline">
               <h2 id="conjectures-heading" className="section-title">
-                Biology Checks
+                Hypothesis Tests
               </h2>
               <InfoTooltip
-                icon="question"
                 spec={BIOLOGY_CHECKS_SOURCE_POPOVER}
-                ariaLabel="Source and methods for independent biology checks"
+                ariaLabel="Source and methods for independent hypothesis tests"
                 align="left"
               />
             </div>
-            <p className="section-subnote">
-              Nine active preprints plus three tool case studies.
-            </p>
           </div>
 
           <div
             className="filter-track"
             role="tablist"
-            aria-label="Filter biology checks by result"
+            aria-label="Filter hypothesis tests by result"
           >
             {VERDICT_TABS.map((tab) => {
               const isActive = activeFilter === tab.id;
@@ -74,10 +71,9 @@ export function ConjecturesSection() {
           </div>
         </div>
 
-        <div className="conjecture-grid" role="tabpanel" aria-label="Independent biology checks">
+        <div className="conjecture-grid" role="tabpanel" aria-label="Independent hypothesis tests">
           {visibleStudies.map((study) => {
             const primaryLink = study.links[0];
-            const secondaryLinks = study.links.slice(1);
             return (
               <article
                 key={study.id}
@@ -116,41 +112,23 @@ export function ConjecturesSection() {
 
                   <h3 className="conjecture-title">{study.title}</h3>
 
-                  <div className="metric-tray">
-                    <span className={`metric-lead mono verdict-ink-${study.metricTone}`}>
-                      {study.summaryNote}
-                    </span>
-                    <InfoTooltip
-                      icon="question"
-                      spec={study.popover}
-                      ariaLabel={`Summary, method, and caveats for ${study.title}`}
-                      align="right"
-                    />
-                  </div>
+                  <p className="conjecture-summary">{study.summaryNote}</p>
 
-                  <div className="card-actions conjecture-actions">
-                    {primaryLink && (
-                      <a
-                        href={primaryLink.href}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="quiet-link conjecture-primary-link"
-                      >
-                        {primaryLink.label}
-                      </a>
-                    )}
-                    <div className="secondary-links">
-                      {secondaryLinks.map((link) => (
-                        <a
-                          key={link.label}
-                          href={link.href}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="quiet-link"
-                        >
-                          {link.label}
-                        </a>
-                      ))}
+                  <div className="conjecture-footer">
+                    <div className="card-icon-actions">
+                      {primaryLink && (
+                        <IconLink
+                          href={primaryLink.href}
+                          label={primaryLink.label}
+                          icon="paper"
+                          variant="card"
+                        />
+                      )}
+                      <InfoTooltip
+                        spec={study.popover}
+                        ariaLabel={`Summary, method, and caveats for ${study.title}`}
+                        align="right"
+                      />
                     </div>
                   </div>
                 </div>

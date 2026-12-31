@@ -1,23 +1,23 @@
-import type { DomainId, ProjectItem } from '../data/projects.ts';
+import type { ProjectItem } from '../data/projects.ts';
 import { projectToLightboxVideo } from '../data/projects.ts';
+import { IconLink } from './IconLink.tsx';
 import { InfoTooltip } from './InfoTooltip.tsx';
 import { ProjectMark } from './Marks.tsx';
 import type { LightboxVideo } from './VideoLightbox.tsx';
 
 interface FeaturedCardProps {
   project: ProjectItem;
-  activeDomain: DomainId;
   onPlayVideo: (video: LightboxVideo) => void;
 }
 
-export function FeaturedCard({ project, activeDomain, onPlayVideo }: FeaturedCardProps) {
-  const isDimmed = activeDomain !== 'all' && project.domain !== activeDomain;
+export function FeaturedCard({ project, onPlayVideo }: FeaturedCardProps) {
   const primaryLink = project.links.find((l) => l.kind === 'live');
-  const secondaryLinks = project.links.filter((l) => l.kind !== 'live');
+  const paperLink = project.links.find((l) => l.kind === 'paper');
+  const githubLink = project.links.find((l) => l.kind === 'github');
 
   return (
     <article
-      className={`featured-card domain-${project.domain}${isDimmed ? ' is-dimmed' : ''}`}
+      className={`featured-card domain-${project.domain}`}
       data-project-id={project.id}
       data-domain={project.domain}
     >
@@ -38,7 +38,12 @@ export function FeaturedCard({ project, activeDomain, onPlayVideo }: FeaturedCar
           </div>
         </div>
         <div className="featured-head-badges">
-          <span className={`domain-tag domain-tag-${project.domain} mono`}>{project.domainLabel}</span>
+          <span className={`domain-tag domain-tag-${project.domain} mono`}>
+            {project.domainLabel}
+          </span>
+          {project.statusBadge === 'Partial' && (
+            <span className="status-tag status-tag-partial mono">In progress</span>
+          )}
         </div>
       </div>
 
@@ -76,18 +81,6 @@ export function FeaturedCard({ project, activeDomain, onPlayVideo }: FeaturedCar
         </button>
       )}
 
-      <div className="metric-tray">
-        <span className={`metric-lead mono metric-accent-${project.domain}`}>
-          {project.focusLabel}
-        </span>
-        <InfoTooltip
-          icon="question"
-          spec={project.popover}
-          ariaLabel={`Technical details for ${project.title}`}
-          align="right"
-        />
-      </div>
-
       <div className="card-actions">
         {primaryLink && (
           <a
@@ -96,21 +89,31 @@ export function FeaturedCard({ project, activeDomain, onPlayVideo }: FeaturedCar
             rel="noreferrer"
             className="primary-btn"
           >
-            {primaryLink.label}
+            Open ↗
           </a>
         )}
-        <div className="secondary-links">
-          {secondaryLinks.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              target="_blank"
-              rel="noreferrer"
-              className="quiet-link"
-            >
-              {link.label}
-            </a>
-          ))}
+        <div className="card-icon-actions">
+          {paperLink && (
+            <IconLink
+              href={paperLink.href}
+              label="Paper"
+              icon="paper"
+              variant="card"
+            />
+          )}
+          {githubLink && (
+            <IconLink
+              href={githubLink.href}
+              label="GitHub"
+              icon="github"
+              variant="card"
+            />
+          )}
+          <InfoTooltip
+            spec={project.popover}
+            ariaLabel={`Technical details for ${project.title}`}
+            align="right"
+          />
         </div>
       </div>
     </article>

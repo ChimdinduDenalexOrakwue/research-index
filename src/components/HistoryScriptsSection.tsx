@@ -1,4 +1,5 @@
 import { HISTORY_SCRIPT_VIDEOS } from '../data/historyScripts.ts';
+import { IconLink } from './IconLink.tsx';
 import { InfoTooltip } from './InfoTooltip.tsx';
 import type { LightboxVideo } from './VideoLightbox.tsx';
 
@@ -57,31 +58,25 @@ export function HistoryScriptsSection({ onPlayVideo }: HistoryScriptsSectionProp
               </button>
 
               <div className="history-card-body">
-                <h3 className="history-card-title">{item.video.title}</h3>
-                <div className="history-card-foot">
-                  <span className="history-card-caption mono">{item.caption}</span>
-                  <InfoTooltip
-                    icon="question"
-                    spec={item.popover}
-                    ariaLabel={`Primary-source details for ${item.video.title}`}
-                    align="right"
-                  />
-                </div>
-                {item.links && item.links.length > 0 && (
-                  <div className="history-card-links">
+                <div className="history-card-row">
+                  <h3 className="history-card-title">{item.video.title}</h3>
+                  <div className="card-icon-actions">
                     {item.links.map((link) => (
-                      <a
+                      <IconLink
                         key={link.href}
                         href={link.href}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="ai-paper-link"
-                      >
-                        {link.label}
-                      </a>
+                        label={link.label}
+                        icon="paper"
+                        variant="card"
+                      />
                     ))}
+                    <InfoTooltip
+                      spec={item.popover}
+                      ariaLabel={`Primary-source details for ${item.video.title}`}
+                      align="right"
+                    />
                   </div>
-                )}
+                </div>
               </div>
             </article>
           ))}

@@ -13,7 +13,7 @@ export interface HistoryScriptVideoItem {
   posterAlt: string;
   video: LightboxVideo;
   popover: PopoverSpec;
-  links?: readonly HistoryScriptLink[];
+  links: readonly HistoryScriptLink[];
 }
 
 export const HISTORY_SCRIPT_VIDEOS: readonly HistoryScriptVideoItem[] = [
@@ -35,9 +35,12 @@ export const HISTORY_SCRIPT_VIDEOS: readonly HistoryScriptVideoItem[] = [
     popover: {
       header: '1520 ITALIAN SECRET LETTER · CIPHER CHECK',
       body: "Alfonso Cistarelli wrote coded diplomatic letters in 1520 using numbered symbols stepped systematically across the alphabet. Comparing letter-pair statistics against randomized alphabet shuffles validates the recovered key across a second independent letter while marking damaged symbols honestly as uncertain.",
-      metaLabel: 'Method',
-      metaValue: 'Permutation controls · Renaissance archive',
+      metaLabel: 'Paper · Method',
+      metaValue: 'Research note PDF · Permutation controls',
     },
+    links: [
+      { label: '1520 Cipher paper', href: '/papers/Cistarelli_1520_Cipher_v1.pdf' },
+    ],
   },
   {
     id: 'ancient-scripts-khipu',
@@ -61,8 +64,8 @@ export const HISTORY_SCRIPT_VIDEOS: readonly HistoryScriptVideoItem[] = [
       metaValue: 'DOI 10.5281/zenodo.25245328 · 24414036',
     },
     links: [
-      { label: 'Khipu DOI ↗', href: 'https://doi.org/10.5281/zenodo.25245328' },
-      { label: 'Short Notes DOI ↗', href: 'https://doi.org/10.5281/zenodo.24414036' },
+      { label: 'Inka Khipu paper', href: 'https://doi.org/10.5281/zenodo.25245328' },
+      { label: 'Short Notes', href: 'https://doi.org/10.5281/zenodo.24414036' },
     ],
   },
 ];

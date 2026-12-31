@@ -1,14 +1,13 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import type { PopoverSpec } from '../data/projects.ts';
-import { InfoIcon, QuestionIcon } from './Marks.tsx';
+import { LightbulbIcon } from './Marks.tsx';
 
 interface InfoTooltipProps {
   spec: PopoverSpec;
   ariaLabel: string;
   align?: 'left' | 'right' | 'center';
   darkSurface?: boolean;
-  icon?: 'info' | 'question';
 }
 
 export function InfoTooltip({
@@ -16,7 +15,6 @@ export function InfoTooltip({
   ariaLabel,
   align = 'left',
   darkSurface = false,
-  icon = 'question',
 }: InfoTooltipProps) {
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
@@ -155,7 +153,7 @@ export function InfoTooltip({
           });
         }}
       >
-        {icon === 'question' ? <QuestionIcon /> : <InfoIcon />}
+        <LightbulbIcon size={16} />
       </button>
       {open &&
         typeof document !== 'undefined' &&

@@ -85,15 +85,15 @@ const expectedIds = [
 ];
 assert.deepEqual(idMatches, expectedIds, 'Project IDs must match expected 12 projects in exact order');
 
-// 3. Domain counts check (6 biology, 3 quantum, 3 materials/AI = 12)
-const domainCounts = { biology: 0, quantum: 0, materials: 0 };
-for (const m of projectsBlock.matchAll(/domain:\s*'(biology|quantum|materials)'/g)) {
+// 3. Domain counts check (6 biology, 3 quantum, 2 ai, 1 materials = 12)
+const domainCounts = { biology: 0, quantum: 0, ai: 0, materials: 0 };
+for (const m of projectsBlock.matchAll(/domain:\s*'(biology|quantum|ai|materials)'/g)) {
   domainCounts[m[1]] += 1;
 }
 assert.deepEqual(
   domainCounts,
-  { biology: 6, quantum: 3, materials: 3 },
-  'Domain counts must be Biology=6, Quantum=3, Materials & AI=3 (total 12)',
+  { biology: 6, quantum: 3, ai: 2, materials: 1 },
+  'Domain counts must be Biology=6, Quantum=3, AI & Systems=2, Materials=1 (total 12)',
 );
 
 // 4. Tier counts check (4 featured, 8 catalog)
@@ -183,6 +183,7 @@ const {
   FEATURED_PROJECTS,
   PROJECTS,
   filterCatalogProjects,
+  filterFeaturedProjects,
 } = await import('../src/data/projects.ts');
 
 assert.equal(AI_EXPLORER_URL, 'https://denalex-efficient-learning.pages.dev');
@@ -207,8 +208,8 @@ assert.ok(
 assert.ok(!appTsx.includes('stat-strip'), 'App.tsx must not render a hero marketing KPI stat-strip');
 assert.deepEqual(
   DOMAIN_TABS.map((t) => t.label),
-  ['All', 'Biology', 'Quantum & Math', 'Materials & AI'],
-  'DOMAIN_TABS must use clean unnumbered labels',
+  ['All', 'Biology', 'Quantum & Math', 'AI & Systems', 'Materials'],
+  'DOMAIN_TABS must use clean 5-option unnumbered labels',
 );
 
 const liveLinks = PROJECTS.flatMap((p) => p.links.filter((l) => l.kind === 'live'));
@@ -370,6 +371,21 @@ const expectedScienceProjectVideos = [
 
 const scienceVideosSrcDir = path.resolve(ROOT, '..', 'videos');
 const aiVideosSrcDir = path.resolve(ROOT, '..', '..', 'efficient_learning_lab', 'videos');
+const { VIDEO_ETAGS } = await import('../functions/videos/videoSizes.ts');
+
+function expectedVideoSha8(srcDir, slug) {
+  const fileName = `${slug}.mp4`;
+  const etag = VIDEO_ETAGS[fileName];
+  assert.ok(etag, `Missing VIDEO_ETAGS entry for ${fileName}`);
+  const etagSha8 = etag.replace(/"/g, '').slice(0, 8);
+  const srcPath = path.join(srcDir, fileName);
+  if (fs.existsSync(srcPath)) {
+    const diskSha8 = sha8File(srcPath);
+    assert.equal(diskSha8, etagSha8, `VIDEO_ETAGS mismatch vs disk MP4 for ${fileName}`);
+    return diskSha8;
+  }
+  return etagSha8;
+}
 
 for (const [id, slug, duration] of expectedScienceProjectVideos) {
   const proj = PROJECTS.find((p) => p.id === id);
@@ -377,7 +393,7 @@ for (const [id, slug, duration] of expectedScienceProjectVideos) {
   assert.equal(proj.video.slug, slug, `Unexpected video slug for ${id}`);
   assert.equal(proj.video.duration, duration, `Unexpected video duration for ${id}`);
   assert.equal(proj.video.posterSrc, `/videos/${slug}.jpg`);
-  const expectedSha8 = sha8File(path.join(scienceVideosSrcDir, `${slug}.mp4`));
+  const expectedSha8 = expectedVideoSha8(scienceVideosSrcDir, slug);
   assert.equal(proj.video.videoUrl, `/videos/${slug}.mp4?v=${expectedSha8}`);
   assert.equal(proj.video.captionsSrc, `/videos/${slug}.vtt`);
 }
@@ -391,9 +407,19 @@ assert.deepEqual(
   'HISTORY_SCRIPT_VIDEOS must contain both history/ancient scripts videos with exact durations',
 );
 for (const item of HISTORY_SCRIPT_VIDEOS) {
-  const expectedSha8 = sha8File(path.join(scienceVideosSrcDir, `${item.video.slug}.mp4`));
+  const expectedSha8 = expectedVideoSha8(scienceVideosSrcDir, item.video.slug);
   assert.equal(item.video.videoUrl, `/videos/${item.video.slug}.mp4?v=${expectedSha8}`);
 }
+const cipherHistory = HISTORY_SCRIPT_VIDEOS.find((h) => h.id === 'italian-cipher-1520');
+assert.deepEqual(
+  (cipherHistory?.links ?? []).map((l) => l.href),
+  ['/papers/Cistarelli_1520_Cipher_v1.pdf'],
+  'italian-cipher-1520 must link to /papers/Cistarelli_1520_Cipher_v1.pdf',
+);
+assert.ok(
+  fs.existsSync(path.join(ROOT, 'public/papers/Cistarelli_1520_Cipher_v1.pdf')),
+  'public/papers/Cistarelli_1520_Cipher_v1.pdf must exist',
+);
 const khipuHistory = HISTORY_SCRIPT_VIDEOS.find((h) => h.id === 'ancient-scripts-khipu');
 assert.deepEqual(
   (khipuHistory?.links ?? []).map((l) => l.href),
@@ -432,7 +458,7 @@ for (const slug of all18Slugs) {
 }
 
 for (const mod of AI_PAPER_MODULES) {
-  const expectedAiSha8 = sha8File(path.join(aiVideosSrcDir, `${mod.video.slug}.mp4`));
+  const expectedAiSha8 = expectedVideoSha8(aiVideosSrcDir, mod.video.slug);
   assert.equal(
     mod.video.videoUrl,
     `/videos/${mod.video.slug}.mp4?v=${expectedAiSha8}`,
@@ -518,21 +544,46 @@ assert.deepEqual(
 );
 assert.equal(filterCatalogProjects('biology').length, 6, 'Biology filter must return 6 projects');
 assert.equal(filterCatalogProjects('quantum').length, 3, 'Quantum & Math filter must return 3 projects');
-assert.equal(filterCatalogProjects('materials').length, 3, 'Materials & AI filter must return 3 projects');
+assert.equal(filterCatalogProjects('ai').length, 2, 'AI & Systems filter must return 2 projects');
+assert.equal(filterCatalogProjects('materials').length, 1, 'Materials filter must return 1 project');
+assert.equal(filterFeaturedProjects('all').length, 4, 'Featured All must return 4 featured projects');
+assert.equal(filterFeaturedProjects('biology').length, 6, 'Featured Biology filter must return 6 matching projects');
+assert.equal(filterFeaturedProjects('quantum').length, 3, 'Featured Quantum & Math filter must return 3 matching projects');
+assert.equal(filterFeaturedProjects('ai').length, 2, 'Featured AI & Systems filter must return 2 matching projects');
+assert.equal(filterFeaturedProjects('materials').length, 1, 'Featured Materials filter must return 1 matching project');
 
 assert.match(appTsx, /href="#tools"[\s\S]*?>\s*Featured\s*<\/a>/, 'Primary nav must label #tools as Featured');
 assert.match(appTsx, /href="#catalog"[\s\S]*?>\s*Catalog\s*<\/a>/, 'Primary nav must label #catalog as Catalog');
-assert.match(
-  appTsx,
-  /href="#conjectures"[\s\S]*?>\s*Biology Checks\s*<\/a>/,
-  'Primary nav must label #conjectures as Biology Checks',
-);
-assert.match(appTsx, /href="#code"[\s\S]*?>\s*Code\s*<\/a>/, 'Primary nav must label #code as Code');
-assert.ok(appTsx.includes('AI_EXPLORER_URL'), 'App.tsx must link to AI_EXPLORER_URL');
+for (const bannedHeader of ['ProjectSwitcher', 'TechnicalNotesDrawer', 'AI Explorer', 'Efficient AI', 'Biology Checks', 'href="#code"']) {
+  assert.ok(!appTsx.includes(bannedHeader), `App.tsx header must not include removed element: ${bannedHeader}`);
+}
+const footerTsx = fs.readFileSync(path.join(ROOT, 'src/components/Footer.tsx'), 'utf8');
+assert.ok(!footerTsx.includes('AI_EXPLORER_URL') && !footerTsx.includes('AI Explorer'), 'Footer must not render AI Explorer');
+assert.ok(!effSectionTsx.includes('Sandbox ↗'), 'EfficientLearningSection must not render Sandbox links');
+const packagesTsx = fs.readFileSync(path.join(ROOT, 'src/components/PackagesBar.tsx'), 'utf8');
+assert.ok(!packagesTsx.includes('>terminal<'), 'PackagesBar must not render terminal wording');
+const conjTsx = fs.readFileSync(path.join(ROOT, 'src/components/ConjecturesSection.tsx'), 'utf8');
+assert.ok(conjTsx.includes('Hypothesis Tests'), 'ConjecturesSection must be titled Hypothesis Tests');
+assert.ok(!conjTsx.includes('Biology Checks'), 'ConjecturesSection must not use old Biology Checks title');
+assert.ok(!conjTsx.includes('metric-tray'), 'ConjecturesSection must not render metric-tray monospace boxes');
 
-// 12. Strict 11th-grade readability & asset verification for Biology Checks
-const { CONJECTURE_STUDIES, BIOLOGY_CHECKS_SOURCE_POPOVER, VERDICT_TABS } =
+// 12. Strict 11th-grade readability & asset verification for Hypothesis Tests
+const { CONJECTURE_STUDIES, BIOLOGY_CHECKS_SOURCE_POPOVER, VERDICT_TABS, filterConjectureStudies } =
   await import('../src/data/conjectures.ts');
+assert.ok(
+  !filterConjectureStudies('constrained').some((s) => s.id === 'microbial-protein-zippers'),
+  'Ruled out card (microbial-protein-zippers) must not appear in Narrowed filter bucket',
+);
+assert.ok(
+  filterConjectureStudies('falsified').some((s) => s.id === 'microbial-protein-zippers'),
+  'microbial-protein-zippers must appear in Ruled out filter bucket',
+);
+for (const study of CONJECTURE_STUDIES) {
+  assert.ok(
+    !study.links.some((l) => l.label.includes('Chart')),
+    `Hypothesis test card must not include Chart link (${study.id})`,
+  );
+}
 assert.equal(
   CONJECTURE_STUDIES.length,
   13,

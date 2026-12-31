@@ -2,31 +2,33 @@ import { useCallback, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { CatalogSection } from './components/CatalogSection.tsx';
 import { ConjecturesSection } from './components/ConjecturesSection.tsx';
+import { DomainFilterMenu } from './components/DomainFilterMenu.tsx';
 import { EfficientLearningSection } from './components/EfficientLearningSection.tsx';
 import { FeaturedCard } from './components/FeaturedCard.tsx';
 import { Footer } from './components/Footer.tsx';
 import { HistoryScriptsSection } from './components/HistoryScriptsSection.tsx';
-import { GitHubIcon, OrcidIcon } from './components/Marks.tsx';
+import { IconLink } from './components/IconLink.tsx';
+import { OrcidIcon } from './components/Marks.tsx';
 import { PackagesBar } from './components/PackagesBar.tsx';
-import { ProjectSwitcher } from './components/ProjectSwitcher.tsx';
-import { TechnicalNotesDrawer } from './components/TechnicalNotesDrawer.tsx';
 import { VideoLightbox, type LightboxVideo } from './components/VideoLightbox.tsx';
 import {
-  AI_EXPLORER_URL,
   AUTHOR_LEGAL_NAME,
   AUTHOR_NAME,
   EXTERNAL_PROFILES,
-  FEATURED_PROJECTS,
+  filterFeaturedProjects,
   type DomainId,
 } from './data/projects.ts';
 
-type ActiveNav = 'tools' | 'efficient-ai' | 'catalog' | 'conjectures' | 'code';
+type ActiveNav = 'tools' | 'catalog';
 
 export function App() {
   const [activeNav, setActiveNav] = useState<ActiveNav>('tools');
-  const [activeDomain, setActiveDomain] = useState<DomainId>('all');
+  const [featuredDomain, setFeaturedDomain] = useState<DomainId>('all');
+  const [catalogDomain, setCatalogDomain] = useState<DomainId>('all');
   const [activeVideo, setActiveVideo] = useState<LightboxVideo | null>(null);
   const lightboxVideoRef = useRef<HTMLVideoElement | null>(null);
+
+  const visibleFeatured = filterFeaturedProjects(featuredDomain);
 
   const handleOpenVideo = useCallback((video: LightboxVideo) => {
     flushSync(() => {
@@ -54,7 +56,8 @@ export function App() {
             className="wordmark"
             onClick={() => {
               setActiveNav('tools');
-              setActiveDomain('all');
+              setFeaturedDomain('all');
+              setCatalogDomain('all');
             }}
           >
             {AUTHOR_NAME}
@@ -70,47 +73,17 @@ export function App() {
                 Featured
               </a>
               <a
-                href="#efficient-ai"
-                className={`nav-link${activeNav === 'efficient-ai' ? ' active' : ''}`}
-                onClick={() => setActiveNav('efficient-ai')}
-              >
-                Efficient AI
-              </a>
-              <a
                 href="#catalog"
                 className={`nav-link${activeNav === 'catalog' ? ' active' : ''}`}
                 onClick={() => setActiveNav('catalog')}
               >
                 Catalog
               </a>
-              <a
-                href="#conjectures"
-                className={`nav-link${activeNav === 'conjectures' ? ' active' : ''}`}
-                onClick={() => setActiveNav('conjectures')}
-              >
-                Biology Checks
-              </a>
-              <a
-                href="#code"
-                className={`nav-link${activeNav === 'code' ? ' active' : ''}`}
-                onClick={() => setActiveNav('code')}
-              >
-                Code
-              </a>
             </nav>
 
             <span className="header-vrule" aria-hidden="true" />
 
             <div className="header-profiles">
-              <ProjectSwitcher currentId="hub" />
-              <a
-                href={AI_EXPLORER_URL}
-                target="_blank"
-                rel="noreferrer"
-                className="header-ext-link header-ai-link"
-              >
-                <span>AI Explorer ↗</span>
-              </a>
               <a
                 href={EXTERNAL_PROFILES.orcid}
                 target="_blank"
@@ -121,20 +94,16 @@ export function App() {
                 <OrcidIcon />
                 <span>ORCID</span>
               </a>
-              <a
+              <IconLink
                 href={EXTERNAL_PROFILES.github}
-                target="_blank"
-                rel="noreferrer"
-                className="header-ext-link"
-              >
-                <GitHubIcon />
-                <span>GitHub</span>
-              </a>
+                label="GitHub"
+                icon="github"
+                variant="header"
+              />
             </div>
           </div>
 
           <div className="header-mobile-right">
-            <ProjectSwitcher currentId="hub" compact />
             <a
               href={EXTERNAL_PROFILES.orcid}
               target="_blank"
@@ -144,15 +113,12 @@ export function App() {
             >
               ORCID
             </a>
-            <a
+            <IconLink
               href={EXTERNAL_PROFILES.github}
-              target="_blank"
-              rel="noreferrer"
-              className="mobile-ext-icon"
-              aria-label="GitHub profile"
-            >
-              <GitHubIcon />
-            </a>
+              label="GitHub"
+              icon="github"
+              variant="header"
+            />
           </div>
         </div>
       </header>
@@ -180,14 +146,19 @@ export function App() {
                   Featured
                 </h2>
               </div>
+              <DomainFilterMenu
+                activeDomain={featuredDomain}
+                onSelectDomain={setFeaturedDomain}
+                ariaLabel="Filter featured projects by research domain"
+                dataScope="featured"
+              />
             </div>
 
             <div className="featured-grid">
-              {FEATURED_PROJECTS.map((project) => (
+              {visibleFeatured.map((project) => (
                 <FeaturedCard
                   key={project.id}
                   project={project}
-                  activeDomain={activeDomain}
                   onPlayVideo={handleOpenVideo}
                 />
               ))}
@@ -195,19 +166,17 @@ export function App() {
           </div>
         </section>
 
-        <EfficientLearningSection activeDomain={activeDomain} onPlayVideo={handleOpenVideo} />
+        <EfficientLearningSection onPlayVideo={handleOpenVideo} />
 
         <CatalogSection
-          activeDomain={activeDomain}
-          onSelectDomain={setActiveDomain}
+          activeDomain={catalogDomain}
+          onSelectDomain={setCatalogDomain}
           onPlayVideo={handleOpenVideo}
         />
 
         <HistoryScriptsSection onPlayVideo={handleOpenVideo} />
 
         <ConjecturesSection />
-
-        <TechnicalNotesDrawer />
 
         <PackagesBar />
       </main>

@@ -202,27 +202,70 @@ export function ProjectMark({ mark, size = 40, className }: { mark: MarkId; size
   }
 }
 
-export function InfoIcon() {
+export function LightbulbIcon({ size = 16 }: { size?: number }) {
   return (
-    <svg className="info-svg" width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-      <circle cx="8" cy="8" r="6.5" stroke="currentColor" strokeWidth="1.35" />
-      <line x1="8" y1="7.2" x2="8" y2="11.2" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" />
-      <circle cx="8" cy="4.8" r="0.65" fill="currentColor" />
+    <svg className="info-svg" width={size} height={size} viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path
+        d="M5.75 11.1C5.75 10.05 5.15 9.42 4.55 8.68C3.95 7.94 3.6 7.08 3.6 6.1C3.6 3.65 5.55 1.75 8 1.75C10.45 1.75 12.4 3.65 12.4 6.1C12.4 7.08 12.05 7.94 11.45 8.68C10.85 9.42 10.25 10.05 10.25 11.1"
+        stroke="currentColor"
+        strokeWidth="1.35"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <line x1="5.85" y1="11.35" x2="10.15" y2="11.35" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+      <line x1="6.35" y1="13.05" x2="9.65" y2="13.05" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+      <line x1="7.1" y1="14.55" x2="8.9" y2="14.55" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
     </svg>
   );
 }
 
-export function QuestionIcon() {
+export function PaperIcon({ size = 16 }: { size?: number }) {
   return (
-    <svg className="info-svg" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-      <circle cx="8" cy="8" r="6.5" stroke="currentColor" strokeWidth="1.35" />
+    <svg width={size} height={size} viewBox="0 0 16 16" fill="none" aria-hidden="true">
       <path
-        d="M6.2 6.1C6.2 5.1 7 4.4 8.05 4.4C9.1 4.4 9.85 5.05 9.85 5.95C9.85 6.75 9.35 7.2 8.65 7.6C8.15 7.9 7.95 8.2 7.95 8.8V9.2"
+        d="M3.25 1.75H9.55L12.75 4.95V14.25H3.25V1.75Z"
         stroke="currentColor"
-        strokeWidth="1.3"
-        strokeLinecap="round"
+        strokeWidth="1.35"
+        strokeLinejoin="miter"
       />
-      <circle cx="8" cy="11.35" r="0.7" fill="currentColor" />
+      <path d="M9.35 1.9V5.1H12.55" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="miter" />
+      <line x1="5.4" y1="7.7" x2="10.6" y2="7.7" stroke="currentColor" strokeWidth="1.25" strokeLinecap="square" />
+      <line x1="5.4" y1="10.1" x2="10.6" y2="10.1" stroke="currentColor" strokeWidth="1.25" strokeLinecap="square" />
+      <line x1="5.4" y1="12.2" x2="8.6" y2="12.2" stroke="currentColor" strokeWidth="1.25" strokeLinecap="square" />
+    </svg>
+  );
+}
+
+export function FilterFunnelIcon({ size = 14 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path
+        d="M2.25 3.25H13.75L9.45 8.2V12.6L6.55 13.75V8.2L2.25 3.25Z"
+        stroke="currentColor"
+        strokeWidth="1.35"
+        strokeLinejoin="miter"
+      />
+    </svg>
+  );
+}
+
+export function ChevronDownIcon({ size = 11, className }: { size?: number; className?: string }) {
+  return (
+    <svg className={className} width={size} height={size} viewBox="0 0 12 12" fill="none" aria-hidden="true">
+      <path
+        d="M2.5 4.25L6 7.75L9.5 4.25"
+        stroke="currentColor"
+        strokeWidth="1.4"
+        strokeLinecap="square"
+      />
+    </svg>
+  );
+}
+
+export function CheckSmallIcon({ size = 13 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path d="M3.2 8.4L6.4 11.6L12.8 4.8" stroke="currentColor" strokeWidth="1.7" strokeLinecap="square" />
     </svg>
   );
 }
@@ -243,9 +286,9 @@ export function OrcidIcon() {
   );
 }
 
-export function GitHubIcon() {
+export function GitHubIcon({ size = 16 }: { size?: number }) {
   return (
-    <svg width="14.5" height="14.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
       <path d="M12 1.5C6.2 1.5 1.5 6.2 1.5 12c0 4.64 3.01 8.57 7.18 9.96.52.1.72-.23.72-.5 0-.25-.01-1.08-.01-1.96-2.92.64-3.54-1.24-3.54-1.24-.48-1.21-1.17-1.53-1.17-1.53-.96-.65.07-.64.07-.64 1.06.08 1.62 1.09 1.62 1.09.94 1.61 2.47 1.15 3.07.88.09-.68.37-1.15.67-1.41-2.33-.27-4.78-1.17-4.78-5.19 0-1.15.41-2.08 1.08-2.82-.11-.26-.47-1.34.1-2.79 0 0 .88-.28 2.89 1.08a10.05 10.05 0 0 1 5.26 0c2-1.36 2.88-1.08 2.88-1.08.58 1.45.22 2.53.11 2.79.67.74 1.08 1.67 1.08 2.82 0 4.03-2.46 4.92-4.8 5.18.38.33.72.97.72 1.96 0 1.42-.01 2.56-.01 2.91 0 .28.19.61.73.5A10.51 10.51 0 0 0 22.5 12c0-5.8-4.7-10.5-10.5-10.5Z" />
     </svg>
   );
@@ -271,9 +314,9 @@ export function ZenodoDocIcon() {
   );
 }
 
-export function XLogoIcon() {
+export function XLogoIcon({ size = 15 }: { size?: number }) {
   return (
-    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
       <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.45-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77Z" />
     </svg>
   );

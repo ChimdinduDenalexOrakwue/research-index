@@ -72,29 +72,20 @@ export function PackagesBar() {
       <div className="container">
         <div className="packages-grid">
           <div className="packages-copy">
-            <h2 id="packages-heading" className="section-title">
-              Run locally
-            </h2>
+            <div className="section-title-inline">
+              <h2 id="packages-heading" className="section-title">
+                Run locally
+              </h2>
+              <InfoTooltip
+                spec={PACKAGES_POPOVER}
+                ariaLabel="Published Python and Rust packages"
+                align="left"
+              />
+            </div>
           </div>
 
           <div className="terminal-box">
             <div className="terminal-chrome">
-              <div className="terminal-chrome-left">
-                <span className="terminal-markers" aria-hidden="true">
-                  <span className="terminal-sq" />
-                  <span className="terminal-sq" />
-                  <span className="terminal-sq" />
-                </span>
-                <span className="terminal-title mono">terminal</span>
-                <InfoTooltip
-                  darkSurface
-                  icon="question"
-                  spec={PACKAGES_POPOVER}
-                  ariaLabel="Published Python and Rust packages"
-                  align="left"
-                />
-              </div>
-
               <div className="terminal-switcher" role="tablist" aria-label="Package installer">
                 {INSTALL_OPTIONS.map((opt) => {
                   const isActive = pkgManager === opt.id;

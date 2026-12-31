@@ -4,26 +4,21 @@ import {
   AI_PAPER_MODULES,
   AI_PROGRAM_OVERVIEW_DOI_URL,
 } from '../data/efficientLearning.ts';
-import { AI_EXPLORER_URL, type DomainId } from '../data/projects.ts';
+import { AI_EXPLORER_URL } from '../data/projects.ts';
+import { IconLink } from './IconLink.tsx';
 import { InfoTooltip } from './InfoTooltip.tsx';
 import { DualFastMark } from './Marks.tsx';
 import type { LightboxVideo } from './VideoLightbox.tsx';
 
 interface EfficientLearningSectionProps {
-  activeDomain: DomainId;
   onPlayVideo: (video: LightboxVideo) => void;
 }
 
-export function EfficientLearningSection({
-  activeDomain,
-  onPlayVideo,
-}: EfficientLearningSectionProps) {
-  const isDimmed = activeDomain !== 'all' && activeDomain !== 'materials';
-
+export function EfficientLearningSection({ onPlayVideo }: EfficientLearningSectionProps) {
   return (
     <section
       id="efficient-ai"
-      className={`ai-explorer-section${isDimmed ? ' is-dimmed' : ''}`}
+      className="ai-explorer-section"
       aria-labelledby="efficient-ai-heading"
     >
       <div className="container">
@@ -35,7 +30,6 @@ export function EfficientLearningSection({
                 Efficient Learning
               </h2>
               <InfoTooltip
-                icon="question"
                 spec={AI_EXPLORER_SCOPE_POPOVER}
                 ariaLabel="Overview of the Efficient Learning interactive explorer"
                 align="left"
@@ -48,27 +42,24 @@ export function EfficientLearningSection({
               href={AI_EXPLORER_URL}
               target="_blank"
               rel="noreferrer"
-              className="primary-btn"
+              className="primary-btn primary-btn-pine"
             >
               Open AI Explorer ↗
             </a>
-            <a
-              href={AI_PROGRAM_OVERVIEW_DOI_URL}
-              target="_blank"
-              rel="noreferrer"
-              className="quiet-link"
-              title="Program Overview · DOI 10.5281/zenodo.25373798"
-            >
-              Zenodo
-            </a>
-            <a
-              href={AI_EXPLORER_GITHUB_URL}
-              target="_blank"
-              rel="noreferrer"
-              className="quiet-link"
-            >
-              GitHub
-            </a>
+            <div className="card-icon-actions">
+              <IconLink
+                href={AI_PROGRAM_OVERVIEW_DOI_URL}
+                label="Program Overview paper"
+                icon="paper"
+                variant="card"
+              />
+              <IconLink
+                href={AI_EXPLORER_GITHUB_URL}
+                label="GitHub"
+                icon="github"
+                variant="card"
+              />
+            </div>
           </div>
         </div>
 
@@ -89,7 +80,7 @@ export function EfficientLearningSection({
                     videoUrl: mod.video.videoUrl,
                     captionsSrc: mod.video.captionSrc,
                     primaryLink: {
-                      label: 'Interactive Sandbox ↗',
+                      label: 'Open AI Explorer ↗',
                       href: mod.sandboxUrl,
                     },
                   })
@@ -119,42 +110,20 @@ export function EfficientLearningSection({
               <div className="ai-paper-body">
                 <div className="ai-paper-top">
                   <h3 className="ai-paper-name">{mod.name}</h3>
-                  <InfoTooltip
-                    icon="question"
-                    spec={mod.popover}
-                    ariaLabel={`Conceptual details and trade-offs for ${mod.name}`}
-                    align="right"
-                  />
-                </div>
-                <p className="ai-paper-summary">{mod.summary}</p>
-                <div className="ai-paper-links">
-                  <a
-                    href={mod.sandboxUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="ai-paper-link"
-                  >
-                    Sandbox ↗
-                  </a>
-                  <a
-                    href={mod.pdfUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="ai-paper-link"
-                    data-ai-paper-pdf={mod.id}
-                  >
-                    PDF ↗
-                  </a>
-                  <a
-                    href={mod.doiUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="ai-paper-link"
-                    data-ai-paper-doi={mod.id}
-                    title={`Zenodo Concept DOI for ${mod.name}`}
-                  >
-                    DOI ↗
-                  </a>
+                  <div className="card-icon-actions">
+                    <IconLink
+                      href={mod.doiUrl}
+                      label={`${mod.name} paper`}
+                      icon="paper"
+                      variant="card"
+                      dataAiPaperDoi={mod.id}
+                    />
+                    <InfoTooltip
+                      spec={mod.popover}
+                      ariaLabel={`Summary and trade-offs for ${mod.name}`}
+                      align="right"
+                    />
+                  </div>
                 </div>
               </div>
             </article>

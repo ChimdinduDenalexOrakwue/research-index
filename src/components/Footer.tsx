@@ -1,25 +1,15 @@
 import {
-  AI_EXPLORER_URL,
   AUTHOR_LEGAL_NAME,
-  AUTHOR_NAME,
   EXTERNAL_PROFILES,
 } from '../data/projects.ts';
-import { GitHubIcon, OrcidIcon, PypiIcon, XLogoIcon, ZenodoDocIcon } from './Marks.tsx';
+import { IconLink } from './IconLink.tsx';
+import { OrcidIcon, PypiIcon, ZenodoDocIcon } from './Marks.tsx';
 
 export function Footer() {
   return (
     <footer className="site-footer">
       <div className="container">
         <div className="footer-ants-row">
-          <a
-            href={AI_EXPLORER_URL}
-            target="_blank"
-            rel="noreferrer"
-            className="footer-icon-link"
-          >
-            <span>AI Explorer ↗</span>
-          </a>
-          <span className="footer-vrule" aria-hidden="true" />
           <a
             href={EXTERNAL_PROFILES.orcid}
             target="_blank"
@@ -31,15 +21,12 @@ export function Footer() {
             <span>ORCID</span>
           </a>
           <span className="footer-vrule" aria-hidden="true" />
-          <a
+          <IconLink
             href={EXTERNAL_PROFILES.github}
-            target="_blank"
-            rel="noreferrer"
-            className="footer-icon-link"
-          >
-            <GitHubIcon />
-            <span>GitHub</span>
-          </a>
+            label="GitHub"
+            icon="github"
+            variant="footer"
+          />
           <span className="footer-vrule" aria-hidden="true" />
           <a
             href={EXTERNAL_PROFILES.pypi}
@@ -61,17 +48,12 @@ export function Footer() {
             <span>Zenodo</span>
           </a>
           <span className="footer-vrule" aria-hidden="true" />
-          <a
+          <IconLink
             href={EXTERNAL_PROFILES.x}
-            target="_blank"
-            rel="noreferrer"
-            className="footer-icon-link"
-            title={`X — ${AUTHOR_NAME}`}
-            aria-label={`X — ${AUTHOR_NAME}`}
-          >
-            <XLogoIcon />
-            <span>X</span>
-          </a>
+            label="X"
+            icon="x"
+            variant="footer"
+          />
         </div>
       </div>
     </footer>

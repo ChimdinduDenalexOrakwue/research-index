@@ -30,7 +30,7 @@ export interface AiPaperModule {
 
 export const AI_EXPLORER_SCOPE_POPOVER: PopoverSpec = {
   header: 'EFFICIENT LEARNING · INTERACTIVE LAB',
-  body: 'An interactive browser workspace covering five machine-learning architectures: Tessera, Living Memory, DualFast, IsoBit, and Equinox. Each card plays a short conceptual explainer video and links directly to its interactive sandbox.',
+  body: 'An interactive browser workspace covering five machine-learning architectures: Tessera, Living Memory, DualFast, IsoBit, and Equinox. Each card plays a short explainer video and links directly to its open preprint.',
   metaLabel: 'Overview · License',
   metaValue: 'DOI 10.5281/zenodo.25373798 · MIT',
 };
@@ -55,9 +55,9 @@ export const AI_PAPER_MODULES: readonly AiPaperModule[] = [
     },
     popover: {
       header: 'TESSERA · 2-BIT LATTICE WEIGHTS',
-      body: 'Instead of rounding each weight alone, Tessera packs blocks of eight onto an eight-dimensional lattice with double-Hadamard smoothing. Exact trunk rounding avoids quality loss and removes floating-point master weights, though training still stores an integer phase state. Analytical bounds compare matched HBM4 memory limits without assuming custom chip RTL or cryo cooling.',
-      metaLabel: 'Focus',
-      metaValue: 'E8 lattice weights · Fixed-point training',
+      body: 'Packs eight weights onto an eight-dimensional lattice with double-Hadamard smoothing instead of rounding each weight alone. Exact trunk rounding avoids quality loss and removes floating-point master weights, though training still stores an integer phase state. Analytical bounds compare matched HBM4 memory limits without assuming custom chip RTL or cryo cooling.',
+      metaLabel: 'Paper',
+      metaValue: 'DOI 10.5281/zenodo.25614221',
     },
   },
   {
@@ -79,9 +79,9 @@ export const AI_PAPER_MODULES: readonly AiPaperModule[] = [
     },
     popover: {
       header: 'LIVING MEMORY · SUBSPACE WEIGHT UPDATES',
-      body: 'Standard weight updates overwrite older skills when learning new facts. Living Memory tests compact algebraic addressing and two-sided curvature updates that lift controlled clinical recall on 1.5B models. At 3B open-domain scale, out-of-domain false triggers reach 36.5% to 39.1% and general knowledge drops, marking clear unsolved limits.',
-      metaLabel: 'Focus',
-      metaValue: 'Subspace updates · Open-domain limits',
+      body: 'Tests protected weight updates and compact algebraic storage so models can add new facts without wiping older skills. Controlled clinical recall improves on 1.5B models, while at 3B open-domain scale out-of-domain false triggers reach 36.5% to 39.1% and general knowledge drops, marking clear unsolved limits.',
+      metaLabel: 'Paper',
+      metaValue: 'DOI 10.5281/zenodo.25614223',
     },
   },
   {
@@ -103,9 +103,9 @@ export const AI_PAPER_MODULES: readonly AiPaperModule[] = [
     },
     popover: {
       header: 'DUALFAST · HYBRID LINEAR-ATTENTION BACKBONE',
-      body: 'Full attention compares every token with every earlier token, making long contexts expensive. DualFast mixes linear recurrent layers with sparse global attention and zero-mean key centering to compress total recurrent and attention cache state. Benchmarks also document where pure linear layers regress and why position-free attention did not beat rotary key stability.',
-      metaLabel: 'Focus',
-      metaValue: 'Hybrid attention · State compression',
+      body: 'Mixes seven linear recurrent layers with one sparse global attention layer and zero-mean key centering to compress long-context memory. Benchmarks also document where pure linear layers regress and why position-free attention did not beat rotary key stability.',
+      metaLabel: 'Paper',
+      metaValue: 'DOI 10.5281/zenodo.25614225',
     },
   },
   {
@@ -127,9 +127,9 @@ export const AI_PAPER_MODULES: readonly AiPaperModule[] = [
     },
     popover: {
       header: 'ISOBIT · ADAPTIVE BYTE PACING & LOOKUPS',
-      body: 'Fixed word dictionaries split rare spellings and arithmetic digits awkwardly. IsoBit reads raw bytes directly using a causal prefix-sum clock paired with fast lattice table lookups, improving carry arithmetic and character-level tasks. Benchmarks also report the real trade-offs: longer wall-clock training times and slower English prose decoding than standard word-table baselines.',
-      metaLabel: 'Focus',
-      metaValue: 'Adaptive byte clock · Lattice lookups',
+      body: 'Reads raw bytes directly on a causal surprise clock paired with fast lattice table lookups, improving carry arithmetic and character-level tasks without a fixed word dictionary. Benchmarks also report the real trade-offs: longer wall-clock training times and slower English prose decoding than standard word-table baselines.',
+      metaLabel: 'Paper',
+      metaValue: 'DOI 10.5281/zenodo.25614227',
     },
   },
   {
@@ -151,9 +151,9 @@ export const AI_PAPER_MODULES: readonly AiPaperModule[] = [
     },
     popover: {
       header: 'EQUINOX · EXACT PARALLEL DECODING',
-      body: 'Standard language models decode one token at a time while GPU compute waits on memory. Equinox proves causal coupled Gumbel-Max sampling exactness and pairs it with row-independent Metal and CUDA kernels so parallel checks match sequential outputs. The paper also reports measured limits on trained long-context retrieval and cone collapse.',
-      metaLabel: 'Focus',
-      metaValue: 'Coupled sampling · Exact parallel decode',
+      body: 'Verifies drafted token blocks in parallel using causal coupled Gumbel-Max sampling and row-independent Metal and CUDA kernels so parallel checks match sequential answers bit-for-bit. The paper also reports measured limits on trained long-context retrieval and cone collapse.',
+      metaLabel: 'Paper',
+      metaValue: 'DOI 10.5281/zenodo.25819791',
     },
   },
 ];
