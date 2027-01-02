@@ -36,10 +36,10 @@ export const HISTORY_SCRIPT_VIDEOS: readonly HistoryScriptVideoItem[] = [
       header: '1520 ITALIAN SECRET LETTER · CIPHER CHECK',
       body: "Alfonso Cistarelli wrote coded diplomatic letters in 1520 using numbered symbols stepped systematically across the alphabet. Comparing letter-pair statistics against randomized alphabet shuffles validates the recovered key across a second independent letter while marking damaged symbols honestly as uncertain.",
       metaLabel: 'Paper · Method',
-      metaValue: 'Research note PDF · Permutation controls',
+      metaValue: 'DOI 10.5281/zenodo.25826777 · Permutation controls',
     },
     links: [
-      { label: '1520 Cipher paper', href: '/papers/Cistarelli_1520_Cipher_v1.pdf' },
+      { label: '1520 Cipher paper', href: 'https://doi.org/10.5281/zenodo.25826777' },
     ],
   },
   {

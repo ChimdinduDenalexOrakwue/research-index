@@ -384,19 +384,24 @@ export const PROJECTS: readonly ProjectItem[] = [
     popover: {
       header: 'METALBIO · PROTEIN & RNA GPU PHYSICS',
       body: 'Flexible proteins wiggle like loose chains in water, and RNA strands fold differently as temperatures change. MetalBio runs both physics engines straight on Apple Silicon graphics cores using fast on-chip memory, matching reference CPU math closely. Small protein boxes and very short RNA strands still run faster on a regular CPU.',
-      metaLabel: 'Platform · License',
-      metaValue: 'Apple Silicon · MIT',
+      metaLabel: 'DOI · Platform · License',
+      metaValue: '10.5281/zenodo.25890387 · Apple Silicon · MIT',
     },
     links: [
       {
-        label: 'Release notes',
-        href: 'https://github.com/ChimdinduDenalexOrakwue/metalbio/releases/tag/v0.1.0',
-        kind: 'release',
+        label: 'Zenodo',
+        href: 'https://doi.org/10.5281/zenodo.25890387',
+        kind: 'paper',
       },
       {
         label: 'GitHub',
         href: 'https://github.com/ChimdinduDenalexOrakwue/metalbio',
         kind: 'github',
+      },
+      {
+        label: 'Release',
+        href: 'https://github.com/ChimdinduDenalexOrakwue/metalbio/releases/tag/v0.1.0',
+        kind: 'release',
       },
     ],
   },
@@ -426,19 +431,24 @@ export const PROJECTS: readonly ProjectItem[] = [
     popover: {
       header: 'METALGRAPH HYBRID · LONG-CONTEXT AI MEMORY',
       body: 'Hybrid AI models pair a compact running sketchpad with a compressed archive of past text so long prompts fit inside one laptop chip. MetalGraph Hybrid fuses both steps into one Apple Silicon GPU pass with zero copies back to the CPU. On large batches, standard built-in matrix engines still win on raw throughput.',
-      metaLabel: 'Platform · License',
-      metaValue: 'Apple Silicon · MIT',
+      metaLabel: 'DOI · Platform · License',
+      metaValue: '10.5281/zenodo.25890389 · Apple Silicon · MIT',
     },
     links: [
       {
-        label: 'Release notes',
-        href: 'https://github.com/ChimdinduDenalexOrakwue/metalgraph-hybrid/releases/tag/v0.1.0',
-        kind: 'release',
+        label: 'Zenodo',
+        href: 'https://doi.org/10.5281/zenodo.25890389',
+        kind: 'paper',
       },
       {
         label: 'GitHub',
         href: 'https://github.com/ChimdinduDenalexOrakwue/metalgraph-hybrid',
         kind: 'github',
+      },
+      {
+        label: 'Release',
+        href: 'https://github.com/ChimdinduDenalexOrakwue/metalgraph-hybrid/releases/tag/v0.1.0',
+        kind: 'release',
       },
     ],
   },
@@ -468,19 +478,24 @@ export const PROJECTS: readonly ProjectItem[] = [
     popover: {
       header: 'SIEVETOK-METAL · PARALLEL GPU TOKENIZATION',
       body: 'Before an AI reads text, a tokenizer cuts it into numbered word pieces. Building on SieveTok (Zhang & Cao, 2026), SieveTok-Metal matches common pieces in parallel through a fast lookup table and falls back to exact splitting only on rare leftovers using shared Mac memory. Unbroken Chinese, Japanese, or Korean (CJK) text or long non-spaced digit runs slow down the sieve and still favor a CPU.',
-      metaLabel: 'Platform · License',
-      metaValue: 'Apple Silicon · MIT',
+      metaLabel: 'DOI · Platform · License',
+      metaValue: '10.5281/zenodo.25890391 · Apple Silicon · MIT',
     },
     links: [
       {
-        label: 'Release notes',
-        href: 'https://github.com/ChimdinduDenalexOrakwue/sievetok-metal/releases/tag/v0.1.0',
-        kind: 'release',
+        label: 'Zenodo',
+        href: 'https://doi.org/10.5281/zenodo.25890391',
+        kind: 'paper',
       },
       {
         label: 'GitHub',
         href: 'https://github.com/ChimdinduDenalexOrakwue/sievetok-metal',
         kind: 'github',
+      },
+      {
+        label: 'Release',
+        href: 'https://github.com/ChimdinduDenalexOrakwue/sievetok-metal/releases/tag/v0.1.0',
+        kind: 'release',
       },
     ],
   },

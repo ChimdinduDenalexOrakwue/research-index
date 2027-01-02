@@ -159,10 +159,13 @@ const requiredUrls = [
   'https://doi.org/10.5281/zenodo.25245315',
   'https://github.com/ChimdinduDenalexOrakwue/exact-decode-kernels',
   'https://github.com/ChimdinduDenalexOrakwue/metalbio',
+  'https://doi.org/10.5281/zenodo.25890387',
   'https://github.com/ChimdinduDenalexOrakwue/metalbio/releases/tag/v0.1.0',
   'https://github.com/ChimdinduDenalexOrakwue/metalgraph-hybrid',
+  'https://doi.org/10.5281/zenodo.25890389',
   'https://github.com/ChimdinduDenalexOrakwue/metalgraph-hybrid/releases/tag/v0.1.0',
   'https://github.com/ChimdinduDenalexOrakwue/sievetok-metal',
+  'https://doi.org/10.5281/zenodo.25890391',
   'https://github.com/ChimdinduDenalexOrakwue/sievetok-metal/releases/tag/v0.1.0',
   'https://combinatorial-certificates.pages.dev',
   'https://doi.org/10.5281/zenodo.24711884',
@@ -295,7 +298,7 @@ const forbiddenPatterns = [
   { name: 'PDF file size or page count badge', re: /\b\d+(?:\.\d+)?\s*(?:KB|MB)\b|\b\d+-page\s+PDF\b/i },
   {
     name: 'Pinned v1 Zenodo DOI (must use Concept DOI)',
-    re: /zenodo\.(24727879|24733474|24733472|24733470|24727881|24708775|24711885|24708716)\b/,
+    re: /zenodo\.(24727879|24733474|24733472|24733470|24727881|24708775|24711885|24708716|25826778|25890388|25890390|25890392)\b/,
   },
   {
     name: 'Internal workflow jargon',
@@ -431,8 +434,8 @@ for (const item of HISTORY_SCRIPT_VIDEOS) {
 const cipherHistory = HISTORY_SCRIPT_VIDEOS.find((h) => h.id === 'italian-cipher-1520');
 assert.deepEqual(
   (cipherHistory?.links ?? []).map((l) => l.href),
-  ['/papers/Cistarelli_1520_Cipher_v1.pdf'],
-  'italian-cipher-1520 must link to /papers/Cistarelli_1520_Cipher_v1.pdf',
+  ['https://doi.org/10.5281/zenodo.25826777'],
+  'italian-cipher-1520 must link to Concept DOI https://doi.org/10.5281/zenodo.25826777',
 );
 assert.ok(
   fs.existsSync(path.join(ROOT, 'public/papers/Cistarelli_1520_Cipher_v1.pdf')),

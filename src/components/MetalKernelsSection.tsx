@@ -112,7 +112,11 @@ export function MetalKernelsSection({ onPlayVideo }: MetalKernelsSectionProps) {
                         {docLink && (
                           <IconLink
                             href={docLink.href}
-                            label={`${item.title} ${docLink.label.toLowerCase()}`}
+                            label={
+                              docLink.label === 'Zenodo'
+                                ? `${item.title} Zenodo DOI`
+                                : `${item.title} ${docLink.label.toLowerCase()}`
+                            }
                             icon="paper"
                             variant="card"
                           />
