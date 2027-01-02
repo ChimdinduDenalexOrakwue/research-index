@@ -1,8 +1,8 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { GitHubIcon, PaperIcon, XLogoIcon } from './Marks.tsx';
+import { ArchiveIcon, GitHubIcon, PaperIcon, XLogoIcon } from './Marks.tsx';
 
-export type IconLinkGlyph = 'paper' | 'github' | 'x';
+export type IconLinkGlyph = 'archive' | 'paper' | 'github' | 'x';
 
 interface IconLinkProps {
   href: string;
@@ -10,6 +10,15 @@ interface IconLinkProps {
   icon: IconLinkGlyph;
   variant?: 'header' | 'card' | 'footer' | 'lightbox';
   dataAiPaperDoi?: string;
+}
+
+const TOOLTIP_EXIT_DELAY = 130;
+
+function getExitDelay(): number {
+  if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+    return 0;
+  }
+  return TOOLTIP_EXIT_DELAY;
 }
 
 export function IconLink({
@@ -20,13 +29,31 @@ export function IconLink({
   dataAiPaperDoi,
 }: IconLinkProps) {
   const [visible, setVisible] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  const [entered, setEntered] = useState(false);
   const pointerDownRef = useRef(false);
   const anchorRef = useRef<HTMLAnchorElement | null>(null);
   const tipRef = useRef<HTMLSpanElement | null>(null);
   const isAnchor = href.startsWith('#');
 
+  useEffect(() => {
+    if (visible) {
+      setMounted(true);
+      return;
+    }
+    setEntered(false);
+    if (!mounted) return;
+    const delay = getExitDelay();
+    if (delay === 0) {
+      setMounted(false);
+      return;
+    }
+    const timer = window.setTimeout(() => setMounted(false), delay);
+    return () => window.clearTimeout(timer);
+  }, [visible, mounted]);
+
   useLayoutEffect(() => {
-    if (!visible) return;
+    if (!mounted) return;
 
     const positionTip = () => {
       const anchor = anchorRef.current;
@@ -34,33 +61,51 @@ export function IconLink({
       if (!anchor || !tip) return;
 
       const pad = 10;
-      const gap = 7;
+      const gap = 8;
       const vw = window.innerWidth;
       const vh = window.innerHeight;
       const aRect = anchor.getBoundingClientRect();
-      const tRect = tip.getBoundingClientRect();
+      const tWidth = tip.offsetWidth;
+      const tHeight = tip.offsetHeight;
 
-      let left = aRect.left + aRect.width / 2 - tRect.width / 2;
-      left = Math.max(pad, Math.min(vw - pad - tRect.width, left));
+      const anchorCenterX = aRect.left + aRect.width / 2;
+      let left = anchorCenterX - tWidth / 2;
+      left = Math.max(pad, Math.min(vw - pad - tWidth, left));
 
-      const aboveTop = aRect.top - gap - tRect.height;
+      const aboveTop = aRect.top - gap - tHeight;
       const belowTop = aRect.bottom + gap;
-      let top = aboveTop >= pad ? aboveTop : belowTop;
-      top = Math.max(pad, Math.min(vh - pad - tRect.height, top));
+      const placeAbove = aboveTop >= pad;
+      let top = placeAbove ? aboveTop : belowTop;
+      top = Math.max(pad, Math.min(vh - pad - tHeight, top));
 
+      const caretX = Math.max(10, Math.min(tWidth - 10, anchorCenterX - left));
+
+      tip.dataset.placement = placeAbove ? 'top' : 'bottom';
       tip.style.left = `${Math.round(left)}px`;
       tip.style.top = `${Math.round(top)}px`;
+      tip.style.setProperty('--caret-x', `${Math.round(caretX)}px`);
       tip.style.visibility = 'visible';
     };
 
     positionTip();
+
+    let rafId = 0;
+    if (visible) {
+      // Commit initial off-rest transform before flipping to .is-open
+      void tipRef.current?.offsetHeight;
+      rafId = window.requestAnimationFrame(() => {
+        setEntered(true);
+      });
+    }
+
     window.addEventListener('scroll', positionTip, { passive: true, capture: true });
     window.addEventListener('resize', positionTip);
     return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
       window.removeEventListener('scroll', positionTip, { capture: true });
       window.removeEventListener('resize', positionTip);
     };
-  }, [visible]);
+  }, [mounted, visible]);
 
   useEffect(() => {
     if (!visible) return;
@@ -74,7 +119,9 @@ export function IconLink({
   }, [visible]);
 
   const glyph =
-    icon === 'paper' ? (
+    icon === 'archive' ? (
+      <ArchiveIcon size={16} />
+    ) : icon === 'paper' ? (
       <PaperIcon size={16} />
     ) : icon === 'github' ? (
       <GitHubIcon size={16} />
@@ -82,13 +129,15 @@ export function IconLink({
       <XLogoIcon size={15} />
     );
 
+  const isArchiveDownload = icon === 'archive' && label.startsWith('Download ');
+
   return (
     <>
       <a
         ref={anchorRef}
         href={href}
         target={isAnchor ? undefined : '_blank'}
-        rel={isAnchor ? undefined : 'noreferrer'}
+        rel={isAnchor ? undefined : 'noopener noreferrer'}
         aria-label={label}
         data-tooltip={label}
         data-icon-link={icon}
@@ -112,16 +161,25 @@ export function IconLink({
       >
         {glyph}
       </a>
-      {visible &&
+      {mounted &&
         typeof document !== 'undefined' &&
         createPortal(
           <span
             ref={tipRef}
-            className="icon-hover-tooltip"
+            className={`icon-hover-tooltip${entered && visible ? ' is-open' : ''}${
+              isArchiveDownload ? ' icon-hover-tooltip-archive' : ''
+            }`}
             aria-hidden="true"
             style={{ visibility: 'hidden' }}
           >
-            {label}
+            {isArchiveDownload ? (
+              <>
+                <span>Download </span>
+                <span className="icon-tooltip-file mono">{label.slice('Download '.length)}</span>
+              </>
+            ) : (
+              label
+            )}
           </span>,
           document.body,
         )}

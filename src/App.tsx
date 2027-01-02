@@ -25,11 +25,21 @@ type ActiveNav = 'tools' | 'catalog';
 export function App() {
   const [activeNav, setActiveNav] = useState<ActiveNav>('tools');
   const [featuredDomain, setFeaturedDomain] = useState<DomainId>('all');
+  const [featuredSwitched, setFeaturedSwitched] = useState(false);
   const [catalogDomain, setCatalogDomain] = useState<DomainId>('all');
   const [activeVideo, setActiveVideo] = useState<LightboxVideo | null>(null);
   const lightboxVideoRef = useRef<HTMLVideoElement | null>(null);
 
   const visibleFeatured = filterFeaturedProjects(featuredDomain);
+
+  const handleSelectFeaturedDomain = useCallback((domain: DomainId) => {
+    setFeaturedDomain((prev) => {
+      if (prev !== domain) {
+        setFeaturedSwitched(true);
+      }
+      return domain;
+    });
+  }, []);
 
   const handleOpenVideo = useCallback((video: LightboxVideo) => {
     flushSync(() => {
@@ -57,7 +67,7 @@ export function App() {
             className="wordmark"
             onClick={() => {
               setActiveNav('tools');
-              setFeaturedDomain('all');
+              handleSelectFeaturedDomain('all');
               setCatalogDomain('all');
             }}
           >
@@ -149,13 +159,16 @@ export function App() {
               </div>
               <DomainFilterMenu
                 activeDomain={featuredDomain}
-                onSelectDomain={setFeaturedDomain}
+                onSelectDomain={handleSelectFeaturedDomain}
                 ariaLabel="Filter featured projects by research domain"
                 dataScope="featured"
               />
             </div>
 
-            <div className="featured-grid">
+            <div
+              key={featuredDomain}
+              className={featuredSwitched ? 'featured-grid filter-crossfade' : 'featured-grid'}
+            >
               {visibleFeatured.map((project) => (
                 <FeaturedCard
                   key={project.id}

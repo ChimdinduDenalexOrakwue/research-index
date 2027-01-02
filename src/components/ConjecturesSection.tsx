@@ -11,6 +11,7 @@ import { InfoTooltip } from './InfoTooltip.tsx';
 
 export function ConjecturesSection() {
   const [activeFilter, setActiveFilter] = useState<VerdictFilter>('all');
+  const [hasSwitched, setHasSwitched] = useState(false);
   const [lightboxStudy, setLightboxStudy] = useState<ConjectureStudy | null>(null);
 
   const visibleStudies = filterConjectureStudies(activeFilter);
@@ -62,7 +63,12 @@ export function ConjecturesSection() {
                   aria-selected={isActive}
                   data-conjecture-tab={tab.id}
                   className={`filter-tab${isActive ? ' active' : ''}`}
-                  onClick={() => setActiveFilter(tab.id)}
+                  onClick={() => {
+                    if (tab.id !== activeFilter) {
+                      setHasSwitched(true);
+                    }
+                    setActiveFilter(tab.id);
+                  }}
                 >
                   <span>{tab.label}</span>
                 </button>
@@ -71,7 +77,12 @@ export function ConjecturesSection() {
           </div>
         </div>
 
-        <div className="conjecture-grid" role="tabpanel" aria-label="Independent hypothesis tests">
+        <div
+          key={activeFilter}
+          className={hasSwitched ? 'conjecture-grid filter-crossfade' : 'conjecture-grid'}
+          role="tabpanel"
+          aria-label="Independent hypothesis tests"
+        >
           {visibleStudies.map((study) => {
             const primaryLink = study.links[0];
             return (

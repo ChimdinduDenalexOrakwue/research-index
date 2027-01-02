@@ -6,7 +6,7 @@ export type ProjectDomain = Exclude<DomainId, 'all'>;
 
 export type MarkId = 'thermoab' | 'qldpc' | 'thermorna' | 'thermoidp' | 'solidstate' | 'dualfast';
 
-export type LinkKind = 'live' | 'paper' | 'pypi' | 'github' | 'release';
+export type LinkKind = 'live' | 'paper' | 'pypi' | 'github' | 'release' | 'archive';
 
 export interface ProjectLink {
   label: string;
@@ -35,7 +35,6 @@ export interface ProjectItem {
   id: string;
   title: string;
   shortLabel?: string;
-  toolLabel?: string;
   tier: 'featured' | 'catalog';
   mark?: MarkId;
   domain: ProjectDomain;
@@ -361,7 +360,6 @@ export const PROJECTS: readonly ProjectItem[] = [
   {
     id: 'metalbio',
     title: 'MetalBio',
-    toolLabel: 'Metal pkg',
     tier: 'catalog',
     domain: 'gpu-kernels',
     domainLabel: 'GPU Kernels',
@@ -389,6 +387,11 @@ export const PROJECTS: readonly ProjectItem[] = [
     },
     links: [
       {
+        label: 'Download metalbio-v0.1.0.tar.gz',
+        href: 'https://zenodo.org/records/25890388/files/metalbio-v0.1.0.tar.gz?download=1',
+        kind: 'archive',
+      },
+      {
         label: 'Zenodo',
         href: 'https://doi.org/10.5281/zenodo.25890387',
         kind: 'paper',
@@ -408,7 +411,6 @@ export const PROJECTS: readonly ProjectItem[] = [
   {
     id: 'metalgraph-hybrid',
     title: 'MetalGraph Hybrid',
-    toolLabel: 'Metal pkg',
     tier: 'catalog',
     domain: 'gpu-kernels',
     domainLabel: 'GPU Kernels',
@@ -436,6 +438,11 @@ export const PROJECTS: readonly ProjectItem[] = [
     },
     links: [
       {
+        label: 'Download metalgraph-hybrid-v0.1.0.tar.gz',
+        href: 'https://zenodo.org/records/25890390/files/metalgraph-hybrid-v0.1.0.tar.gz?download=1',
+        kind: 'archive',
+      },
+      {
         label: 'Zenodo',
         href: 'https://doi.org/10.5281/zenodo.25890389',
         kind: 'paper',
@@ -455,7 +462,6 @@ export const PROJECTS: readonly ProjectItem[] = [
   {
     id: 'sievetok-metal',
     title: 'SieveTok-Metal',
-    toolLabel: 'Metal pkg',
     tier: 'catalog',
     domain: 'gpu-kernels',
     domainLabel: 'GPU Kernels',
@@ -482,6 +488,11 @@ export const PROJECTS: readonly ProjectItem[] = [
       metaValue: '10.5281/zenodo.25890391 · Apple Silicon · MIT',
     },
     links: [
+      {
+        label: 'Download sievetok-metal-v0.1.0.tar.gz',
+        href: 'https://zenodo.org/records/25890392/files/sievetok-metal-v0.1.0.tar.gz?download=1',
+        kind: 'archive',
+      },
       {
         label: 'Zenodo',
         href: 'https://doi.org/10.5281/zenodo.25890391',
@@ -640,7 +651,9 @@ export const PROJECTS: readonly ProjectItem[] = [
 
 export const FEATURED_PROJECTS = PROJECTS.filter((p) => p.tier === 'featured');
 
-export const METAL_KERNEL_PROJECTS = PROJECTS.filter((p) => p.toolLabel === 'Metal pkg');
+export const METAL_KERNEL_PROJECTS = PROJECTS.filter((p) =>
+  p.links.some((l) => l.kind === 'archive'),
+);
 
 export const DOMAIN_TABS: readonly DomainTabSpec[] = [
   { id: 'all', label: 'All' },
@@ -670,12 +683,16 @@ export function projectToLightboxVideo(project: ProjectItem): LightboxVideo | nu
     return null;
   }
   const liveLink = project.links.find((l) => l.kind === 'live');
+  const archiveLink = project.links.find((l) => l.kind === 'archive');
   const docLink =
     project.links.find((l) => l.kind === 'paper') ??
     project.links.find((l) => l.kind === 'release');
   const githubLink = project.links.find((l) => l.kind === 'github');
   const iconLinks = !liveLink
     ? [
+        ...(archiveLink
+          ? [{ href: archiveLink.href, label: archiveLink.label, icon: 'archive' as const }]
+          : []),
         ...(docLink ? [{ href: docLink.href, label: docLink.label, icon: 'paper' as const }] : []),
         ...(githubLink
           ? [{ href: githubLink.href, label: githubLink.label, icon: 'github' as const }]

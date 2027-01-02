@@ -10,6 +10,15 @@ interface DomainFilterMenuProps {
   dataScope: 'featured' | 'catalog';
 }
 
+const MENU_EXIT_DELAY = 130;
+
+function getExitDelay(): number {
+  if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+    return 0;
+  }
+  return MENU_EXIT_DELAY;
+}
+
 export function DomainFilterMenu({
   activeDomain,
   onSelectDomain,
@@ -17,12 +26,30 @@ export function DomainFilterMenu({
   dataScope,
 }: DomainFilterMenuProps) {
   const [open, setOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  const [entered, setEntered] = useState(false);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   const menuRef = useRef<HTMLDivElement | null>(null);
   const menuId = useId();
 
   const activeSpec = DOMAIN_TABS.find((t) => t.id === activeDomain) ?? DOMAIN_TABS[0];
   const isFiltered = activeDomain !== 'all';
+
+  useEffect(() => {
+    if (open) {
+      setMounted(true);
+      return;
+    }
+    setEntered(false);
+    if (!mounted) return;
+    const delay = getExitDelay();
+    if (delay === 0) {
+      setMounted(false);
+      return;
+    }
+    const timer = window.setTimeout(() => setMounted(false), delay);
+    return () => window.clearTimeout(timer);
+  }, [open, mounted]);
 
   const positionMenu = useCallback(() => {
     const btn = triggerRef.current;
@@ -47,9 +74,19 @@ export function DomainFilterMenu({
   }, []);
 
   useLayoutEffect(() => {
-    if (!open) return;
+    if (!mounted) return;
     positionMenu();
-  }, [open, positionMenu]);
+    let rafId = 0;
+    if (open) {
+      void menuRef.current?.offsetHeight;
+      rafId = window.requestAnimationFrame(() => {
+        setEntered(true);
+      });
+    }
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, [mounted, open, positionMenu]);
 
   useEffect(() => {
     if (!open) return;
@@ -124,16 +161,17 @@ export function DomainFilterMenu({
         </button>
       )}
 
-      {open &&
+      {mounted &&
         typeof document !== 'undefined' &&
         createPortal(
           <div
             ref={menuRef}
-            id={menuId}
-            className="filter-menu-popover"
-            role="menu"
-            aria-label={ariaLabel}
-            data-filter-menu={dataScope}
+            id={open ? menuId : undefined}
+            className={`filter-menu-popover${entered && open ? ' is-open' : ''}`}
+            role={open ? 'menu' : undefined}
+            aria-label={open ? ariaLabel : undefined}
+            aria-hidden={!open || undefined}
+            data-filter-menu={open ? dataScope : undefined}
             style={{ visibility: 'hidden' }}
           >
             {DOMAIN_TABS.map((tab) => {

@@ -20,7 +20,7 @@ export interface LightboxVideo {
   videoUrl: string;
   captionsSrc: string;
   primaryLink?: { label: string; href: string };
-  iconLinks?: readonly { href: string; label: string; icon: 'paper' | 'github' }[];
+  iconLinks?: readonly { href: string; label: string; icon: 'archive' | 'paper' | 'github' }[];
 }
 
 interface VideoLightboxProps {

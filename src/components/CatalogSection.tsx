@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import {
   filterCatalogProjects,
   projectToLightboxVideo,
@@ -20,6 +21,14 @@ export function CatalogSection({
   onSelectDomain,
   onPlayVideo,
 }: CatalogSectionProps) {
+  const [prevDomain, setPrevDomain] = useState<DomainId>(activeDomain);
+  const [hasSwitched, setHasSwitched] = useState(false);
+
+  if (prevDomain !== activeDomain) {
+    setPrevDomain(activeDomain);
+    setHasSwitched(true);
+  }
+
   const visibleRows = filterCatalogProjects(activeDomain);
 
   return (
@@ -41,9 +50,13 @@ export function CatalogSection({
         </div>
 
         <div className="catalog-plate" aria-label="Research catalog entries">
-          <div className="catalog-rows">
+          <div
+            key={activeDomain}
+            className={hasSwitched ? 'catalog-rows filter-crossfade' : 'catalog-rows'}
+          >
             {visibleRows.map((project) => {
               const liveLink = project.links.find((l) => l.kind === 'live');
+              const archiveLink = project.links.find((l) => l.kind === 'archive');
               const docLink =
                 project.links.find((l) => l.kind === 'paper') ??
                 project.links.find((l) => l.kind === 'release');
@@ -118,19 +131,28 @@ export function CatalogSection({
                     )}
                   </div>
 
-                  <div className="catalog-tool-cell">
+                  <div
+                    className={`catalog-tool-cell${
+                      !liveLink && archiveLink ? ' catalog-tool-cell-archive' : ''
+                    }`}
+                  >
                     {liveLink ? (
                       <a
                         href={liveLink.href}
                         target="_blank"
-                        rel="noreferrer"
+                        rel="noopener noreferrer"
                         className="catalog-open-btn"
                         aria-label={`Open ${project.title}`}
                       >
                         Open ↗
                       </a>
-                    ) : project.toolLabel ? (
-                      <span className="catalog-tool-label mono">{project.toolLabel}</span>
+                    ) : archiveLink ? (
+                      <IconLink
+                        href={archiveLink.href}
+                        label={archiveLink.label}
+                        icon="archive"
+                        variant="card"
+                      />
                     ) : null}
                   </div>
 

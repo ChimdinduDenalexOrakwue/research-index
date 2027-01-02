@@ -12,6 +12,7 @@ interface FeaturedCardProps {
 
 export function FeaturedCard({ project, onPlayVideo }: FeaturedCardProps) {
   const primaryLink = project.links.find((l) => l.kind === 'live');
+  const archiveLink = project.links.find((l) => l.kind === 'archive');
   const docLink =
     project.links.find((l) => l.kind === 'paper') ??
     project.links.find((l) => l.kind === 'release');
@@ -83,17 +84,23 @@ export function FeaturedCard({ project, onPlayVideo }: FeaturedCardProps) {
           <a
             href={primaryLink.href}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             className="primary-btn"
           >
             Open ↗
           </a>
-        ) : project.toolLabel ? (
-          <span className="card-tool-label mono">{project.toolLabel}</span>
         ) : (
           <span />
         )}
         <div className="card-icon-actions">
+          {archiveLink && (
+            <IconLink
+              href={archiveLink.href}
+              label={archiveLink.label}
+              icon="archive"
+              variant="card"
+            />
+          )}
           {docLink && (
             <IconLink
               href={docLink.href}

@@ -26,7 +26,11 @@ export function EfficientLearningSection({ onPlayVideo }: EfficientLearningSecti
       aria-labelledby="efficient-ai-heading"
     >
       <div className="container">
-        <div className={`ai-explorer-head${expanded ? '' : ' is-collapsed'}`}>
+        <div
+          className={`ai-explorer-head section-head-row-collapsible${
+            expanded ? '' : ' is-collapsed'
+          }`}
+        >
           <div className="section-head-copy">
             <div className="section-title-inline">
               <DualFastMark size={24} className="ai-section-mark" />
@@ -45,7 +49,7 @@ export function EfficientLearningSection({ onPlayVideo }: EfficientLearningSecti
             <a
               href={AI_EXPLORER_URL}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="primary-btn primary-btn-pine"
             >
               Open AI Explorer ↗
@@ -82,74 +86,87 @@ export function EfficientLearningSection({ onPlayVideo }: EfficientLearningSecti
           </div>
         </div>
 
-        {expanded && (
-          <div id={panelId} className="ai-paper-grid" aria-label="Papers in the Efficient Learning explorer">
-          {AI_PAPER_MODULES.map((mod) => (
-            <article key={mod.id} className="ai-paper-tile" data-ai-module-id={mod.id}>
-              <button
-                type="button"
-                className="ai-video-poster-btn"
-                onClick={() =>
-                  onPlayVideo({
-                    id: mod.id,
-                    badgeLabel: mod.name,
-                    title: mod.video.title,
-                    duration: mod.video.duration,
-                    slug: mod.video.slug,
-                    posterSrc: mod.video.posterSrc,
-                    videoUrl: mod.video.videoUrl,
-                    captionsSrc: mod.video.captionSrc,
-                    primaryLink: {
-                      label: 'Open AI Explorer ↗',
-                      href: mod.sandboxUrl,
-                    },
-                  })
-                }
-                aria-label={`Play ${mod.name} video explainer (${mod.video.duration}): ${mod.video.title}`}
-                data-video-play={mod.id}
+        <div
+          id={panelId}
+          className={`section-collapsible${expanded ? ' is-open' : ''}`}
+          data-collapsible-panel="efficient-ai"
+          aria-hidden={!expanded}
+          inert={!expanded}
+        >
+          <div className="section-collapsible-inner">
+            <div className="section-collapsible-content">
+              <div
+                className="ai-paper-grid"
+                aria-label="Papers in the Efficient Learning explorer"
               >
-                <img
-                  src={mod.video.posterSrc}
-                  alt={mod.video.posterAlt}
-                  width={1280}
-                  height={720}
-                  decoding="async"
-                  className="ai-video-poster-img"
-                />
-                <span className="ai-video-scrim" aria-hidden="true" />
-                <span className="ai-video-play-badge" aria-hidden="true">
-                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                    <path d="M4.75 2.75L13.25 8L4.75 13.25V2.75Z" fill="currentColor" />
-                  </svg>
-                </span>
-                <span className="ai-video-duration mono" aria-hidden="true">
-                  {mod.video.duration}
-                </span>
-              </button>
+                {AI_PAPER_MODULES.map((mod) => (
+                  <article key={mod.id} className="ai-paper-tile" data-ai-module-id={mod.id}>
+                    <button
+                      type="button"
+                      className="ai-video-poster-btn"
+                      onClick={() =>
+                        onPlayVideo({
+                          id: mod.id,
+                          badgeLabel: mod.name,
+                          title: mod.video.title,
+                          duration: mod.video.duration,
+                          slug: mod.video.slug,
+                          posterSrc: mod.video.posterSrc,
+                          videoUrl: mod.video.videoUrl,
+                          captionsSrc: mod.video.captionSrc,
+                          primaryLink: {
+                            label: 'Open AI Explorer ↗',
+                            href: mod.sandboxUrl,
+                          },
+                        })
+                      }
+                      aria-label={`Play ${mod.name} video explainer (${mod.video.duration}): ${mod.video.title}`}
+                      data-video-play={mod.id}
+                    >
+                      <img
+                        src={mod.video.posterSrc}
+                        alt={mod.video.posterAlt}
+                        width={1280}
+                        height={720}
+                        decoding="async"
+                        className="ai-video-poster-img"
+                      />
+                      <span className="ai-video-scrim" aria-hidden="true" />
+                      <span className="ai-video-play-badge" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                          <path d="M4.75 2.75L13.25 8L4.75 13.25V2.75Z" fill="currentColor" />
+                        </svg>
+                      </span>
+                      <span className="ai-video-duration mono" aria-hidden="true">
+                        {mod.video.duration}
+                      </span>
+                    </button>
 
-              <div className="ai-paper-body">
-                <div className="ai-paper-top">
-                  <h3 className="ai-paper-name">{mod.name}</h3>
-                  <div className="card-icon-actions">
-                    <IconLink
-                      href={mod.doiUrl}
-                      label={`${mod.name} paper`}
-                      icon="paper"
-                      variant="card"
-                      dataAiPaperDoi={mod.id}
-                    />
-                    <InfoTooltip
-                      spec={mod.popover}
-                      ariaLabel={`Summary and trade-offs for ${mod.name}`}
-                      align="right"
-                    />
-                  </div>
-                </div>
+                    <div className="ai-paper-body">
+                      <div className="ai-paper-top">
+                        <h3 className="ai-paper-name">{mod.name}</h3>
+                        <div className="card-icon-actions">
+                          <IconLink
+                            href={mod.doiUrl}
+                            label={`${mod.name} paper`}
+                            icon="paper"
+                            variant="card"
+                            dataAiPaperDoi={mod.id}
+                          />
+                          <InfoTooltip
+                            spec={mod.popover}
+                            ariaLabel={`Summary and trade-offs for ${mod.name}`}
+                            align="right"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                ))}
               </div>
-            </article>
-          ))}
+            </div>
+          </div>
         </div>
-        )}
       </div>
     </section>
   );

@@ -160,12 +160,15 @@ const requiredUrls = [
   'https://github.com/ChimdinduDenalexOrakwue/exact-decode-kernels',
   'https://github.com/ChimdinduDenalexOrakwue/metalbio',
   'https://doi.org/10.5281/zenodo.25890387',
+  'https://zenodo.org/records/25890388/files/metalbio-v0.1.0.tar.gz?download=1',
   'https://github.com/ChimdinduDenalexOrakwue/metalbio/releases/tag/v0.1.0',
   'https://github.com/ChimdinduDenalexOrakwue/metalgraph-hybrid',
   'https://doi.org/10.5281/zenodo.25890389',
+  'https://zenodo.org/records/25890390/files/metalgraph-hybrid-v0.1.0.tar.gz?download=1',
   'https://github.com/ChimdinduDenalexOrakwue/metalgraph-hybrid/releases/tag/v0.1.0',
   'https://github.com/ChimdinduDenalexOrakwue/sievetok-metal',
   'https://doi.org/10.5281/zenodo.25890391',
+  'https://zenodo.org/records/25890392/files/sievetok-metal-v0.1.0.tar.gz?download=1',
   'https://github.com/ChimdinduDenalexOrakwue/sievetok-metal/releases/tag/v0.1.0',
   'https://combinatorial-certificates.pages.dev',
   'https://doi.org/10.5281/zenodo.24711884',
@@ -230,6 +233,19 @@ assert.deepEqual(
   'METAL_KERNEL_PROJECTS must contain the 3 Apple Silicon Metal packages in exact order',
 );
 
+const expectedArchiveLinks = [
+  ['metalbio', 'Download metalbio-v0.1.0.tar.gz', 'https://zenodo.org/records/25890388/files/metalbio-v0.1.0.tar.gz?download=1'],
+  ['metalgraph-hybrid', 'Download metalgraph-hybrid-v0.1.0.tar.gz', 'https://zenodo.org/records/25890390/files/metalgraph-hybrid-v0.1.0.tar.gz?download=1'],
+  ['sievetok-metal', 'Download sievetok-metal-v0.1.0.tar.gz', 'https://zenodo.org/records/25890392/files/sievetok-metal-v0.1.0.tar.gz?download=1'],
+];
+for (const [id, label, href] of expectedArchiveLinks) {
+  const proj = PROJECTS.find((p) => p.id === id);
+  const arch = proj?.links.find((l) => l.kind === 'archive');
+  assert.ok(arch, `Missing archive download link on ${id}`);
+  assert.equal(arch.label, label, `Unexpected archive label on ${id}`);
+  assert.equal(arch.href, href, `Unexpected archive href on ${id}`);
+}
+
 const liveLinks = PROJECTS.flatMap((p) => p.links.filter((l) => l.kind === 'live'));
 assert.equal(liveLinks.length, 12, `Expected 12 live tool links, found ${liveLinks.length}`);
 
@@ -285,7 +301,8 @@ const forbiddenPatterns = [
   { name: 'Local macOS user path', re: new RegExp('/' + 'Users/') },
   { name: 'Local Linux home path', re: new RegExp('/' + 'home/') },
   { name: 'Email address', re: /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/ },
-  { name: 'Timing fluff (*ms*)', re: /\b\d+\s*ms\b|milliseconds/i },
+  { name: 'Timing fluff (*ms*)', re: /\b\d+\s*ms\b|milliseconds/i, skipCss: true },
+  { name: 'Removed Metal pkg text', re: /Metal\s+pkg/i },
   { name: 'Google affiliation', re: /\bGoogle\b(?! Fonts|-site-verification)/i },
   { name: 'Blanket air-stable claim', re: /\bair-stable\b/i },
   { name: 'Pathogen Spike/SARS reference', re: /\b(SARS-CoV-2|Spike\s*RBD|deep freezers?)\b/i },
@@ -299,6 +316,10 @@ const forbiddenPatterns = [
   {
     name: 'Pinned v1 Zenodo DOI (must use Concept DOI)',
     re: /zenodo\.(24727879|24733474|24733472|24733470|24727881|24708775|24711885|24708716|25826778|25890388|25890390|25890392)\b/,
+  },
+  {
+    name: 'Bare Zenodo record landing page (use Concept DOI or /files/*.tar.gz?download=1)',
+    re: /zenodo\.org\/records?\/\d+\b(?!\/files\/[a-z0-9._-]+\.tar\.gz\?download=1\b)/i,
   },
   {
     name: 'Internal workflow jargon',
@@ -316,9 +337,42 @@ const forbiddenPatterns = [
 
 for (const file of sourceFiles) {
   const content = fs.readFileSync(file, 'utf8');
-  for (const { name, re } of forbiddenPatterns) {
+  const isCss = file.endsWith('.css');
+  for (const { name, re, skipCss } of forbiddenPatterns) {
+    if (skipCss && isCss) continue;
     assert.ok(!re.test(content), `Hygiene violation (${name}) in ${path.relative(ROOT, file)}`);
   }
+}
+
+// 10b. Smooth editorial motion & prefers-reduced-motion checks
+for (const cssToken of [
+  'cubic-bezier(0.22, 1, 0.36, 1)',
+  'grid-template-rows: 0fr;',
+  'grid-template-rows: 1fr;',
+  '--dur-collapse: 340ms;',
+  '--dur-collapse-inner: 240ms;',
+  '--dur-chevron: 260ms;',
+  '--dur-popover-in: 180ms;',
+  '--dur-popover-out: 130ms;',
+  '--dur-tooltip: 160ms;',
+  '--dur-lightbox-backdrop: 220ms;',
+  '--dur-lightbox-panel: 260ms;',
+  '--dur-poster-zoom: 240ms;',
+  '--dur-play-tint: 160ms;',
+  '--dur-icon-wash: 140ms;',
+  '--dur-filter-fade: 200ms;',
+  'prefers-reduced-motion: reduce',
+  '0.01ms !important',
+]) {
+  assert.ok(stylesCss.includes(cssToken), `src/styles.css missing required Pa6 motion rule: ${cssToken}`);
+}
+for (const compFile of [
+  'src/components/EfficientLearningSection.tsx',
+  'src/components/MetalKernelsSection.tsx',
+]) {
+  const compSrc = fs.readFileSync(path.join(ROOT, compFile), 'utf8');
+  assert.ok(compSrc.includes('section-collapsible'), `${compFile} must use CSS Grid .section-collapsible`);
+  assert.ok(compSrc.includes('inert={!expanded}'), `${compFile} must set inert={!expanded} when collapsed`);
 }
 
 // 10. Strict CSS squared-geometry check (0 border-radius > 4px, zero % radii)

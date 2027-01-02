@@ -10,6 +10,15 @@ interface InfoTooltipProps {
   darkSurface?: boolean;
 }
 
+const POPOVER_EXIT_DELAY = 130;
+
+function getExitDelay(): number {
+  if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+    return 0;
+  }
+  return POPOVER_EXIT_DELAY;
+}
+
 export function InfoTooltip({
   spec,
   ariaLabel,
@@ -19,6 +28,8 @@ export function InfoTooltip({
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const [pinned, setPinned] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  const [entered, setEntered] = useState(false);
   const pointerDownRef = useRef(false);
   const wrapRef = useRef<HTMLSpanElement | null>(null);
   const popoverRef = useRef<HTMLSpanElement | null>(null);
@@ -26,8 +37,24 @@ export function InfoTooltip({
 
   const open = hovered || focused || pinned;
 
+  useEffect(() => {
+    if (open) {
+      setMounted(true);
+      return;
+    }
+    setEntered(false);
+    if (!mounted) return;
+    const delay = getExitDelay();
+    if (delay === 0) {
+      setMounted(false);
+      return;
+    }
+    const timer = window.setTimeout(() => setMounted(false), delay);
+    return () => window.clearTimeout(timer);
+  }, [open, mounted]);
+
   useLayoutEffect(() => {
-    if (!open) return;
+    if (!mounted) return;
 
     const positionPopover = () => {
       const el = popoverRef.current;
@@ -39,9 +66,8 @@ export function InfoTooltip({
       const vw = window.innerWidth;
       const vh = window.innerHeight;
       const wrapRect = wrap.getBoundingClientRect();
-      const popRect = el.getBoundingClientRect();
-      const w = popRect.width;
-      const h = popRect.height;
+      const w = el.offsetWidth;
+      const h = el.offsetHeight;
 
       let left: number;
       if (align === 'right') {
@@ -59,28 +85,47 @@ export function InfoTooltip({
       const spaceAbove = wrapRect.top - gap - pad;
 
       let top: number;
+      let placement: 'bottom' | 'top';
       if (h <= spaceBelow) {
         top = belowTop;
+        placement = 'bottom';
       } else if (h <= spaceAbove) {
         top = aboveTop;
+        placement = 'top';
+      } else if (spaceAbove > spaceBelow) {
+        top = aboveTop;
+        placement = 'top';
       } else {
-        top = spaceAbove > spaceBelow ? aboveTop : belowTop;
+        top = belowTop;
+        placement = 'bottom';
       }
       top = Math.max(pad, Math.min(vh - pad - h, top));
 
+      el.dataset.placement = placement;
+      el.dataset.align = align;
       el.style.left = `${Math.round(left)}px`;
       el.style.top = `${Math.round(top)}px`;
       el.style.visibility = 'visible';
     };
 
     positionPopover();
+
+    let rafId = 0;
+    if (open) {
+      void popoverRef.current?.offsetHeight;
+      rafId = window.requestAnimationFrame(() => {
+        setEntered(true);
+      });
+    }
+
     window.addEventListener('resize', positionPopover);
     window.addEventListener('scroll', positionPopover, { passive: true, capture: true });
     return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
       window.removeEventListener('resize', positionPopover);
       window.removeEventListener('scroll', positionPopover, { capture: true });
     };
-  }, [open, align]);
+  }, [mounted, open, align]);
 
   useEffect(() => {
     if (!open) return;
@@ -155,16 +200,19 @@ export function InfoTooltip({
       >
         <LightbulbIcon size={16} />
       </button>
-      {open &&
+      {mounted &&
         typeof document !== 'undefined' &&
         createPortal(
           <span
             ref={popoverRef}
-            id={tipId}
-            className="info-popover"
-            role="tooltip"
+            id={open ? tipId : undefined}
+            className={`info-popover${entered && open ? ' is-open' : ''}`}
+            role={open ? 'tooltip' : undefined}
+            aria-hidden={!open || undefined}
             style={{ visibility: 'hidden' }}
-            onMouseEnter={() => setHovered(true)}
+            onMouseEnter={() => {
+              if (open) setHovered(true);
+            }}
             onMouseLeave={() => setHovered(false)}
           >
             <span className="info-popover-header mono">{spec.header}</span>
