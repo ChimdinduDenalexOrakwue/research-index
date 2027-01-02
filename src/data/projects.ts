@@ -425,10 +425,10 @@ export const PROJECTS: readonly ProjectItem[] = [
       title: 'Breaking the AI Memory Wall Inside One Laptop Chip',
       duration: '2:39',
       posterSrc: '/videos/metalgraph_hybrid_kernels.jpg',
-      videoUrl: '/videos/metalgraph_hybrid_kernels.mp4?v=5ce3f6d3',
+      videoUrl: '/videos/metalgraph_hybrid_kernels.mp4?v=a104231c',
       captionsSrc: '/videos/metalgraph_hybrid_kernels.vtt',
       posterAlt:
-        'Hybrid AI memory highway linking unified memory to on-chip scratchpads and math engines',
+        'Hybrid AI memory highway linking unified memory to private GPU memory in-place updates and math engines',
     },
     popover: {
       header: 'METALGRAPH HYBRID · LONG-CONTEXT AI MEMORY',
@@ -523,9 +523,9 @@ export const PROJECTS: readonly ProjectItem[] = [
     video: {
       slug: 'gpu_serving_kernels',
       title: 'Why Modern GPUs Spend Most of Their Time Waiting for Memory',
-      duration: '2:42',
+      duration: '2:46',
       posterSrc: '/videos/gpu_serving_kernels.jpg',
-      videoUrl: '/videos/gpu_serving_kernels.mp4?v=9d82aa55',
+      videoUrl: '/videos/gpu_serving_kernels.mp4?v=198f7881',
       captionsSrc: '/videos/gpu_serving_kernels.vtt',
       posterAlt: 'Parallel GPU token merge peaks glowing above letter tiles and compute cores',
     },

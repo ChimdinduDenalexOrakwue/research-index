@@ -1,142 +1,160 @@
 WEBVTT
 
-00:00:00.650 --> 00:00:09.094
+00:00:00.650 --> 00:00:08.039
 In 1520, an Italian envoy sent an
 urgent secret letter across Europe.
 
-00:00:09.094 --> 00:00:15.030
+00:00:08.039 --> 00:00:14.580
 Nearly every sensitive line hid
 behind mysterious two-digit numbers.
 
-00:00:15.730 --> 00:00:20.022
+00:00:15.280 --> 00:00:19.450
 Alfonso Cistarelli wrote to
 the ruling court of Ferrara,
 
-00:00:20.022 --> 00:00:22.486
+00:00:19.450 --> 00:00:22.277
 hiding gold transfers
 beside plain Italian.
 
-00:00:22.486 --> 00:00:27.510
+00:00:22.277 --> 00:00:27.885
 How can mathematics crack
 a 500-year-old cipher?
 
-00:00:28.260 --> 00:00:31.500
+00:00:28.635 --> 00:00:33.086
 A simple one-number-per-letter
 code breaks fast.
 
-00:00:31.500 --> 00:00:38.150
+00:00:33.086 --> 00:00:40.025
 In Italian, four vowels — E, A, I,
 and O — tower like city skyscrapers.
 
-00:00:38.900 --> 00:00:43.550
+00:00:40.775 --> 00:00:44.888
 Swap each letter for one secret number,
 and that skyline stays identical.
 
-00:00:43.550 --> 00:00:48.610
+00:00:44.888 --> 00:00:50.020
 Any codebreaker matches the tallest
 peaks straight back to vowels.
 
-00:00:49.310 --> 00:00:54.996
+00:00:50.720 --> 00:00:56.247
 So Renaissance codemakers
 fought back with homophones.
 
-00:00:54.996 --> 00:00:58.653
+00:00:56.247 --> 00:01:00.218
 They split common letters
 across several disguises,
 
-00:00:58.653 --> 00:01:02.230
+00:01:00.218 --> 00:01:03.835
 plus decoy nulls, flattening
 the entire skyline.
 
-00:01:03.430 --> 00:01:10.079
+00:01:05.035 --> 00:01:11.110
 Flat single counts hide the skyline,
 yet letter pairs keep their rhythm.
 
-00:01:10.079 --> 00:01:14.060
+00:01:11.110 --> 00:01:14.565
 In Italian, Q almost always
 pulls U right behind it.
 
-00:01:14.760 --> 00:01:16.298
+00:01:15.265 --> 00:01:16.633
 Zoom into the coded stream.
 
-00:01:16.298 --> 00:01:24.500
+00:01:16.633 --> 00:01:24.385
 The number 80 jumps straight to 96
 almost every time, pinning down Q and U.
 
-00:01:25.250 --> 00:01:29.674
+00:01:25.135 --> 00:01:29.842
 Now inspect the other numbers
 inside that same Italian word.
 
-00:01:29.674 --> 00:01:32.740
+00:01:29.842 --> 00:01:32.785
 Almost every primary code ends in 0 or 5!
 
-00:01:33.540 --> 00:01:42.240
+00:01:33.585 --> 00:01:41.739
 Count up by fives: 5, 10, 15, 20 —
 straight down the Italian alphabet to 95.
 
-00:01:42.240 --> 00:01:46.020
+00:01:41.739 --> 00:01:45.955
 50 is skipped for rare K, and 96 caps U.
 
-00:01:47.520 --> 00:01:51.820
+00:01:47.455 --> 00:01:51.505
 One clean arithmetic law locks the
 entire alphabet together at once.
 
-00:01:51.820 --> 00:01:57.695
+00:01:51.505 --> 00:01:57.285
 Even rare letters like B, F, and Q
 snap into place without guesswork.
 
-00:01:58.445 --> 00:02:01.935
+00:01:58.035 --> 00:02:01.107
 Could that ladder just be luck?
 
-00:02:01.935 --> 00:02:04.417
+00:02:01.107 --> 00:02:04.249
 Test every shifted or reversed step-5
 
-00:02:04.417 --> 00:02:06.984
+00:02:04.249 --> 00:02:07.425
 rule against Renaissance
 Italian letter pairs.
 
-00:02:06.984 --> 00:02:10.820
+00:02:07.425 --> 00:02:12.245
 Forward from 5 stands alone at the top.
 
-00:02:11.520 --> 00:02:15.542
+00:02:12.945 --> 00:02:17.240
 Now scramble the alphabet
 thousands of times at random.
 
-00:02:15.542 --> 00:02:18.368
+00:02:17.240 --> 00:02:20.577
 Random guesses huddle in a low bell curve,
 
-00:02:18.368 --> 00:02:21.120
+00:02:20.577 --> 00:02:23.685
 while the real ladder
 towers beyond chance.
 
-00:02:22.370 --> 00:02:27.929
-Apply that exact key, untouched, to
-a second letter sent months later.
+00:02:24.935 --> 00:02:28.977
+Now test the untouched July key
+on a second letter from October.
 
-00:02:27.929 --> 00:02:31.410
-Fresh Italian words snap
-cleanly into view at once.
+00:02:28.977 --> 00:02:32.320
+The step-5 backbone still holds,
 
-00:02:32.160 --> 00:02:36.554
-Watch the numbers come alive
-into real Renaissance history.
+00:02:32.320 --> 00:02:36.794
+pulling out clear phrases
+like to bring you and I send.
 
-00:02:36.554 --> 00:02:43.569
-Exchanging into gold, two thousand ducats
-in Venice, and a September deadline.
+00:02:36.794 --> 00:02:41.194
+Yet extra disguises still need tuning,
+so one word first reads ranento.
 
-00:02:43.569 --> 00:02:49.725
+00:02:41.194 --> 00:02:46.565
+Shifting X to M completes it:
+ramento, meaning I remind.
+
+00:02:47.315 --> 00:02:50.568
+Watch the July letter from
+Eger, Hungary come alive.
+
+00:02:50.568 --> 00:02:57.393
+To exchange into gold, and then: I
+had about two thousand exchanged.
+
+00:02:57.393 --> 00:03:01.942
+The next line names Messer
+Antonio the Venetian,
+
+00:03:01.942 --> 00:03:07.013
+followed by a September eighth deadline.
+
+00:03:07.013 --> 00:03:11.755
 Where faded ink blurs, honest
 historians leave a question mark.
 
-00:02:51.225 --> 00:02:55.974
+00:03:13.255 --> 00:03:18.044
 Five centuries after a Renaissance
 envoy locked away his secrets,
 
-00:02:55.974 --> 00:03:00.559
+00:03:18.044 --> 00:03:22.175
 a simple ladder of fives
 lets history speak.
 
-00:03:00.559 --> 00:03:08.150
+00:03:22.175 --> 00:03:28.760
 Careful statistics turns silent
 numbers back into human voices.

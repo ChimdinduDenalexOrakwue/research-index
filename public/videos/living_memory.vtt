@@ -1,168 +1,185 @@
 WEBVTT
 
-00:00:02.000 --> 00:00:06.795
+00:00:02.000 --> 00:00:08.268
 Inside almost every neural network
 hides a stubborn forgetting flaw.
 
-00:00:06.795 --> 00:00:10.980
+00:00:08.268 --> 00:00:11.690
 Teach it one new fact
 today, and it can quietly
 
-00:00:10.980 --> 00:00:13.720
+00:00:11.690 --> 00:00:14.510
 scramble skills it spent months learning.
 
-00:00:14.440 --> 00:00:17.024
+00:00:15.230 --> 00:00:18.067
 Why does that interference happen?
 
-00:00:17.024 --> 00:00:22.224
+00:00:18.067 --> 00:00:22.912
 Picture everything the network
 knows as arrows pointing in space.
 
-00:00:22.224 --> 00:00:24.539
+00:00:22.912 --> 00:00:25.186
 Whenever a new update leans along an old
 
-00:00:24.539 --> 00:00:27.580
+00:00:25.186 --> 00:00:28.510
 arrow, pushing one drags
 the other off course.
 
-00:00:28.300 --> 00:00:31.181
+00:00:29.230 --> 00:00:32.324
 One elegant fix borrows
 a pattern from the human
 
-00:00:31.181 --> 00:00:35.297
+00:00:32.324 --> 00:00:36.722
 brain: separate waking
 experience from quiet sleep.
 
-00:00:35.297 --> 00:00:39.399
+00:00:36.722 --> 00:00:39.576
 While awake, new facts
 flow into a temporary ring
 
-00:00:39.399 --> 00:00:42.675
+00:00:39.576 --> 00:00:42.540
 of scratch notes, leaving
 older skills untouched.
 
-00:00:43.355 --> 00:00:45.473
+00:00:43.220 --> 00:00:46.545
 Then comes sleep.
 
-00:00:45.473 --> 00:00:50.459
-A gentle wave sweeps across those
-temporary scratch notes, folding
+00:00:46.545 --> 00:00:50.396
+A gentle wave sweeps across
+those temporary scratch notes,
 
-00:00:50.459 --> 00:00:55.570
-their information smoothly into a
-compact, fixed-size memory plane.
+00:00:50.396 --> 00:00:56.440
+folding their information smoothly
+into a compact memory plane.
 
-00:00:56.820 --> 00:01:00.718
+00:00:57.690 --> 00:01:01.484
 Here is the geometric secret underneath.
 
-00:01:00.718 --> 00:01:06.792
+00:01:01.484 --> 00:01:07.627
 Imagine all your existing skills lying
 flat across this glowing blue floor.
 
-00:01:06.792 --> 00:01:12.645
+00:01:07.627 --> 00:01:12.985
 Whenever we save a new memory, we point
 its update straight upward — at 90°.
 
-00:01:13.365 --> 00:01:18.176
-Now shine a beam of light
-straight down from above.
+00:01:13.705 --> 00:01:16.432
+Now shine light straight down from above.
 
-00:01:18.176 --> 00:01:22.377
-Slide that upright arrow
-as high as you want,
+00:01:16.432 --> 00:01:20.280
+In smooth, ideal geometry, 90° shrinks the
 
-00:01:22.377 --> 00:01:28.841
-and check its shadow on
-the blue floor: exact 0.
+00:01:20.280 --> 00:01:23.586
+shadow to 0, sharply cutting interference.
 
-00:01:28.841 --> 00:01:32.760
-At 90°, new memories never
-push old skills at all.
+00:01:23.586 --> 00:01:30.086
+In real networks, low-bit rounding and
+curved layers still nudge the angle.
 
-00:01:34.310 --> 00:01:36.931
+00:01:30.086 --> 00:01:34.125
+A small residual shadow
+leaks onto the blue floor.
+
+00:01:35.575 --> 00:01:37.211
 There is one more subtle trick.
 
-00:01:36.931 --> 00:01:40.708
+00:01:37.211 --> 00:01:41.551
 If one loud fact hogs the
 update, quieter linked clues
 
-00:01:40.708 --> 00:01:43.983
+00:01:41.551 --> 00:01:44.678
 — where A leads to B leads
 to C — get drowned out.
 
-00:01:43.983 --> 00:01:48.537
+00:01:44.678 --> 00:01:49.064
 Giving every direction
 equal strength keeps
 
-00:01:48.537 --> 00:01:51.430
+00:01:49.064 --> 00:01:52.210
 both direct facts and chained clues sharp.
 
-00:01:52.180 --> 00:01:55.811
+00:01:52.960 --> 00:01:56.346
 Once sleep finishes,
 those temporary scratch
 
-00:01:55.811 --> 00:02:00.046
+00:01:56.346 --> 00:01:59.517
 notes dissolve completely
 into empty space.
 
-00:02:00.046 --> 00:02:03.650
+00:01:59.517 --> 00:02:04.390
 Zero pages of raw text stay
 saved anywhere in memory.
 
-00:02:04.900 --> 00:02:09.065
-Yet ask a specific question about
-what the network read earlier.
+00:02:05.590 --> 00:02:09.442
+When records stay narrow and
+structured, this loop works well.
 
-00:02:09.065 --> 00:02:13.243
-A bright inquiry pulse enters
-the memory plane, resonates
+00:02:09.442 --> 00:02:11.681
+Ask about a rare clinical patient tag.
 
-00:02:13.243 --> 00:02:17.200
-along those 90° directions, and
-echoes back the exact answer.
+00:02:11.681 --> 00:02:15.810
+A focused query pulls back the matching
+facts — without storing raw text.
 
-00:02:17.950 --> 00:02:21.976
-Think about what that geometry
-achieves over months and years.
+00:02:16.530 --> 00:02:18.721
+Saving raw pages piles taller without
 
-00:02:21.976 --> 00:02:26.055
-Saving raw notes piles
-taller forever without limit.
+00:02:18.721 --> 00:02:21.364
+limit, while the sleep core stays compact.
 
-00:02:26.055 --> 00:02:29.740
-Folding facts at 90° keeps
-one fixed, compact size.
+00:02:21.364 --> 00:02:26.040
+Still, steady memory is not free.
 
-00:02:30.460 --> 00:02:32.650
-Still, what happens when someone asks an
+00:02:26.040 --> 00:02:28.747
+Runtime projection bases
+guarding old directions
 
-00:02:32.650 --> 00:02:35.357
-everyday question needing no recent notes?
+00:02:28.747 --> 00:02:31.445
+add real memory overhead
+beyond that tiny core.
 
-00:02:35.357 --> 00:02:39.453
-Common words glide straight
-past a quiet rarity
+00:02:32.165 --> 00:02:35.246
+Selective gating shows a clear split.
 
-00:02:39.453 --> 00:02:42.755
-gate, leaving long-term
-memory fast asleep.
+00:02:35.246 --> 00:02:39.208
+Rare clinical patient tags
+sit far from everyday speech.
 
-00:02:43.435 --> 00:02:47.797
-Only when a rare, specific clue arrives
-does that crystal gate illuminate.
+00:02:39.208 --> 00:02:42.367
+A rarity gate slices
+that wide gap cleanly,
 
-00:02:47.797 --> 00:02:51.348
-It sends one focused beam
-to awaken the matching
+00:02:42.367 --> 00:02:45.185
+waking memory only for
+rare structured clues.
 
-00:02:51.348 --> 00:02:54.525
-memory, leaving everything
-else undisturbed.
+00:02:45.865 --> 00:02:48.466
+Move to broad everyday
+trivia or open-ended
 
-00:02:55.675 --> 00:03:01.655
+00:02:48.466 --> 00:02:50.577
+questions, and that gap vanishes.
+
+00:02:50.577 --> 00:02:54.128
+New facts share the same
+everyday words as old skills.
+
+00:02:54.128 --> 00:02:59.252
+The rarity gate misfires with false
+triggers, and general accuracy dips.
+
+00:02:59.252 --> 00:03:03.295
+Scaling beyond structured
+domains remains an open problem.
+
+00:03:04.445 --> 00:03:09.293
 Temporary awake notes, 90° sleep
-geometry, and selective recall.
+geometry, and selective gating.
 
-00:03:01.655 --> 00:03:08.775
-Simple spatial rules that let an AI
-keep learning — without forgetting.
+00:03:09.293 --> 00:03:14.125
+Practical tools for narrow
+structured records — with
+
+00:03:14.125 --> 00:03:17.475
+broad open-ended memory
+still an open challenge.

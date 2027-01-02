@@ -26,10 +26,10 @@ export const HISTORY_SCRIPT_VIDEOS: readonly HistoryScriptVideoItem[] = [
       id: 'italian-cipher-1520',
       badgeLabel: '1520 Italian Cipher',
       title: 'Cracking a 500-Year-Old Secret Letter',
-      duration: '3:11',
+      duration: '3:32',
       slug: 'italian_cipher_1520',
       posterSrc: '/videos/italian_cipher_1520.jpg',
-      videoUrl: '/videos/italian_cipher_1520.mp4?v=20885b48',
+      videoUrl: '/videos/italian_cipher_1520.mp4?v=6dffa9f5',
       captionsSrc: '/videos/italian_cipher_1520.vtt',
     },
     popover: {

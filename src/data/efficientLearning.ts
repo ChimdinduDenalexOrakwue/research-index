@@ -47,10 +47,10 @@ export const AI_PAPER_MODULES: readonly AiPaperModule[] = [
     video: {
       slug: 'tessera_2bit_lattices',
       title: 'How Sphere Packing Shrinks an AI to 2 Bits',
-      duration: '3:20',
+      duration: '3:32',
       posterSrc: '/videos/tessera_2bit_lattices.jpg',
       captionSrc: '/videos/tessera_2bit_lattices.vtt',
-      videoUrl: '/videos/tessera_2bit_lattices.mp4?v=435c3a5f',
+      videoUrl: '/videos/tessera_2bit_lattices.mp4?v=de2e6dac',
       posterAlt: 'E8 lattice sphere-packing geometry diagram for Tessera',
     },
     popover: {
@@ -71,10 +71,10 @@ export const AI_PAPER_MODULES: readonly AiPaperModule[] = [
     video: {
       slug: 'living_memory',
       title: 'How an AI Learns New Facts Without Forgetting',
-      duration: '3:12',
+      duration: '3:20',
       posterSrc: '/videos/living_memory.jpg',
       captionSrc: '/videos/living_memory.vtt',
-      videoUrl: '/videos/living_memory.mp4?v=0f17295a',
+      videoUrl: '/videos/living_memory.mp4?v=fe535d82',
       posterAlt: 'Perpendicular subspace update vectors rising above the knowledge plane for Living Memory',
     },
     popover: {
@@ -95,10 +95,10 @@ export const AI_PAPER_MODULES: readonly AiPaperModule[] = [
     video: {
       slug: 'dualfast_attention',
       title: 'Breaking the Attention Bottleneck With a 7-to-1 Highway',
-      duration: '3:07',
+      duration: '3:13',
       posterSrc: '/videos/dualfast_attention.jpg',
       captionSrc: '/videos/dualfast_attention.vtt',
-      videoUrl: '/videos/dualfast_attention.mp4?v=f489711c',
+      videoUrl: '/videos/dualfast_attention.mp4?v=2d2ade8e',
       posterAlt: 'Seven linear conveyor layers and one sharp spotlight diagram for DualFast',
     },
     popover: {
@@ -119,10 +119,10 @@ export const AI_PAPER_MODULES: readonly AiPaperModule[] = [
     video: {
       slug: 'isobit_proper_time',
       title: 'Why AI Should Measure Time in Surprise, Not Words',
-      duration: '2:59',
+      duration: '3:10',
       posterSrc: '/videos/isobit_proper_time.jpg',
       captionSrc: '/videos/isobit_proper_time.vtt',
-      videoUrl: '/videos/isobit_proper_time.mp4?v=5a46099d',
+      videoUrl: '/videos/isobit_proper_time.mp4?v=d5c52bd6',
       posterAlt: 'Raw bytes mapped onto constant-surprise proper information time for IsoBit',
     },
     popover: {

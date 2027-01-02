@@ -428,7 +428,7 @@ assert.deepEqual(
 );
 assert.deepEqual(
   AI_PAPER_MODULES.map((m) => m.video.duration),
-  ['3:20', '3:12', '3:07', '2:59', '3:05'],
+  ['3:32', '3:20', '3:13', '3:10', '3:05'],
   'AI_PAPER_MODULES video durations must match exact standalone lengths',
 );
 for (const mod of AI_PAPER_MODULES) {
@@ -460,7 +460,7 @@ const expectedScienceProjectVideos = [
   ['metalbio', 'metalbio_kernels', '2:59'],
   ['metalgraph-hybrid', 'metalgraph_hybrid_kernels', '2:39'],
   ['sievetok-metal', 'sievetok_metal_kernels', '2:56'],
-  ['exact-decode-kernels', 'gpu_serving_kernels', '2:42'],
+  ['exact-decode-kernels', 'gpu_serving_kernels', '2:46'],
   ['dna-storage', 'dna_storage_bounds', '2:45'],
   ['lefttosolve', 'erdos_and_lean_proofs', '3:25'],
 ];
@@ -497,7 +497,7 @@ for (const [id, slug, duration] of expectedScienceProjectVideos) {
 assert.deepEqual(
   HISTORY_SCRIPT_VIDEOS.map((h) => [h.video.slug, h.video.duration]),
   [
-    ['italian_cipher_1520', '3:11'],
+    ['italian_cipher_1520', '3:32'],
     ['ancient_scripts_khipu', '3:23'],
   ],
   'HISTORY_SCRIPT_VIDEOS must contain both history/ancient scripts videos with exact durations',

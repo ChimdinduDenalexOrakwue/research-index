@@ -1,165 +1,177 @@
 WEBVTT
 
-00:00:02.000 --> 00:00:09.603
+00:00:02.000 --> 00:00:09.483
 Hand a language model a whole novel,
 and it hits a steep geometric wall.
 
-00:00:09.603 --> 00:00:13.095
+00:00:09.483 --> 00:00:12.768
 How can it recall one subtle clue from 100
 
-00:00:13.095 --> 00:00:17.130
+00:00:12.768 --> 00:00:16.630
 pages back without drowning in extra work?
 
-00:00:17.850 --> 00:00:21.128
+00:00:17.350 --> 00:00:20.466
 In standard attention, every incoming word
 
-00:00:21.128 --> 00:00:24.836
+00:00:20.466 --> 00:00:24.307
 checks backward against
 every earlier word.
 
-00:00:24.836 --> 00:00:28.028
+00:00:24.307 --> 00:00:27.706
 Watch that web of glowing
 connections explode as words
 
-00:00:28.028 --> 00:00:32.370
+00:00:27.706 --> 00:00:32.205
 arrive, turning a clean ribbon
 into a dense traffic jam.
 
-00:00:33.110 --> 00:00:35.762
+00:00:32.945 --> 00:00:35.606
 Look at the scaling math underneath.
 
-00:00:35.762 --> 00:00:37.973
+00:00:35.606 --> 00:00:38.008
 Double the length of a story, and those
 
-00:00:37.973 --> 00:00:41.245
+00:00:38.008 --> 00:00:41.068
 checks do not double — they quadruple.
 
-00:00:41.245 --> 00:00:45.015
+00:00:41.068 --> 00:00:45.210
 That squared explosion quickly
 crowds out both speed and memory.
 
-00:00:45.735 --> 00:00:48.672
+00:00:45.930 --> 00:00:48.384
 Now try the opposite design: fold every
 
-00:00:48.672 --> 00:00:51.123
+00:00:48.384 --> 00:00:50.615
 new word into one compact rolling summary.
 
-00:00:51.123 --> 00:00:54.489
+00:00:50.615 --> 00:00:53.784
 Double the story length,
 and the workload only
 
-00:00:54.489 --> 00:00:58.695
+00:00:53.784 --> 00:00:56.825
 doubles — smooth linear
 speed with constant memory.
 
-00:00:59.415 --> 00:01:02.701
+00:00:57.545 --> 00:01:00.471
 There is a clear tradeoff.
 
-00:01:02.701 --> 00:01:06.234
+00:01:00.471 --> 00:01:04.424
 Pour dozens of distinct
 names and numbers into
 
-00:01:06.234 --> 00:01:10.487
+00:01:04.424 --> 00:01:09.697
 one tiny sponge, and fine
 details blur together.
 
-00:01:10.487 --> 00:01:16.875
+00:01:09.697 --> 00:01:14.710
 Ask later for one exact clue,
 and the summary can only guess.
 
-00:01:18.025 --> 00:01:22.477
+00:01:15.860 --> 00:01:20.563
 Here is the sweet spot: build
 a mixed highway across layers.
 
-00:01:22.477 --> 00:01:26.607
+00:01:20.563 --> 00:01:24.292
 7 fast lanes carry a sleek
 rolling summary, while
 
-00:01:26.607 --> 00:01:30.590
+00:01:24.292 --> 00:01:27.560
 1 golden lane beside
 them keeps exact lookups.
 
-00:01:31.330 --> 00:01:36.191
-Look what that 7-to-1 split
-immediately does to history memory.
+00:01:28.300 --> 00:01:30.571
+Look what that 7-to-1
+split does to memory.
 
-00:01:36.191 --> 00:01:39.779
-Instead of saving the
-entire story on every layer,
+00:01:30.571 --> 00:01:33.578
+Only 1 layer in 8 keeps the growing
 
-00:01:39.779 --> 00:01:44.160
-only 1 layer in 8 keeps
-it — cutting memory 8×.
+00:01:33.578 --> 00:01:36.444
+attention cache — shrinking that cache 8×.
 
-00:01:44.880 --> 00:01:48.468
+00:01:36.444 --> 00:01:40.990
+The 7 fast layers still hold
+a small fixed-size state,
+
+00:01:40.990 --> 00:01:44.950
+so total savings shine
+brightest on long documents.
+
+00:01:45.670 --> 00:01:49.170
 Watch both lane types
 work together smoothly.
 
-00:01:48.468 --> 00:01:51.986
+00:01:49.170 --> 00:01:52.268
 Incoming words glide rapidly
 down the 7 summary lanes.
 
-00:01:51.986 --> 00:01:56.597
+00:01:52.268 --> 00:01:57.011
 Then, the instant a specific
 detail matters, that 1
 
-00:01:56.597 --> 00:01:59.780
+00:01:57.011 --> 00:02:00.080
 golden lane leaps backward
 and locks onto the clue.
 
-00:02:01.230 --> 00:02:05.269
+00:02:01.530 --> 00:02:05.743
 Those 7 fast lanes weave flow,
 grammar, and broad context cheaply.
 
-00:02:05.269 --> 00:02:08.570
+00:02:05.743 --> 00:02:08.986
 Meanwhile, the single exact lane acts as
 
-00:02:08.570 --> 00:02:11.250
+00:02:08.986 --> 00:02:12.130
 an instant bookmark to any distant fact.
 
-00:02:11.970 --> 00:02:17.218
-Yet one sneaky glitch appears on
+00:02:12.850 --> 00:02:16.850
+Yet a sneaky glitch appears on
 books much longer than training.
 
-00:02:17.218 --> 00:02:21.271
-Across huge distances, separate
-clues drift toward nearly
+00:02:16.850 --> 00:02:22.048
+Without position clocks, distant
+clues can drift into similar
 
-00:02:21.271 --> 00:02:26.245
-identical directions — making the
-golden beam wobble onto a decoy.
+00:02:22.048 --> 00:02:26.010
+directions — making the golden
+beam wobble onto a decoy.
 
-00:02:26.985 --> 00:02:29.977
-A tiny geometric rotation
-fixes it cleanly.
+00:02:26.750 --> 00:02:30.396
+A tiny neighbor shift
+helps pry them apart.
 
-00:02:29.977 --> 00:02:35.059
+00:02:30.396 --> 00:02:34.925
 Gently blend a small slice of each
-word's neighbor into its address.
+word's nearby neighbors into its address.
 
-00:02:35.059 --> 00:02:37.904
+00:02:34.925 --> 00:02:37.684
 Even identical words now tilt apart,
 
-00:02:37.904 --> 00:02:41.365
-because their surrounding
-neighbors differ.
+00:02:37.684 --> 00:02:40.900
+because their surrounding phrases differ.
 
-00:02:42.085 --> 00:02:45.211
-That delicate neighbor
-tilt keeps distant clues
+00:02:41.620 --> 00:02:44.632
+That neighbor tilt separates
+matching phrases far past
 
-00:02:45.211 --> 00:02:48.756
-clearly separated — even
-far past training length.
+00:02:44.632 --> 00:02:48.948
+training length, guiding the
+golden beam onto the clue.
 
-00:02:48.756 --> 00:02:52.265
-Now the golden lookup beam snaps
-steadily onto the true target.
+00:02:48.948 --> 00:02:50.460
+Still, it is not a universal fix.
 
-00:02:53.615 --> 00:02:58.095
+00:02:50.460 --> 00:02:54.561
+Heavy cache compression or
+extreme exact-copy tests can still
+
+00:02:54.561 --> 00:02:58.440
+shake position-free keys, so
+steady recall takes careful design.
+
+00:02:59.790 --> 00:03:04.070
 7 fast summary lanes paired
-with 1 razor-sharp lookup lane.
+with 1 focused lookup lane.
 
-00:02:58.095 --> 00:03:04.235
+00:03:04.070 --> 00:03:09.735
 Turning a massive squared traffic
-jam into a smooth, exact highway.
+jam into a smooth, balanced highway.
