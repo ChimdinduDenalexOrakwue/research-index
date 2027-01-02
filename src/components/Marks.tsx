@@ -219,35 +219,6 @@ export function LightbulbIcon({ size = 16 }: { size?: number }) {
   );
 }
 
-export function ArchiveIcon({ size = 16 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 16 16" fill="none" aria-hidden="true">
-      <path
-        d="M3.25 1.75H9.55L12.75 4.95V14.25H3.25V1.75Z"
-        stroke="currentColor"
-        strokeWidth="1.3"
-        strokeLinejoin="miter"
-      />
-      <path d="M9.35 1.9V5.1H12.55" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="miter" />
-      <path
-        d="M6.2 3.7H7.5M7.5 5.3H8.8M6.2 6.9H7.5M7.5 8.5H8.8"
-        stroke="currentColor"
-        strokeWidth="1.3"
-        strokeLinecap="square"
-      />
-      <rect
-        x="6.1"
-        y="10.05"
-        width="2.8"
-        height="2.45"
-        rx="0.4"
-        stroke="currentColor"
-        strokeWidth="1.25"
-      />
-    </svg>
-  );
-}
-
 export function PaperIcon({ size = 16 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 16 16" fill="none" aria-hidden="true">

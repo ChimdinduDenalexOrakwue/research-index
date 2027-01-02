@@ -690,9 +690,6 @@ export function projectToLightboxVideo(project: ProjectItem): LightboxVideo | nu
   const githubLink = project.links.find((l) => l.kind === 'github');
   const iconLinks = !liveLink
     ? [
-        ...(archiveLink
-          ? [{ href: archiveLink.href, label: archiveLink.label, icon: 'archive' as const }]
-          : []),
         ...(docLink ? [{ href: docLink.href, label: docLink.label, icon: 'paper' as const }] : []),
         ...(githubLink
           ? [{ href: githubLink.href, label: githubLink.label, icon: 'github' as const }]
@@ -714,6 +711,13 @@ export function projectToLightboxVideo(project: ProjectItem): LightboxVideo | nu
           href: liveLink.href,
         }
       : undefined,
+    downloadLink:
+      !liveLink && archiveLink
+        ? {
+            label: archiveLink.label,
+            href: archiveLink.href,
+          }
+        : undefined,
     iconLinks: iconLinks && iconLinks.length > 0 ? iconLinks : undefined,
   };
 }

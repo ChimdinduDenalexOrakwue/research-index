@@ -246,6 +246,27 @@ for (const [id, label, href] of expectedArchiveLinks) {
   assert.equal(arch.href, href, `Unexpected archive href on ${id}`);
 }
 
+const downloadBtnTsx = fs.readFileSync(path.join(ROOT, 'src/components/DownloadButton.tsx'), 'utf8');
+const marksTsx = fs.readFileSync(path.join(ROOT, 'src/components/Marks.tsx'), 'utf8');
+const iconLinkTsx = fs.readFileSync(path.join(ROOT, 'src/components/IconLink.tsx'), 'utf8');
+assert.ok(downloadBtnTsx.includes('Download ↓'), 'DownloadButton.tsx must render "Download ↓"');
+assert.ok(
+  downloadBtnTsx.includes('data-download-btn="archive"') &&
+    downloadBtnTsx.includes('rel="noopener noreferrer"'),
+  'DownloadButton.tsx missing archive download attributes',
+);
+assert.ok(!marksTsx.includes('ArchiveIcon'), 'Marks.tsx must remove unused ArchiveIcon dead code');
+assert.ok(!iconLinkTsx.includes('ArchiveIcon'), 'IconLink.tsx must not import removed ArchiveIcon');
+for (const compFile of [
+  'src/components/CatalogSection.tsx',
+  'src/components/MetalKernelsSection.tsx',
+  'src/components/FeaturedCard.tsx',
+  'src/components/VideoLightbox.tsx',
+]) {
+  const src = fs.readFileSync(path.join(ROOT, compFile), 'utf8');
+  assert.ok(src.includes('<DownloadButton'), `${compFile} must render <DownloadButton`);
+}
+
 const liveLinks = PROJECTS.flatMap((p) => p.links.filter((l) => l.kind === 'live'));
 assert.equal(liveLinks.length, 12, `Expected 12 live tool links, found ${liveLinks.length}`);
 

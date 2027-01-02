@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type RefObject } from 'react';
 import { createPortal, flushSync } from 'react-dom';
+import { DownloadButton } from './DownloadButton.tsx';
 import { IconLink } from './IconLink.tsx';
 import {
   configureInlineMobileVideo,
@@ -20,7 +21,8 @@ export interface LightboxVideo {
   videoUrl: string;
   captionsSrc: string;
   primaryLink?: { label: string; href: string };
-  iconLinks?: readonly { href: string; label: string; icon: 'archive' | 'paper' | 'github' }[];
+  downloadLink?: { label: string; href: string };
+  iconLinks?: readonly { href: string; label: string; icon: 'paper' | 'github' }[];
 }
 
 interface VideoLightboxProps {
@@ -172,6 +174,14 @@ export function VideoLightbox({ video, onClose, videoRef: externalVideoRef }: Vi
               >
                 {video.primaryLink.label}
               </a>
+            )}
+            {video.downloadLink && (
+              <DownloadButton
+                href={video.downloadLink.href}
+                label={video.downloadLink.label}
+                variant="lightbox"
+                dataDownloadId={video.id}
+              />
             )}
             {video.iconLinks && video.iconLinks.length > 0 && (
               <div className="video-lightbox-icon-actions">

@@ -4,6 +4,7 @@ import {
   METAL_KERNEL_SCOPE_POPOVER,
   projectToLightboxVideo,
 } from '../data/projects.ts';
+import { DownloadButton } from './DownloadButton.tsx';
 import { IconLink } from './IconLink.tsx';
 import { InfoTooltip } from './InfoTooltip.tsx';
 import { ChevronDownIcon } from './Marks.tsx';
@@ -118,17 +119,28 @@ export function MetalKernelsSection({ onPlayVideo }: MetalKernelsSectionProps) {
                       )}
 
                       <div className="metal-kernel-body">
-                        <div className="metal-kernel-top">
-                          <h3 className="metal-kernel-name">{item.title}</h3>
+                        <h3 className="metal-kernel-name">{item.title}</h3>
+
+                        {item.video && (
+                          <p className="metal-kernel-video-title">{item.video.title}</p>
+                        )}
+
+                        <p className="metal-kernel-summary">
+                          {item.cardSummary ?? item.summary}
+                        </p>
+
+                        <div className="metal-kernel-actions">
+                          {archiveLink ? (
+                            <DownloadButton
+                              href={archiveLink.href}
+                              label={archiveLink.label}
+                              variant="catalog"
+                              dataDownloadId={item.id}
+                            />
+                          ) : (
+                            <span />
+                          )}
                           <div className="card-icon-actions">
-                            {archiveLink && (
-                              <IconLink
-                                href={archiveLink.href}
-                                label={archiveLink.label}
-                                icon="archive"
-                                variant="card"
-                              />
-                            )}
                             {docLink && (
                               <IconLink
                                 href={docLink.href}
@@ -156,14 +168,6 @@ export function MetalKernelsSection({ onPlayVideo }: MetalKernelsSectionProps) {
                             />
                           </div>
                         </div>
-
-                        {item.video && (
-                          <p className="metal-kernel-video-title">{item.video.title}</p>
-                        )}
-
-                        <p className="metal-kernel-summary">
-                          {item.cardSummary ?? item.summary}
-                        </p>
                       </div>
                     </article>
                   );

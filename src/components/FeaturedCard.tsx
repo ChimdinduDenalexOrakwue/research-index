@@ -1,5 +1,6 @@
 import type { ProjectItem } from '../data/projects.ts';
 import { projectToLightboxVideo } from '../data/projects.ts';
+import { DownloadButton } from './DownloadButton.tsx';
 import { IconLink } from './IconLink.tsx';
 import { InfoTooltip } from './InfoTooltip.tsx';
 import { ProjectMark } from './Marks.tsx';
@@ -89,18 +90,17 @@ export function FeaturedCard({ project, onPlayVideo }: FeaturedCardProps) {
           >
             Open ↗
           </a>
+        ) : archiveLink ? (
+          <DownloadButton
+            href={archiveLink.href}
+            label={archiveLink.label}
+            variant="primary"
+            dataDownloadId={project.id}
+          />
         ) : (
           <span />
         )}
         <div className="card-icon-actions">
-          {archiveLink && (
-            <IconLink
-              href={archiveLink.href}
-              label={archiveLink.label}
-              icon="archive"
-              variant="card"
-            />
-          )}
           {docLink && (
             <IconLink
               href={docLink.href}

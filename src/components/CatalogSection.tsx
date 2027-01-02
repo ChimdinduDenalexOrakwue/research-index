@@ -5,6 +5,7 @@ import {
   type DomainId,
 } from '../data/projects.ts';
 import { DomainFilterMenu } from './DomainFilterMenu.tsx';
+import { DownloadButton } from './DownloadButton.tsx';
 import { IconLink } from './IconLink.tsx';
 import { InfoTooltip } from './InfoTooltip.tsx';
 import { ProjectMark } from './Marks.tsx';
@@ -131,11 +132,7 @@ export function CatalogSection({
                     )}
                   </div>
 
-                  <div
-                    className={`catalog-tool-cell${
-                      !liveLink && archiveLink ? ' catalog-tool-cell-archive' : ''
-                    }`}
-                  >
+                  <div className="catalog-tool-cell">
                     {liveLink ? (
                       <a
                         href={liveLink.href}
@@ -147,11 +144,11 @@ export function CatalogSection({
                         Open ↗
                       </a>
                     ) : archiveLink ? (
-                      <IconLink
+                      <DownloadButton
                         href={archiveLink.href}
                         label={archiveLink.label}
-                        icon="archive"
-                        variant="card"
+                        variant="catalog"
+                        dataDownloadId={project.id}
                       />
                     ) : null}
                   </div>

@@ -48,6 +48,9 @@ SCIENCE_VIDEO_SLUGS: tuple[str, ...] = (
     "openadmet_drug_safety",
     "bbb_brain_entry",
     "huntington_kinetics",
+    "metalbio_kernels",
+    "metalgraph_hybrid_kernels",
+    "sievetok_metal_kernels",
     "gpu_serving_kernels",
     "dna_storage_bounds",
     "erdos_and_lean_proofs",
@@ -55,7 +58,7 @@ SCIENCE_VIDEO_SLUGS: tuple[str, ...] = (
     "ancient_scripts_khipu",
 )
 
-ALL_18_SLUGS: tuple[str, ...] = AI_VIDEO_SLUGS + SCIENCE_VIDEO_SLUGS
+ALL_21_SLUGS: tuple[str, ...] = AI_VIDEO_SLUGS + SCIENCE_VIDEO_SLUGS
 
 BANNED_VISIBLE_RE = re.compile(
     r"\b("
@@ -257,13 +260,13 @@ def test_hosting_gitignore_sync_script_and_cors_headers() -> None:
         _require(expected in pub_headers, f"Missing required _headers directive: {expected}")
 
 
-def test_dist_videos_contains_18_mp4s_18_posters_18_vtts() -> None:
+def test_dist_videos_contains_21_mp4s_21_posters_21_vtts() -> None:
     pub_videos = PUBLIC_DIR / "videos"
     dist_videos = DIST_DIR / "videos"
     _require(pub_videos.is_dir(), "Missing public/videos/")
     _require(dist_videos.is_dir(), "Missing dist/videos/ (run npm run build first)")
 
-    for slug in ALL_18_SLUGS:
+    for slug in ALL_21_SLUGS:
         src_dir = SCIENCE_VIDEOS_SRC if slug in SCIENCE_VIDEO_SLUGS else AI_VIDEOS_SRC
         src_mp4 = src_dir / f"{slug}.mp4"
         pub_mp4 = pub_videos / f"{slug}.mp4"
@@ -276,7 +279,7 @@ def test_dist_videos_contains_18_mp4s_18_posters_18_vtts() -> None:
         _require(_sha256_file(pub_mp4) == src_sha, f"public/videos/{slug}.mp4 SHA-256 mismatch")
         _require(_sha256_file(dist_mp4) == src_sha, f"dist/videos/{slug}.mp4 SHA-256 mismatch")
 
-    for slug in ALL_18_SLUGS:
+    for slug in ALL_21_SLUGS:
         pub_jpg = pub_videos / f"{slug}.jpg"
         dist_jpg = dist_videos / f"{slug}.jpg"
         pub_vtt = pub_videos / f"{slug}.vtt"
@@ -301,8 +304,8 @@ def test_live_http_media_and_headless_playwright_e2e() -> None:
     node_path, chrome_bin = _find_playwright_and_chromium()
     server, base_url = _start_dist_server()
     try:
-        # 1. Verify all 18 canonical .mp4 (HEAD + Range 0-1 -> 206 with exact Content-Length) and .vtt files
-        for slug in ALL_18_SLUGS:
+        # 1. Verify all 21 canonical .mp4 (HEAD + Range 0-1 -> 206 with exact Content-Length) and .vtt files
+        for slug in ALL_21_SLUGS:
             mp4_req = urllib.request.Request(f"{base_url}/videos/{slug}.mp4", method="HEAD")
             with urllib.request.urlopen(mp4_req, timeout=10) as resp:
                 _require(resp.status == 200, f"Expected 200 for /videos/{slug}.mp4, got {resp.status}")
@@ -382,7 +385,134 @@ const { chromium } = require('playwright');
       statStrips: document.querySelectorAll('.stat-strip, .conjecture-tally-strip, .ai-paper-meter').length,
       catalogNums: document.querySelectorAll('.catalog-num, .catalog-num-mobile, .project-index').length,
       filterCounts: document.querySelectorAll('.filter-count').length,
+      featuredHosts: document.querySelectorAll('.featured-meta-line, .project-host').length,
+      catalogHeaders: document.querySelectorAll('.catalog-col-header').length,
+      metalPkgCount: (document.body.innerText.match(/Metal\s+pkg/gi) || []).length,
+      metalCardArchives: [...document.querySelectorAll('#metal-kernels a[data-download-btn="archive"]')].map((a) => ({
+        href: a.getAttribute('href'),
+        label: a.getAttribute('aria-label'),
+        text: a.textContent?.trim() ?? '',
+        target: a.getAttribute('target'),
+        rel: a.getAttribute('rel'),
+      })),
+      catalogArchives: [...document.querySelectorAll('#catalog a[data-download-btn="archive"]')].map((a) => ({
+        href: a.getAttribute('href'),
+        label: a.getAttribute('aria-label'),
+        text: a.textContent?.trim() ?? '',
+        target: a.getAttribute('target'),
+        rel: a.getAttribute('rel'),
+      })),
+      catalogButtonAlignment: (() => {
+        const openBtn = document.querySelector('#catalog a.catalog-open-btn:not([data-download-btn])');
+        const dlBtns = [...document.querySelectorAll('#catalog a[data-download-btn="archive"]')];
+        const openRect = openBtn ? openBtn.getBoundingClientRect() : null;
+        return {
+          openHeight: openRect ? Math.round(openRect.height) : -1,
+          downloads: dlBtns.map((btn) => {
+            const r = btn.getBoundingClientRect();
+            const row = btn.closest('.catalog-row');
+            const vid = row?.querySelector('.catalog-video-btn')?.getBoundingClientRect();
+            const links = row?.querySelector('.catalog-links')?.getBoundingClientRect();
+            return {
+              id: btn.getAttribute('data-download-id'),
+              height: Math.round(r.height),
+              width: Math.round(r.width),
+              sameRowAsVideo: vid ? Math.abs(r.top - vid.top) <= 6 : true,
+              sameRowAsLinks: links ? Math.abs(r.top - links.top) <= 6 : true,
+            };
+          }),
+        };
+      })(),
     }));
+
+    const collapseChecks = [];
+    for (const [secKey, gridSel] of [
+      ['efficient-ai', '.ai-paper-grid'],
+      ['metal-kernels', '.metal-kernels-grid'],
+    ]) {
+      const btn = page.locator(`[data-section-collapse="${secKey}"]`);
+      const panel = page.locator(`[data-collapsible-panel="${secKey}"]`);
+      await btn.scrollIntoViewIfNeeded();
+      const readState = async () =>
+        page.evaluate(
+          ({ key, sel }) => {
+            const b = document.querySelector(`[data-section-collapse="${key}"]`);
+            const p = document.querySelector(`[data-collapsible-panel="${key}"]`);
+            const g = document.querySelector(sel);
+            const cs = p ? getComputedStyle(p) : null;
+            return {
+              expanded: b?.getAttribute('aria-expanded') ?? null,
+              inertAttr: p ? p.hasAttribute('inert') : null,
+              inertProp: p ? Boolean(p.inert) : null,
+              gridCount: g ? 1 : 0,
+              height: p ? Math.round(p.getBoundingClientRect().height) : -1,
+              transitionDur: cs?.transitionDuration ?? '',
+            };
+          },
+          { key: secKey, sel: gridSel },
+        );
+
+      const initial = await readState();
+      if (label === 'mobile') {
+        await btn.tap();
+      } else {
+        await btn.click();
+      }
+      await page.waitForTimeout(420);
+      const collapsed = await readState();
+      if (label === 'mobile') {
+        await btn.tap();
+      } else {
+        await btn.click();
+      }
+      await page.waitForTimeout(420);
+      const reopened = await readState();
+      collapseChecks.push({ secKey, initial, collapsed, reopened });
+    }
+
+    let archiveTooltipCheck = null;
+    if (label === 'desktop') {
+      const archLink = page.locator('#catalog a[data-download-btn="archive"]').first();
+      await archLink.scrollIntoViewIfNeeded();
+      await archLink.hover();
+      await page.waitForTimeout(220);
+      archiveTooltipCheck = await page.evaluate(() => {
+        const tip = document.querySelector('.icon-hover-tooltip.is-open');
+        if (!tip) return null;
+        const r = tip.getBoundingClientRect();
+        return {
+          text: tip.textContent?.trim() ?? '',
+          left: r.left,
+          right: r.right,
+          top: r.top,
+          bottom: r.bottom,
+          vw: window.innerWidth,
+          vh: window.innerHeight,
+        };
+      });
+      await page.mouse.move(10, 10);
+      await page.waitForTimeout(180);
+    }
+
+    let featuredGpuArchives = [];
+    if (label === 'desktop') {
+      const filterBtn = page.locator('[data-filter-trigger="featured"]');
+      await filterBtn.scrollIntoViewIfNeeded();
+      await filterBtn.click();
+      await page.locator('[data-filter-menu="featured"] [data-domain-option="gpu-kernels"]').click();
+      await page.waitForTimeout(220);
+      featuredGpuArchives = await page.evaluate(() =>
+        [...document.querySelectorAll('#tools a[data-download-btn="archive"]')].map((a) => ({
+          href: a.getAttribute('href'),
+          label: a.getAttribute('aria-label'),
+          text: a.textContent?.trim() ?? '',
+          target: a.getAttribute('target'),
+          rel: a.getAttribute('rel'),
+        })),
+      );
+      await page.locator('[data-filter-clear="featured"]').click();
+      await page.waitForTimeout(220);
+    }
 
     const modals = [];
     let tooltipsChecked = 0;
@@ -391,12 +521,14 @@ const { chromium } = require('playwright');
       ? [
           ['featured', '[data-featured-video-play="thermoab"]', '/videos/thermoab_antibodies.mp4', '/videos/thermoab_antibodies.vtt'],
           ['ai-isobit', '[data-video-play="isobit"]', '/videos/isobit_proper_time.mp4', '/videos/isobit_proper_time.vtt'],
+          ['metal-bio', '[data-metal-video-play="metalbio"]', '/videos/metalbio_kernels.mp4', '/videos/metalbio_kernels.vtt'],
           ['catalog', '[data-catalog-video-play="solid-electrolytes"]', '/videos/solid_electrolytes.mp4', '/videos/solid_electrolytes.vtt'],
           ['history', '[data-history-video-play="italian-cipher-1520"]', '/videos/italian_cipher_1520.mp4', '/videos/italian_cipher_1520.vtt'],
         ]
       : [
           ['mobile-featured', '[data-featured-video-play="thermoab"]', '/videos/thermoab_antibodies.mp4', '/videos/thermoab_antibodies.vtt'],
           ['mobile-isobit', '[data-video-play="isobit"]', '/videos/isobit_proper_time.mp4', '/videos/isobit_proper_time.vtt'],
+          ['mobile-metal', '[data-metal-video-play="metalgraph-hybrid"]', '/videos/metalgraph_hybrid_kernels.mp4', '/videos/metalgraph_hybrid_kernels.vtt'],
         ];
 
     for (const [kind, sel, expMp4, expVtt] of triggers) {
@@ -429,6 +561,7 @@ const { chromium } = require('playwright');
           cueCount = firstTrack.cues ? firstTrack.cues.length : 0;
           firstTrack.mode = 'disabled';
         }
+        const dlBtn = modal?.querySelector('a[data-download-btn="archive"]');
         return {
           modalId: modal?.getAttribute('data-video-lightbox'),
           videoSrc: vid?.getAttribute('src'),
@@ -443,6 +576,13 @@ const { chromium } = require('playwright');
           toggleWorked,
           cueCount,
           errorCode: vid?.error ? vid.error.code : null,
+          lightboxDownload: dlBtn
+            ? {
+                href: dlBtn.getAttribute('href'),
+                label: dlBtn.getAttribute('aria-label'),
+                text: dlBtn.textContent?.trim() ?? '',
+              }
+            : null,
         };
       });
       if (label === 'mobile') {
@@ -494,7 +634,7 @@ const { chromium } = require('playwright');
     }
 
     await context.close();
-    return { label, overflowPx, consoleErrors, pageErrors, failedLocal, posters, modals, tooltipsChecked, visibleText, uiAudit };
+    return { label, overflowPx, consoleErrors, pageErrors, failedLocal, posters, modals, tooltipsChecked, visibleText, uiAudit, collapseChecks, archiveTooltipCheck, featuredGpuArchives };
   }
 
   const desktop = await verifyViewport({ width: 1440, height: 900 }, 'desktop');
@@ -536,9 +676,78 @@ const { chromium } = require('playwright');
             _require(audit["statStrips"] == 0, f"{key} leaked marketing KPI strips/meters: {audit}")
             _require(audit["catalogNums"] == 0, f"{key} leaked item numbering: {audit}")
             _require(audit["filterCounts"] == 0, f"{key} leaked filter tab counts: {audit}")
+            _require(audit["featuredHosts"] == 0, f"{key} leaked Featured URL/host line: {audit}")
+            _require(audit["catalogHeaders"] == 0, f"{key} leaked Catalog top column header bar: {audit}")
+            _require(audit["metalPkgCount"] == 0, f"{key} leaked removed 'Metal pkg' text: {audit}")
+
+            expected_archive_specs = [
+                {
+                    "href": "https://zenodo.org/records/25890388/files/metalbio-v0.1.0.tar.gz?download=1",
+                    "label": "Download metalbio-v0.1.0.tar.gz",
+                    "text": "Download ↓",
+                    "target": "_blank",
+                    "rel": "noopener noreferrer",
+                },
+                {
+                    "href": "https://zenodo.org/records/25890390/files/metalgraph-hybrid-v0.1.0.tar.gz?download=1",
+                    "label": "Download metalgraph-hybrid-v0.1.0.tar.gz",
+                    "text": "Download ↓",
+                    "target": "_blank",
+                    "rel": "noopener noreferrer",
+                },
+                {
+                    "href": "https://zenodo.org/records/25890392/files/sievetok-metal-v0.1.0.tar.gz?download=1",
+                    "label": "Download sievetok-metal-v0.1.0.tar.gz",
+                    "text": "Download ↓",
+                    "target": "_blank",
+                    "rel": "noopener noreferrer",
+                },
+            ]
+            _require(
+                audit["metalCardArchives"] == expected_archive_specs,
+                f"{key} #metal-kernels Download buttons mismatch: {audit['metalCardArchives']}",
+            )
+            _require(
+                audit["catalogArchives"] == expected_archive_specs,
+                f"{key} #catalog Download buttons mismatch: {audit['catalogArchives']}",
+            )
+            align = audit["catalogButtonAlignment"]
+            _require(
+                align["openHeight"] == 30 and len(align["downloads"]) == 3,
+                f"{key} catalog button alignment check failed: {align}",
+            )
+            for dl in align["downloads"]:
+                _require(
+                    dl["height"] == align["openHeight"] and dl["sameRowAsVideo"] and dl["sameRowAsLinks"],
+                    f"{key} catalog Download button height/row mismatch: {dl} vs openHeight={align['openHeight']}",
+                )
+
+            for c in entry["collapseChecks"]:
+                init_s = c["initial"]
+                coll_s = c["collapsed"]
+                reop_s = c["reopened"]
+                _require(
+                    init_s["expanded"] == "true"
+                    and init_s["inertAttr"] is False
+                    and init_s["inertProp"] is False
+                    and init_s["gridCount"] == 1
+                    and init_s["height"] > 100
+                    and "0.34s" in init_s["transitionDur"]
+                    and coll_s["expanded"] == "false"
+                    and coll_s["inertAttr"] is True
+                    and coll_s["inertProp"] is True
+                    and coll_s["gridCount"] == 1
+                    and coll_s["height"] <= 1
+                    and reop_s["expanded"] == "true"
+                    and reop_s["inertAttr"] is False
+                    and reop_s["inertProp"] is False
+                    and reop_s["gridCount"] == 1
+                    and reop_s["height"] > 100,
+                    f"{key} smooth CSS Grid collapsible toggle failed for {c}",
+                )
 
             posters = entry["posters"]
-            _require(len(posters) == 18, f"{key} expected 18 unique posters, found {len(posters)}")
+            _require(len(posters) == 21, f"{key} expected 21 unique posters, found {len(posters)}")
             for src, info in posters:
                 _require(
                     info["complete"] and info["w"] == 1280 and info["h"] == 720,
@@ -555,7 +764,7 @@ const { chromium } = require('playwright');
                 f"/videos/{slug}.mp4": _sha256_file(
                     (SCIENCE_VIDEOS_SRC if slug in SCIENCE_VIDEO_SLUGS else AI_VIDEOS_SRC) / f"{slug}.mp4"
                 )[:8]
-                for slug in ALL_18_SLUGS
+                for slug in ALL_21_SLUGS
             }
             for m in entry["modals"]:
                 expected_busted = f"{m['expMp4']}?v={expected_sha8_by_path[m['expMp4']]}"
@@ -578,9 +787,56 @@ const { chromium } = require('playwright');
                 _require(m["closed"], f"Modal {m['kind']} did not close cleanly")
                 _require(m["focusRestored"], f"Modal {m['kind']} did not restore focus on Escape")
 
-        _require(len(report["desktop"]["modals"]) == 4, "Expected 4 desktop modal checks (incl. IsoBit)")
-        _require(len(report["mobile"]["modals"]) == 2, "Expected 2 mobile touch modal checks (incl. IsoBit)")
+        _require(len(report["desktop"]["modals"]) == 5, "Expected 5 desktop modal checks (incl. IsoBit & MetalBio)")
+        _require(len(report["mobile"]["modals"]) == 3, "Expected 3 mobile touch modal checks (incl. IsoBit & MetalGraph Hybrid)")
+        metal_modal = next(m for m in report["desktop"]["modals"] if m["kind"] == "metal-bio")
+        _require(
+            metal_modal["lightboxDownload"]
+            == {
+                "href": "https://zenodo.org/records/25890388/files/metalbio-v0.1.0.tar.gz?download=1",
+                "label": "Download metalbio-v0.1.0.tar.gz",
+                "text": "Download ↓",
+            },
+            f"MetalBio VideoLightbox missing Download ↓ button: {metal_modal}",
+        )
+        _require(
+            report["desktop"]["featuredGpuArchives"]
+            == [
+                {
+                    "href": "https://zenodo.org/records/25890388/files/metalbio-v0.1.0.tar.gz?download=1",
+                    "label": "Download metalbio-v0.1.0.tar.gz",
+                    "text": "Download ↓",
+                    "target": "_blank",
+                    "rel": "noopener noreferrer",
+                },
+                {
+                    "href": "https://zenodo.org/records/25890390/files/metalgraph-hybrid-v0.1.0.tar.gz?download=1",
+                    "label": "Download metalgraph-hybrid-v0.1.0.tar.gz",
+                    "text": "Download ↓",
+                    "target": "_blank",
+                    "rel": "noopener noreferrer",
+                },
+                {
+                    "href": "https://zenodo.org/records/25890392/files/sievetok-metal-v0.1.0.tar.gz?download=1",
+                    "label": "Download sievetok-metal-v0.1.0.tar.gz",
+                    "text": "Download ↓",
+                    "target": "_blank",
+                    "rel": "noopener noreferrer",
+                },
+            ],
+            f"Featured GPU Kernels filter Download ↓ buttons mismatch: {report['desktop']['featuredGpuArchives']}",
+        )
         _require(report["desktop"]["tooltipsChecked"] == 6, "Expected 6 tooltip checks on desktop")
+        arch_tip = report["desktop"]["archiveTooltipCheck"]
+        _require(
+            arch_tip is not None
+            and arch_tip["text"] == "Download metalbio-v0.1.0.tar.gz"
+            and arch_tip["left"] >= 0
+            and arch_tip["right"] <= arch_tip["vw"] + 1
+            and arch_tip["top"] >= 0
+            and arch_tip["bottom"] <= arch_tip["vh"] + 1,
+            f"Desktop archive tooltip missing or clipped: {arch_tip}",
+        )
     finally:
         server.shutdown()
         server.server_close()

@@ -1556,19 +1556,12 @@ main {
 }
 
 .metal-kernel-body {
-  padding: 13px 15px 15px;
+  padding: 13px 15px 14px;
   display: flex;
   flex-direction: column;
   gap: 6px;
   flex: 1 0 auto;
   min-width: 0;
-}
-
-.metal-kernel-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
 }
 
 .metal-kernel-name {
@@ -1600,6 +1593,15 @@ main {
   font-weight: 400;
   color: var(--color-ink-secondary);
   margin: 0;
+  flex: 1 0 auto;
+}
+
+.metal-kernel-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 12px;
+  padding-top: 6px;
 }
 
 /* ---------- Dark Cinema Video Lightbox ---------- */
@@ -1855,7 +1857,7 @@ main {
 .catalog-row {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 114px 96px 112px;
+  grid-template-columns: minmax(0, 1fr) 114px 114px 106px;
   gap: 18px;
   align-items: center;
   padding: 13px 20px;
@@ -2096,7 +2098,10 @@ main {
   line-height: 1;
   font-weight: 500;
   white-space: nowrap;
-  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+  transition:
+    background-color var(--dur-icon-wash) var(--ease-editorial),
+    border-color var(--dur-icon-wash) var(--ease-editorial),
+    color var(--dur-icon-wash) var(--ease-editorial);
 }
 
 .catalog-open-btn:hover {
@@ -2682,7 +2687,7 @@ main {
   }
 
   .catalog-row {
-    grid-template-columns: minmax(0, 1fr) 108px 88px 104px;
+    grid-template-columns: minmax(0, 1fr) 108px 110px 102px;
     gap: 12px;
     padding: 13px 16px;
   }
@@ -2710,15 +2715,6 @@ main {
     flex: 0 0 auto;
     width: auto;
     justify-content: flex-start;
-  }
-
-  .catalog-tool-cell.catalog-tool-cell-archive {
-    margin-left: auto;
-    margin-right: -8px;
-  }
-
-  .catalog-tool-cell.catalog-tool-cell-archive + .catalog-links {
-    margin-left: 0;
   }
 
   .catalog-links {
@@ -2830,6 +2826,8 @@ main {
 
   .video-lightbox-actions {
     justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
   }
 
   .section-head-row {
@@ -2930,8 +2928,8 @@ main {
     gap: 8px 10px;
   }
 
-  .catalog-tool-cell.catalog-tool-cell-archive {
-    margin-right: -6px;
+  .catalog-open-btn {
+    padding: 0 10px;
   }
 
   .catalog-title-row {
