@@ -1,0 +1,146 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.939
+Before an AI reads a single word,
+it turns raw letters into numbers.
+
+00:00:05.939 --> 00:00:13.335
+Rather than one code per letter, it
+glues common letter chunks into tokens.
+
+00:00:14.015 --> 00:00:16.400
+The standard recipe is Byte-Pair Encoding.
+
+00:00:16.400 --> 00:00:20.596
+Starting from single letters,
+it finds the highest-priority
+
+00:00:20.596 --> 00:00:24.405
+neighboring pair, glues them,
+and repeats step by step.
+
+00:00:25.085 --> 00:00:32.213
+A graphics chip has thousands of
+cores, so why not slice a book evenly?
+
+00:00:32.213 --> 00:00:35.694
+Cut right through the word lowest, and two
+
+00:00:35.694 --> 00:00:39.290
+cores glue lo and west
+instead of low and est!
+
+00:00:40.540 --> 00:00:43.596
+To run safely in parallel, we need natural
+
+00:00:43.596 --> 00:00:47.038
+breakpoints where merges never cross.
+
+00:00:47.038 --> 00:00:52.210
+Spaces before words and line breaks
+act like clean invisible walls.
+
+00:00:52.890 --> 00:00:55.805
+In one parallel sweep, thousands of GPU
+
+00:00:55.805 --> 00:00:58.066
+threads scan the whole page together.
+
+00:00:58.066 --> 00:01:04.270
+They spot those safe walls and slice
+a giant text into independent pieces.
+
+00:01:05.450 --> 00:01:08.796
+Yet gluing every word pair
+by pair is still slow.
+
+00:01:08.796 --> 00:01:14.635
+In 2026, Zhang and Cao built
+SieveTok on one clear fact.
+
+00:01:14.635 --> 00:01:19.325
+Most everyday words already
+sit whole in the dictionary.
+
+00:01:19.985 --> 00:01:21.994
+Picture a glowing sieve at work.
+
+00:01:21.994 --> 00:01:25.468
+Common pieces like the, of, and function
+
+00:01:25.468 --> 00:01:29.299
+hash straight through
+a fast parallel table.
+
+00:01:29.299 --> 00:01:33.075
+They drop out as finished
+tokens in one step.
+
+00:01:33.755 --> 00:01:38.093
+Only rare, unfamiliar chunks miss the
+sieve and enter a small side lane.
+
+00:01:38.093 --> 00:01:41.720
+There they run exact pair-by-pair gluing.
+
+00:01:41.720 --> 00:01:47.065
+Every token stays 100% bit-for-bit
+identical to the slow serial algorithm.
+
+00:01:48.365 --> 00:01:53.138
+On a desktop graphics card,
+one hardware drag remains.
+
+00:01:53.138 --> 00:01:56.906
+Text starts in CPU memory,
+so shipping bytes across
+
+00:01:56.906 --> 00:02:00.130
+a narrow bridge and
+back eats half the time.
+
+00:02:00.810 --> 00:02:06.708
+Unified-memory chips like Apple
+Silicon push this idea even further.
+
+00:02:06.708 --> 00:02:09.860
+CPU and GPU share one memory pool, reading
+
+00:02:09.860 --> 00:02:12.900
+text bytes right in place with zero copy.
+
+00:02:14.150 --> 00:02:18.230
+Honest science also maps
+where a shortcut breaks.
+
+00:02:18.230 --> 00:02:22.416
+Look at scripts with no
+spaces, like continuous Chinese
+
+00:02:22.416 --> 00:02:26.030
+or Japanese text, or an
+unbroken wall of digits.
+
+00:02:26.710 --> 00:02:30.624
+With almost no safe
+breakpoints, thousands of GPU
+
+00:02:30.624 --> 00:02:35.413
+cores sit dark while one
+serial lane grinds through.
+
+00:02:35.413 --> 00:02:39.060
+On tiny or unbroken text,
+a nimble CPU still wins.
+
+00:02:40.260 --> 00:02:44.327
+On real prose and code, every
+layer clicks into harmony.
+
+00:02:44.327 --> 00:02:49.440
+Safe cuts, a static
+sieve, exact fallback, and
+
+00:02:49.440 --> 00:02:53.320
+shared memory turn text
+into numbers at GPU speed.

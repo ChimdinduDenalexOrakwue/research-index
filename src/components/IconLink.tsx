@@ -8,7 +8,7 @@ interface IconLinkProps {
   href: string;
   label: string;
   icon: IconLinkGlyph;
-  variant?: 'header' | 'card' | 'footer';
+  variant?: 'header' | 'card' | 'footer' | 'lightbox';
   dataAiPaperDoi?: string;
 }
 

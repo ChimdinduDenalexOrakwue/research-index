@@ -1,3 +1,4 @@
+import { useId, useState } from 'react';
 import {
   AI_EXPLORER_GITHUB_URL,
   AI_EXPLORER_SCOPE_POPOVER,
@@ -7,7 +8,7 @@ import {
 import { AI_EXPLORER_URL } from '../data/projects.ts';
 import { IconLink } from './IconLink.tsx';
 import { InfoTooltip } from './InfoTooltip.tsx';
-import { DualFastMark } from './Marks.tsx';
+import { ChevronDownIcon, DualFastMark } from './Marks.tsx';
 import type { LightboxVideo } from './VideoLightbox.tsx';
 
 interface EfficientLearningSectionProps {
@@ -15,6 +16,9 @@ interface EfficientLearningSectionProps {
 }
 
 export function EfficientLearningSection({ onPlayVideo }: EfficientLearningSectionProps) {
+  const [expanded, setExpanded] = useState(true);
+  const panelId = useId();
+
   return (
     <section
       id="efficient-ai"
@@ -22,7 +26,7 @@ export function EfficientLearningSection({ onPlayVideo }: EfficientLearningSecti
       aria-labelledby="efficient-ai-heading"
     >
       <div className="container">
-        <div className="ai-explorer-head">
+        <div className={`ai-explorer-head${expanded ? '' : ' is-collapsed'}`}>
           <div className="section-head-copy">
             <div className="section-title-inline">
               <DualFastMark size={24} className="ai-section-mark" />
@@ -60,10 +64,26 @@ export function EfficientLearningSection({ onPlayVideo }: EfficientLearningSecti
                 variant="card"
               />
             </div>
+            <button
+              type="button"
+              className={`section-collapse-btn${expanded ? ' is-expanded' : ''}`}
+              aria-expanded={expanded}
+              aria-controls={panelId}
+              aria-label={
+                expanded
+                  ? 'Collapse Efficient Learning section'
+                  : 'Expand Efficient Learning section'
+              }
+              data-section-collapse="efficient-ai"
+              onClick={() => setExpanded((prev) => !prev)}
+            >
+              <ChevronDownIcon size={12} className="section-collapse-chevron" />
+            </button>
           </div>
         </div>
 
-        <div className="ai-paper-grid" aria-label="Papers in the Efficient Learning explorer">
+        {expanded && (
+          <div id={panelId} className="ai-paper-grid" aria-label="Papers in the Efficient Learning explorer">
           {AI_PAPER_MODULES.map((mod) => (
             <article key={mod.id} className="ai-paper-tile" data-ai-module-id={mod.id}>
               <button
@@ -129,6 +149,7 @@ export function EfficientLearningSection({ onPlayVideo }: EfficientLearningSecti
             </article>
           ))}
         </div>
+        )}
       </div>
     </section>
   );

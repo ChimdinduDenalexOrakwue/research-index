@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type RefObject } from 'react';
 import { createPortal, flushSync } from 'react-dom';
+import { IconLink } from './IconLink.tsx';
 import {
   configureInlineMobileVideo,
   formatVideoErrorTelemetry,
@@ -19,6 +20,7 @@ export interface LightboxVideo {
   videoUrl: string;
   captionsSrc: string;
   primaryLink?: { label: string; href: string };
+  iconLinks?: readonly { href: string; label: string; icon: 'paper' | 'github' }[];
 }
 
 interface VideoLightboxProps {
@@ -170,6 +172,19 @@ export function VideoLightbox({ video, onClose, videoRef: externalVideoRef }: Vi
               >
                 {video.primaryLink.label}
               </a>
+            )}
+            {video.iconLinks && video.iconLinks.length > 0 && (
+              <div className="video-lightbox-icon-actions">
+                {video.iconLinks.map((link) => (
+                  <IconLink
+                    key={link.href}
+                    href={link.href}
+                    label={link.label}
+                    icon={link.icon}
+                    variant="lightbox"
+                  />
+                ))}
+              </div>
             )}
             <button
               ref={closeBtnRef}

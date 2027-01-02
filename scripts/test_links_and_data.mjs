@@ -78,33 +78,36 @@ const expectedIds = [
   'openadmet',
   'bbb-kpuu',
   'huntington-kinetics',
+  'metalbio',
+  'metalgraph-hybrid',
+  'sievetok-metal',
   'exact-decode-kernels',
   'dna-storage',
   'lefttosolve',
   'dualfast',
 ];
-assert.deepEqual(idMatches, expectedIds, 'Project IDs must match expected 12 projects in exact order');
+assert.deepEqual(idMatches, expectedIds, 'Project IDs must match expected 15 projects in exact order');
 
-// 3. Domain counts check (6 biology, 3 quantum, 2 ai, 1 materials = 12)
-const domainCounts = { biology: 0, quantum: 0, ai: 0, materials: 0 };
-for (const m of projectsBlock.matchAll(/domain:\s*'(biology|quantum|ai|materials)'/g)) {
+// 3. Domain counts check (6 biology, 3 quantum, 1 ai, 1 materials, 4 gpu-kernels = 15)
+const domainCounts = { biology: 0, quantum: 0, ai: 0, materials: 0, 'gpu-kernels': 0 };
+for (const m of projectsBlock.matchAll(/domain:\s*'(biology|quantum|ai|materials|gpu-kernels)'/g)) {
   domainCounts[m[1]] += 1;
 }
 assert.deepEqual(
   domainCounts,
-  { biology: 6, quantum: 3, ai: 2, materials: 1 },
-  'Domain counts must be Biology=6, Quantum=3, AI & Systems=2, Materials=1 (total 12)',
+  { biology: 6, quantum: 3, ai: 1, materials: 1, 'gpu-kernels': 4 },
+  'Domain counts must be Biology=6, Quantum=3, AI & Systems=1, Materials=1, GPU Kernels=4 (total 15)',
 );
 
-// 4. Tier counts check (4 featured, 8 catalog)
+// 4. Tier counts check (4 featured, 11 catalog)
 const tierCounts = { featured: 0, catalog: 0 };
 for (const m of projectsBlock.matchAll(/tier:\s*'(featured|catalog)'/g)) {
   tierCounts[m[1]] += 1;
 }
 assert.deepEqual(
   tierCounts,
-  { featured: 4, catalog: 8 },
-  'Tier counts must be 4 featured + 8 catalog',
+  { featured: 4, catalog: 11 },
+  'Tier counts must be 4 featured + 11 catalog',
 );
 
 // 5. Honest Partial status strictly on Blood-Brain Barrier Entry
@@ -155,6 +158,12 @@ const requiredUrls = [
   'https://exact-decode-kernels.pages.dev',
   'https://doi.org/10.5281/zenodo.25245315',
   'https://github.com/ChimdinduDenalexOrakwue/exact-decode-kernels',
+  'https://github.com/ChimdinduDenalexOrakwue/metalbio',
+  'https://github.com/ChimdinduDenalexOrakwue/metalbio/releases/tag/v0.1.0',
+  'https://github.com/ChimdinduDenalexOrakwue/metalgraph-hybrid',
+  'https://github.com/ChimdinduDenalexOrakwue/metalgraph-hybrid/releases/tag/v0.1.0',
+  'https://github.com/ChimdinduDenalexOrakwue/sievetok-metal',
+  'https://github.com/ChimdinduDenalexOrakwue/sievetok-metal/releases/tag/v0.1.0',
   'https://combinatorial-certificates.pages.dev',
   'https://doi.org/10.5281/zenodo.24711884',
   'https://github.com/ChimdinduDenalexOrakwue/alzh-unsolved-solutions',
@@ -181,6 +190,7 @@ const {
   AI_EXPLORER_URL,
   DOMAIN_TABS,
   FEATURED_PROJECTS,
+  METAL_KERNEL_PROJECTS,
   PROJECTS,
   filterCatalogProjects,
   filterFeaturedProjects,
@@ -208,8 +218,13 @@ assert.ok(
 assert.ok(!appTsx.includes('stat-strip'), 'App.tsx must not render a hero marketing KPI stat-strip');
 assert.deepEqual(
   DOMAIN_TABS.map((t) => t.label),
-  ['All', 'Biology', 'Quantum & Math', 'AI & Systems', 'Materials'],
-  'DOMAIN_TABS must use clean 5-option unnumbered labels',
+  ['All', 'Biology', 'Quantum & Math', 'AI & Systems', 'Materials', 'GPU Kernels'],
+  'DOMAIN_TABS must use clean 6-option unnumbered labels including GPU Kernels',
+);
+assert.deepEqual(
+  METAL_KERNEL_PROJECTS.map((p) => p.id),
+  ['metalbio', 'metalgraph-hybrid', 'sievetok-metal'],
+  'METAL_KERNEL_PROJECTS must contain the 3 Apple Silicon Metal packages in exact order',
 );
 
 const liveLinks = PROJECTS.flatMap((p) => p.links.filter((l) => l.kind === 'live'));
@@ -364,6 +379,9 @@ const expectedScienceProjectVideos = [
   ['openadmet', 'openadmet_drug_safety', '2:51'],
   ['bbb-kpuu', 'bbb_brain_entry', '3:05'],
   ['huntington-kinetics', 'huntington_kinetics', '2:38'],
+  ['metalbio', 'metalbio_kernels', '2:59'],
+  ['metalgraph-hybrid', 'metalgraph_hybrid_kernels', '2:39'],
+  ['sievetok-metal', 'sievetok_metal_kernels', '2:56'],
   ['exact-decode-kernels', 'gpu_serving_kernels', '2:42'],
   ['dna-storage', 'dna_storage_bounds', '2:45'],
   ['lefttosolve', 'erdos_and_lean_proofs', '3:25'],
@@ -435,10 +453,10 @@ const scienceSlugs = [
   ...expectedScienceProjectVideos.map(([, slug]) => slug),
   ...HISTORY_SCRIPT_VIDEOS.map((h) => h.video.slug),
 ];
-const all18Slugs = [...aiSlugs, ...scienceSlugs];
-assert.equal(all18Slugs.length, 18, 'Expected exactly 18 total embedded videos');
+const all21Slugs = [...aiSlugs, ...scienceSlugs];
+assert.equal(all21Slugs.length, 21, 'Expected exactly 21 total embedded videos');
 
-for (const slug of all18Slugs) {
+for (const slug of all21Slugs) {
   const posterPath = path.join(publicVideosDir, `${slug}.jpg`);
   const captionPath = path.join(publicVideosDir, `${slug}.vtt`);
   assert.ok(fs.existsSync(posterPath), `Missing video poster: /videos/${slug}.jpg`);
@@ -535,7 +553,7 @@ const allCatalog = filterCatalogProjects('all');
 assert.deepEqual(
   allCatalog.map((p) => p.id),
   expectedIds,
-  "filterCatalogProjects('all') must return all 12 projects",
+  "filterCatalogProjects('all') must return all 15 projects",
 );
 assert.deepEqual(
   FEATURED_PROJECTS.map((p) => p.id),
@@ -544,13 +562,19 @@ assert.deepEqual(
 );
 assert.equal(filterCatalogProjects('biology').length, 6, 'Biology filter must return 6 projects');
 assert.equal(filterCatalogProjects('quantum').length, 3, 'Quantum & Math filter must return 3 projects');
-assert.equal(filterCatalogProjects('ai').length, 2, 'AI & Systems filter must return 2 projects');
+assert.equal(filterCatalogProjects('ai').length, 1, 'AI & Systems filter must return 1 project');
 assert.equal(filterCatalogProjects('materials').length, 1, 'Materials filter must return 1 project');
+assert.deepEqual(
+  filterCatalogProjects('gpu-kernels').map((p) => p.id),
+  ['metalbio', 'metalgraph-hybrid', 'sievetok-metal', 'exact-decode-kernels'],
+  'GPU Kernels filter must return all 4 GPU projects without duplicates',
+);
 assert.equal(filterFeaturedProjects('all').length, 4, 'Featured All must return 4 featured projects');
 assert.equal(filterFeaturedProjects('biology').length, 6, 'Featured Biology filter must return 6 matching projects');
 assert.equal(filterFeaturedProjects('quantum').length, 3, 'Featured Quantum & Math filter must return 3 matching projects');
-assert.equal(filterFeaturedProjects('ai').length, 2, 'Featured AI & Systems filter must return 2 matching projects');
+assert.equal(filterFeaturedProjects('ai').length, 1, 'Featured AI & Systems filter must return 1 matching project');
 assert.equal(filterFeaturedProjects('materials').length, 1, 'Featured Materials filter must return 1 matching project');
+assert.equal(filterFeaturedProjects('gpu-kernels').length, 4, 'Featured GPU Kernels filter must return 4 matching projects');
 
 assert.match(appTsx, /href="#tools"[\s\S]*?>\s*Featured\s*<\/a>/, 'Primary nav must label #tools as Featured');
 assert.match(appTsx, /href="#catalog"[\s\S]*?>\s*Catalog\s*<\/a>/, 'Primary nav must label #catalog as Catalog');

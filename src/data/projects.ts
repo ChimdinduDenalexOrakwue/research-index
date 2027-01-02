@@ -1,6 +1,6 @@
 import type { LightboxVideo } from '../components/VideoLightbox.tsx';
 
-export type DomainId = 'all' | 'biology' | 'quantum' | 'ai' | 'materials';
+export type DomainId = 'all' | 'biology' | 'quantum' | 'ai' | 'materials' | 'gpu-kernels';
 
 export type ProjectDomain = Exclude<DomainId, 'all'>;
 
@@ -35,7 +35,7 @@ export interface ProjectItem {
   id: string;
   title: string;
   shortLabel?: string;
-  host?: string;
+  toolLabel?: string;
   tier: 'featured' | 'catalog';
   mark?: MarkId;
   domain: ProjectDomain;
@@ -43,6 +43,7 @@ export interface ProjectItem {
   licenseLabel: string;
   statusBadge?: 'Partial';
   summary: string;
+  cardSummary?: string;
   focusLabel: string;
   video?: ProjectVideo;
   popover: PopoverSpec;
@@ -71,11 +72,17 @@ export const EXTERNAL_PROFILES = {
   x: 'https://x.com/denalexorakwue',
 } as const;
 
+export const METAL_KERNEL_SCOPE_POPOVER: PopoverSpec = {
+  header: 'APPLE SILICON GPU KERNELS · OPEN PACKAGES',
+  body: 'Three standalone open-source Metal GPU packages for Apple Silicon Macs covering protein and RNA physics, hybrid long-context AI memory, and exact parallel text tokenization. Each card plays a short visual explainer and links to its source code and tagged release.',
+  metaLabel: 'Platform · License',
+  metaValue: 'Apple Silicon · MIT',
+};
+
 export const PROJECTS: readonly ProjectItem[] = [
   {
     id: 'thermoab',
     title: 'ThermoAb',
-    host: 'thermoab.dev',
     tier: 'featured',
     mark: 'thermoab',
     domain: 'biology',
@@ -109,7 +116,6 @@ export const PROJECTS: readonly ProjectItem[] = [
   {
     id: 'qldpc',
     title: 'Quantum Error Codes',
-    host: 'qldpc-codes.pages.dev',
     tier: 'featured',
     mark: 'qldpc',
     domain: 'quantum',
@@ -142,7 +148,6 @@ export const PROJECTS: readonly ProjectItem[] = [
   {
     id: 'thermorna',
     title: 'ThermoRNA',
-    host: 'thermorna.com',
     tier: 'featured',
     mark: 'thermorna',
     domain: 'biology',
@@ -180,7 +185,6 @@ export const PROJECTS: readonly ProjectItem[] = [
   {
     id: 'thermoidp',
     title: 'ThermoIDP',
-    host: 'thermoidp.com',
     tier: 'featured',
     mark: 'thermoidp',
     domain: 'biology',
@@ -355,13 +359,140 @@ export const PROJECTS: readonly ProjectItem[] = [
     ],
   },
   {
+    id: 'metalbio',
+    title: 'MetalBio',
+    toolLabel: 'Metal pkg',
+    tier: 'catalog',
+    domain: 'gpu-kernels',
+    domainLabel: 'GPU Kernels',
+    licenseLabel: 'MIT',
+    summary:
+      'Runs flexible protein motion and exact RNA folding straight on Apple Silicon graphics cores.',
+    cardSummary:
+      "Runs flexible protein motion and exact RNA folding straight on a Mac's graphics chip without waiting on main memory.",
+    focusLabel: 'Apple Silicon protein & RNA physics',
+    video: {
+      slug: 'metalbio_kernels',
+      title: 'How Tiny On-Chip Memory Speeds Up Protein and RNA Physics',
+      duration: '2:59',
+      posterSrc: '/videos/metalbio_kernels.jpg',
+      videoUrl: '/videos/metalbio_kernels.mp4?v=c9cb7992',
+      captionsSrc: '/videos/metalbio_kernels.vtt',
+      posterAlt:
+        'Parallel diagonal wavefront mapping RNA folding cells directly onto Apple Silicon GPU cores',
+    },
+    popover: {
+      header: 'METALBIO · PROTEIN & RNA GPU PHYSICS',
+      body: 'Flexible proteins wiggle like loose chains in water, and RNA strands fold differently as temperatures change. MetalBio runs both physics engines straight on Apple Silicon graphics cores using fast on-chip memory, matching reference CPU math closely. Small protein boxes and very short RNA strands still run faster on a regular CPU.',
+      metaLabel: 'Platform · License',
+      metaValue: 'Apple Silicon · MIT',
+    },
+    links: [
+      {
+        label: 'Release notes',
+        href: 'https://github.com/ChimdinduDenalexOrakwue/metalbio/releases/tag/v0.1.0',
+        kind: 'release',
+      },
+      {
+        label: 'GitHub',
+        href: 'https://github.com/ChimdinduDenalexOrakwue/metalbio',
+        kind: 'github',
+      },
+    ],
+  },
+  {
+    id: 'metalgraph-hybrid',
+    title: 'MetalGraph Hybrid',
+    toolLabel: 'Metal pkg',
+    tier: 'catalog',
+    domain: 'gpu-kernels',
+    domainLabel: 'GPU Kernels',
+    licenseLabel: 'MIT',
+    summary:
+      'Combines compact memory updates and compressed attention in one laptop GPU pass for long-text AI.',
+    cardSummary:
+      'Combines compact memory updates and compressed attention in one laptop GPU pass to speed up long-text AI.',
+    focusLabel: 'Hybrid long-context laptop GPU kernels',
+    video: {
+      slug: 'metalgraph_hybrid_kernels',
+      title: 'Breaking the AI Memory Wall Inside One Laptop Chip',
+      duration: '2:39',
+      posterSrc: '/videos/metalgraph_hybrid_kernels.jpg',
+      videoUrl: '/videos/metalgraph_hybrid_kernels.mp4?v=5ce3f6d3',
+      captionsSrc: '/videos/metalgraph_hybrid_kernels.vtt',
+      posterAlt:
+        'Hybrid AI memory highway linking unified memory to on-chip scratchpads and math engines',
+    },
+    popover: {
+      header: 'METALGRAPH HYBRID · LONG-CONTEXT AI MEMORY',
+      body: 'Hybrid AI models pair a compact running sketchpad with a compressed archive of past text so long prompts fit inside one laptop chip. MetalGraph Hybrid fuses both steps into one Apple Silicon GPU pass with zero copies back to the CPU. On large batches, standard built-in matrix engines still win on raw throughput.',
+      metaLabel: 'Platform · License',
+      metaValue: 'Apple Silicon · MIT',
+    },
+    links: [
+      {
+        label: 'Release notes',
+        href: 'https://github.com/ChimdinduDenalexOrakwue/metalgraph-hybrid/releases/tag/v0.1.0',
+        kind: 'release',
+      },
+      {
+        label: 'GitHub',
+        href: 'https://github.com/ChimdinduDenalexOrakwue/metalgraph-hybrid',
+        kind: 'github',
+      },
+    ],
+  },
+  {
+    id: 'sievetok-metal',
+    title: 'SieveTok-Metal',
+    toolLabel: 'Metal pkg',
+    tier: 'catalog',
+    domain: 'gpu-kernels',
+    domainLabel: 'GPU Kernels',
+    licenseLabel: 'MIT',
+    summary:
+      'Splits long text into exact AI word pieces in parallel on Apple Silicon unified memory.',
+    cardSummary:
+      'Splits long text into exact AI word pieces in parallel on a Mac GPU using a fast lookup table and shared memory.',
+    focusLabel: 'Exact parallel GPU text tokenization',
+    video: {
+      slug: 'sievetok_metal_kernels',
+      title: 'How a GPU Cuts Text Into Word Pieces All at Once',
+      duration: '2:56',
+      posterSrc: '/videos/sievetok_metal_kernels.jpg',
+      videoUrl: '/videos/sievetok_metal_kernels.mp4?v=65bedb14',
+      captionsSrc: '/videos/sievetok_metal_kernels.vtt',
+      posterAlt:
+        'Static vocabulary hash sieve matching common word pieces in parallel with exact fallback on rare misses',
+    },
+    popover: {
+      header: 'SIEVETOK-METAL · PARALLEL GPU TOKENIZATION',
+      body: 'Before an AI reads text, a tokenizer cuts it into numbered word pieces. Building on SieveTok (Zhang & Cao, 2026), SieveTok-Metal matches common pieces in parallel through a fast lookup table and falls back to exact splitting only on rare leftovers using shared Mac memory. Unbroken Chinese, Japanese, or Korean (CJK) text or long non-spaced digit runs slow down the sieve and still favor a CPU.',
+      metaLabel: 'Platform · License',
+      metaValue: 'Apple Silicon · MIT',
+    },
+    links: [
+      {
+        label: 'Release notes',
+        href: 'https://github.com/ChimdinduDenalexOrakwue/sievetok-metal/releases/tag/v0.1.0',
+        kind: 'release',
+      },
+      {
+        label: 'GitHub',
+        href: 'https://github.com/ChimdinduDenalexOrakwue/sievetok-metal',
+        kind: 'github',
+      },
+    ],
+  },
+  {
     id: 'exact-decode-kernels',
     title: 'GPU AI Serving Kernels',
     tier: 'catalog',
-    domain: 'ai',
-    domainLabel: 'AI & Systems',
+    domain: 'gpu-kernels',
+    domainLabel: 'GPU Kernels',
     licenseLabel: 'MIT · CC-BY 4.0',
-    summary: 'Explores memory-bound GPU arithmetic and exact parallel text tokenization.',
+    summary:
+      'Explores memory-bound GPU arithmetic and exact parallel text tokenization interactively in the browser.',
     focusLabel: 'Memory-bandwidth GPU kernels',
     video: {
       slug: 'gpu_serving_kernels',
@@ -494,12 +625,15 @@ export const PROJECTS: readonly ProjectItem[] = [
 
 export const FEATURED_PROJECTS = PROJECTS.filter((p) => p.tier === 'featured');
 
+export const METAL_KERNEL_PROJECTS = PROJECTS.filter((p) => p.toolLabel === 'Metal pkg');
+
 export const DOMAIN_TABS: readonly DomainTabSpec[] = [
   { id: 'all', label: 'All' },
   { id: 'biology', label: 'Biology' },
   { id: 'quantum', label: 'Quantum & Math' },
   { id: 'ai', label: 'AI & Systems' },
   { id: 'materials', label: 'Materials' },
+  { id: 'gpu-kernels', label: 'GPU Kernels' },
 ];
 
 export function filterFeaturedProjects(domain: DomainId): readonly ProjectItem[] {
@@ -521,6 +655,18 @@ export function projectToLightboxVideo(project: ProjectItem): LightboxVideo | nu
     return null;
   }
   const liveLink = project.links.find((l) => l.kind === 'live');
+  const docLink =
+    project.links.find((l) => l.kind === 'paper') ??
+    project.links.find((l) => l.kind === 'release');
+  const githubLink = project.links.find((l) => l.kind === 'github');
+  const iconLinks = !liveLink
+    ? [
+        ...(docLink ? [{ href: docLink.href, label: docLink.label, icon: 'paper' as const }] : []),
+        ...(githubLink
+          ? [{ href: githubLink.href, label: githubLink.label, icon: 'github' as const }]
+          : []),
+      ]
+    : undefined;
   return {
     id: project.id,
     badgeLabel: project.title,
@@ -536,5 +682,6 @@ export function projectToLightboxVideo(project: ProjectItem): LightboxVideo | nu
           href: liveLink.href,
         }
       : undefined,
+    iconLinks: iconLinks && iconLinks.length > 0 ? iconLinks : undefined,
   };
 }

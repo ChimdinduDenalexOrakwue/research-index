@@ -26,6 +26,9 @@ export const STANDALONE_SCIENCE_VIDEO_SLUGS = [
   'erdos_and_lean_proofs',
   'italian_cipher_1520',
   'ancient_scripts_khipu',
+  'metalbio_kernels',
+  'metalgraph_hybrid_kernels',
+  'sievetok_metal_kernels',
 ];
 
 export const STANDALONE_AI_VIDEO_SLUGS = [
@@ -129,7 +132,7 @@ function syncVideos() {
     }
 
     if (needsCopy) {
-      fs.copyFileSync(srcPath, dstPath);
+      fs.copyFileSync(srcPath, dstPath, fs.constants.COPYFILE_FICLONE);
       fs.utimesSync(dstPath, srcStat.atime, srcStat.mtime);
       copied += 1;
     } else {

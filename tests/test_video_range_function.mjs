@@ -37,8 +37,11 @@ const EXPECTED_FILES = [
   'isobit_proper_time.mp4',
   'italian_cipher_1520.mp4',
   'living_memory.mp4',
+  'metalbio_kernels.mp4',
+  'metalgraph_hybrid_kernels.mp4',
   'openadmet_drug_safety.mp4',
   'qldpc_quantum_codes.mp4',
+  'sievetok_metal_kernels.mp4',
   'solid_electrolytes.mp4',
   'tessera_2bit_lattices.mp4',
   'thermoab_antibodies.mp4',
@@ -139,7 +142,7 @@ function makeMockR2Bucket(objectsByKey) {
   };
 }
 
-test('VIDEO_SIZES and VIDEO_ETAGS match all 18 canonical Hub MP4s on disk', () => {
+test('VIDEO_SIZES and VIDEO_ETAGS match all 21 canonical Hub MP4s on disk', () => {
   assert.deepEqual(Object.keys(VIDEO_SIZES), EXPECTED_FILES);
   assert.deepEqual(Object.keys(VIDEO_ETAGS), EXPECTED_FILES);
   assert.equal(SMALL_RANGE_BUFFER_LIMIT, 512 * 1024);

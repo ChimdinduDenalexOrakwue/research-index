@@ -12,7 +12,9 @@ interface FeaturedCardProps {
 
 export function FeaturedCard({ project, onPlayVideo }: FeaturedCardProps) {
   const primaryLink = project.links.find((l) => l.kind === 'live');
-  const paperLink = project.links.find((l) => l.kind === 'paper');
+  const docLink =
+    project.links.find((l) => l.kind === 'paper') ??
+    project.links.find((l) => l.kind === 'release');
   const githubLink = project.links.find((l) => l.kind === 'github');
 
   return (
@@ -29,11 +31,6 @@ export function FeaturedCard({ project, onPlayVideo }: FeaturedCardProps) {
             </div>
           )}
           <div className="featured-title-stack">
-            {project.host && (
-              <div className="featured-meta-line mono">
-                <span className="project-host">{project.host}</span>
-              </div>
-            )}
             <h3 className="featured-title">{project.title}</h3>
           </div>
         </div>
@@ -82,7 +79,7 @@ export function FeaturedCard({ project, onPlayVideo }: FeaturedCardProps) {
       )}
 
       <div className="card-actions">
-        {primaryLink && (
+        {primaryLink ? (
           <a
             href={primaryLink.href}
             target="_blank"
@@ -91,12 +88,16 @@ export function FeaturedCard({ project, onPlayVideo }: FeaturedCardProps) {
           >
             Open ↗
           </a>
+        ) : project.toolLabel ? (
+          <span className="card-tool-label mono">{project.toolLabel}</span>
+        ) : (
+          <span />
         )}
         <div className="card-icon-actions">
-          {paperLink && (
+          {docLink && (
             <IconLink
-              href={paperLink.href}
-              label="Paper"
+              href={docLink.href}
+              label={docLink.label}
               icon="paper"
               variant="card"
             />

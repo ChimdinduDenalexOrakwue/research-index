@@ -41,17 +41,12 @@ export function CatalogSection({
         </div>
 
         <div className="catalog-plate" aria-label="Research catalog entries">
-          <div className="catalog-col-header mono" aria-hidden="true">
-            <span>PROJECT</span>
-            <span>VIDEO</span>
-            <span>TOOL</span>
-            <span className="col-right">LINKS</span>
-          </div>
-
           <div className="catalog-rows">
             {visibleRows.map((project) => {
               const liveLink = project.links.find((l) => l.kind === 'live');
-              const paperLink = project.links.find((l) => l.kind === 'paper');
+              const docLink =
+                project.links.find((l) => l.kind === 'paper') ??
+                project.links.find((l) => l.kind === 'release');
               const githubLink = project.links.find((l) => l.kind === 'github');
 
               return (
@@ -124,7 +119,7 @@ export function CatalogSection({
                   </div>
 
                   <div className="catalog-tool-cell">
-                    {liveLink && (
+                    {liveLink ? (
                       <a
                         href={liveLink.href}
                         target="_blank"
@@ -134,15 +129,17 @@ export function CatalogSection({
                       >
                         Open ↗
                       </a>
-                    )}
+                    ) : project.toolLabel ? (
+                      <span className="catalog-tool-label mono">{project.toolLabel}</span>
+                    ) : null}
                   </div>
 
                   <div className="catalog-links">
                     <div className="card-icon-actions">
-                      {paperLink && (
+                      {docLink && (
                         <IconLink
-                          href={paperLink.href}
-                          label="Paper"
+                          href={docLink.href}
+                          label={docLink.label}
                           icon="paper"
                           variant="card"
                         />

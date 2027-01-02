@@ -9,6 +9,7 @@ import { Footer } from './components/Footer.tsx';
 import { HistoryScriptsSection } from './components/HistoryScriptsSection.tsx';
 import { IconLink } from './components/IconLink.tsx';
 import { OrcidIcon } from './components/Marks.tsx';
+import { MetalKernelsSection } from './components/MetalKernelsSection.tsx';
 import { PackagesBar } from './components/PackagesBar.tsx';
 import { VideoLightbox, type LightboxVideo } from './components/VideoLightbox.tsx';
 import {
@@ -131,8 +132,8 @@ export function App() {
                 Open science, proofs, and live tools
               </h1>
               <p className="hero-subtitle">
-                Interactive physics models, checked math proofs, and open code across biology,
-                materials, quantum error correction, and machine learning.
+                Interactive physics models, checked math proofs, Apple Silicon GPU kernels, and
+                open code across biology, materials, quantum error correction, and machine learning.
               </p>
             </div>
           </div>
@@ -167,6 +168,8 @@ export function App() {
         </section>
 
         <EfficientLearningSection onPlayVideo={handleOpenVideo} />
+
+        <MetalKernelsSection onPlayVideo={handleOpenVideo} />
 
         <CatalogSection
           activeDomain={catalogDomain}
